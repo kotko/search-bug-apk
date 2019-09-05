@@ -180,6 +180,41 @@ public class ListClassesExample {
                                             System.out.println();
                                         }
                                     }else if(nn.getName().toString().equals("getDataString")){
+
+
+                                        String[] bits = path.split("/");
+                                        String CurrentFileName = bits[bits.length-1];
+                                        CurrentFileName = CurrentFileName.replace(".java", "");
+//                                                            ActivityList
+
+                                        final String files = "out.txt";
+                                        String line = null;
+                                        ArrayList<String> fileContents = new ArrayList<>();
+                                        try {
+                                            FileReader fReader = new FileReader(files);
+                                            BufferedReader fileBuff = new BufferedReader(fReader);
+                                            while ((line = fileBuff.readLine()) != null) {
+                                                fileContents.add(line);
+                                            }
+                                            fileBuff.close();
+                                        } catch (Exception e) {
+                                            System.out.println(e.getMessage());
+                                        }
+
+                                        if(!fileContents.contains(path)) {
+                                            if (ActivityList.contains(CurrentFileName)) {
+                                                try {
+                                                    writeFile2("APP ID: " + id_app);
+                                                    writeFile2(path);
+                                                    writeFile2(Strings.repeat("=", path.length()));
+                                                    writeFile2(nn.toString());
+                                                    writeFile2("Found potential vulnalabrity (Activity exported)");
+                                                    writeFile2("");
+                                                } catch (IOException e) {
+                                                    e.printStackTrace();
+                                                }
+                                            }
+                                        }
 //                                        try {
 //                                            writeFile2(path);
 //                                            writeFile2(Strings.repeat("=", path.length()));
@@ -302,8 +337,21 @@ public class ListClassesExample {
 //        listClasses(projectDir);
 
 
-//        ArrayList<String> arrlist = new ArrayList<String>();
-//        arrlist.add("com.leo.appmaster");
+        ArrayList<String> arrlist = new ArrayList<String>();
+        arrlist.add("cn.xender");
+        arrlist.add("com.apps.go.clean.boost.master");
+        arrlist.add("com.apusapps.launcher");
+        arrlist.add("com.azarlive.android");
+        arrlist.add("com.campmobile.snow");
+        arrlist.add("com.cmcm.lite");
+        arrlist.add("com.cmcm.locker");
+        arrlist.add("com.commsource.beautyplus");
+
+
+        arrlist.add("com.contextlogic.wish");
+        arrlist.add("com.cricbuzz.android");
+        arrlist.add("com.cyberlink.youcammakeup");
+        arrlist.add("com.cyberlink.youperfect");
 //
 //        for (int counter = 0; counter < arrlist.size(); counter++) {
 //            String id_app = arrlist.get(counter);
@@ -311,16 +359,19 @@ public class ListClassesExample {
 //            File projectDir = new File(AppDir);
 //            listClasses(projectDir, id_app);
 //        }
-        File file = new File(AppsDir);
-        String[] directories = file.list(new FilenameFilter(){
-
-            @Override
-            public boolean accept(File current, String name) {
-                return new File(current, name).isDirectory();
-            }
-        });
-        ArrayList<String> arrlist =  new ArrayList<String>(Arrays.asList(directories));
+//        File file = new File(AppsDir);
+//        String[] directories = file.list(new FilenameFilter(){
+//
+//            @Override
+//            public boolean accept(File current, String name) {
+//                return new File(current, name).isDirectory();
+//            }
+//        });
+//        ArrayList<String> arrlist =  new ArrayList<String>(Arrays.asList(directories));
 //        System.out.println(arrlist);
+
+
+
 
         for (int counter = 0; counter < arrlist.size(); counter++) {
             String id_app = arrlist.get(counter);

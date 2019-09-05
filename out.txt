@@ -1,212 +1,45 @@
-APP ID: com.emoji.coolkeyboard
-/sources/com/qisi/p265ui/WebPageActivity.java
-=============================================
-intent.getStringExtra("page_url")
+APP ID: com.apps.go.clean.boost.master
+/sources/com/duapps/p103ad/base/NioActivity.java
+================================================
+getIntent().getStringExtra("qg_url")
 Found potential vulnalabrity (Activity exported)
 
-APP ID: com.ksmobile.launcher
-/sources/com/ksmobile/launcher/webview/WebViewActivity.java
-===========================================================
-getIntent().getStringExtra("back_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.ksmobile.launcher
-/sources/com/ksmobile/launcher/cortana/impl/p425ui/CortanaResultActivity.java
-=============================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.ksmobile.launcher
-/sources/com/ksmobile/launcher/wallpaper/PersonalizationActivity.java
-=====================================================================
-uri.getQueryParameter("goto_gp_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.ksmobile.launcher
-/sources/com/ksmobile/launcher/customitem/view/AllAppsWebActivity.java
-======================================================================
-getIntent().getStringExtra("url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.ksmobile.launcher
-/sources/com/ksmobile/launcher/Launcher.java
-============================================
-intent.getData().getQueryParameter("goto_h5_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.ksmobile.launcher
-/sources/com/mintegral/msdk/activity/MTGCommonActivity.java
-===========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: net.one97.paytm
-/sources/net/one97/paytm/upi/util/UpiWebViewActivity.java
-=========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: net.one97.paytm
-/sources/net/one97/paytm/brandStore/activity/AJRYoutubeFullScreenPage.java
-==========================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: net.one97.paytm
-/sources/net/one97/paytm/oauth/activity/OauthWebViewActivity.java
-=================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: net.one97.paytm
-/sources/net/one97/paytm/recharge/automatic/activity/AJRAutomaticSubscriptionTnCWebView.java
-============================================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: net.one97.paytm
-/sources/net/one97/paytm/wallet/activity/AJRScanWebView.java
-============================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: net.one97.paytm
-/sources/net/one97/paytm/AJRAppWebView.java
+APP ID: com.apusapps.launcher
+/sources/mercury/p035ui/SearchActivity.java
 ===========================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: net.one97.paytm
-/sources/net/one97/paytm/landingpage/activity/AJRMainActivity.java
-==================================================================
-intent.getStringExtra("urlToCheck")
+intent.getStringExtra("extra_target_url")
 Found potential vulnalabrity (Activity exported)
 
-APP ID: net.one97.paytm
-/sources/net/one97/paytm/AJRWebViewActivity.java
-================================================
+APP ID: com.apusapps.launcher
+/sources/com/apusapps/launcher/search/browser/SearchBrowserActivity.java
+========================================================================
 Found potential vulnalabrity (loadUrl)
 
-APP ID: net.one97.paytm
-/sources/com/travel/AJRTravelHelpFaqWebActivity.java
-====================================================
+APP ID: com.apusapps.launcher
+/sources/com/apusapps/launcher/search/browser/SearchBrowserTabBarActivity.java
+==============================================================================
 Found potential vulnalabrity (loadUrl)
 
-APP ID: jp.naver.linecamera.android
-/sources/p066jp/naver/common/android/bbshelp/BBSHelpActivity.java
-=================================================================
+APP ID: com.apusapps.launcher
+/sources/com/apusapps/launcher/campaign/activity/LauncherWebActivity.java
+=========================================================================
 Found potential vulnalabrity (loadUrl)
 
-APP ID: vStudio.Android.Camera360
-/sources/com/pinguo/camera360/camera/activity/IntentBufferActivity.java
-=======================================================================
-this.f27598c.getStringExtra("web_view_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: vStudio.Android.Camera360
-/sources/com/pinguo/camera360/member/PayChinaMobileWebViewActivity.java
-=======================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: vStudio.Android.Camera360
-/sources/com/pinguo/camera360/lib/p322ui/WebViewActivity.java
-=============================================================
-intent.getStringExtra("web_view_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.jb.zcamera
-/sources/p000/C11611ul.java
-===========================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.imo.android.imoimbeta
-/sources/com/imo/android/imoim/activities/SharingActivity.java
+APP ID: com.apusapps.launcher
+/sources/com/apusapps/plus/common/p021ui/RedirectActivity.java
 ==============================================================
-intent2.getStringExtra("video_url")
+Found potential vulnalabrity (loadUrl)
+
+APP ID: com.azarlive.android
+/sources/com/facebook/accountkit/p134ui/AccountKitEmailRedirectActivity.java
+============================================================================
+getIntent().getDataString()
 Found potential vulnalabrity (Activity exported)
 
-APP ID: com.jio.join
-/sources/com/madme/mobile/sdk/activity/BrowserActivity.java
-===========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.jio.join
-/sources/com/madme/mobile/sdk/activity/WebViewActivity.java
-===========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.jio.join
-/sources/com/madme/mobile/sdk/activity/TermsActivity.java
-=========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: home.solo.launcher.free
-/sources/com/yahoo/search/yhssdk/p120ui/view/SearchActivity.java
-================================================================
-intent.getStringExtra("com.yahoo.search.yhssdk.weburl")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.bsb.hike
-/sources/com/bsb/hike/p265ui/fragments/WebviewFragment.java
-===========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: panda.keyboard.emoji.theme
-/sources/com/smgame/sdk/h5platform/client/SMGameWebViewActivity.java
-====================================================================
-getIntent().getStringExtra("extra_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: panda.keyboard.emoji.theme
-/sources/com/cmcm/keyboard/theme/H5Activity.java
-================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: panda.keyboard.emoji.theme
-/sources/com/android/inputmethod/latin/settings/SingleWebViewActivity.java
-==========================================================================
-getIntent().getStringExtra("url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: panda.keyboard.emoji.theme
-/sources/com/android/inputmethod/latin/p055ad/WebDialogActivity.java
-====================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.leo.appmaster
-/sources/com/leo/appmaster/home/MenuFaqBrowserActivity.java
-===========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.leo.appmaster
-/sources/com/leo/appmaster/home/ProxyActivity.java
-==================================================
-intent.getStringExtra("key_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.leo.appmaster
-/sources/com/leo/appmaster/activity/LeoBrowserActivity.java
-===========================================================
-intent.getStringExtra("key_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.leo.appmaster
-/sources/com/leo/appmaster/activity/InternalWebViewActivity.java
-================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.leo.appmaster
-/sources/com/leo/appmaster/activity/LeoSearchActivity.java
-==========================================================
-intent.getStringExtra("key_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.leo.appmaster
-/sources/com/leo/appmaster/msgcenter/MsgCenterBrowserActivity.java
-==================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.leo.appmaster
-/sources/com/leo/appmaster/utils/C9249ag.java
-=============================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.leo.appmaster
-/sources/com/leo/appmaster/sdk/push/p271ui/WebViewActivity.java
-===============================================================
-intent.getStringExtra("url")
+APP ID: com.campmobile.snow
+/sources/com/linecorp/b612/android/activity/scheme/SchemeActivity.java
+======================================================================
+intent.getDataString()
 Found potential vulnalabrity (Activity exported)
 
 APP ID: com.campmobile.snow
@@ -224,70 +57,31 @@ APP ID: com.campmobile.snow
 =====================================================
 Found potential vulnalabrity (loadUrl)
 
-APP ID: com.cleanmaster.security
-/sources/p236ks/p237cm/antivirus/common/web/LandingPageActivity.java
-====================================================================
-intent.getStringExtra("app_web_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.gau.go.launcherex
-/sources/com/jiubang/golauncher/appcenter/web/AppOtherPageActivity.java
-=======================================================================
-getIntent().getStringExtra("url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.mobilemotion.dubsmash
-/sources/com/dubsmash/p104ui/webview/WebViewActivity.java
-=========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.bitstrips.imoji
-/sources/com/arellomobile/android/push/PushWebview.java
-=======================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.mercadolibre
-/sources/com/mercadolibre/android/vip/sections/shipping/option/view/ZipCodeFinderWebView.java
-=============================================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.mercadolibre
-/sources/com/mercadolibre/android/shipping/component/pdfviewer/PDFViewerViewActivity.java
-=========================================================================================
-data.getQueryParameter("url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.mercadolibre
-/sources/com/mercadolibre/android/melicards/prepaid/commons/webview/WebviewActivity.java
-========================================================================================
-data.getQueryParameter("url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.mercadolibre
-/sources/com/mercadolibre/android/cart/scp/shipping/inputzipcode/zipcodefinder/ZipCodeFinderWebView.java
-========================================================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.mercadolibre
-/sources/com/mercadolibre/activities/p278cx/CXPortalWebViewActivity.java
-========================================================================
-intent.getStringExtra("urlPortal")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.mercadolibre
-/sources/com/mercadolibre/activities/notifications/GenericLandingWebkit.java
-============================================================================
-uri.getQueryParameter("url")
-Found potential vulnalabrity (Activity exported)
-
 APP ID: com.cmcm.lite
 /sources/com/cleanmaster/function/main/CommonWebActivity.java
 =============================================================
 Found potential vulnalabrity (loadUrl)
 
-APP ID: com.pipcamera.activity
-/sources/com/pipcamera/activity/ExternReceiverActivity.java
-===========================================================
-parse.getQueryParameter("weburl")
+APP ID: com.cmcm.locker
+/sources/com/cleanmaster/settings/drawer/theme/ThemePreviewActivity.java
+========================================================================
+intent.getStringExtra("extra_image_url")
 Found potential vulnalabrity (Activity exported)
+
+APP ID: com.commsource.beautyplus
+/sources/com/commsource/beautyplus/PushSchemeActivity.java
+==========================================================
+intent.getDataString()
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.commsource.beautyplus
+/sources/com/commsource/beautyplus/HomeActivity.java
+====================================================
+Uri.parse(uri).getQueryParameter("url")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.commsource.beautyplus
+/sources/com/mintegral/msdk/activity/MTGCommonActivity.java
+===========================================================
+Found potential vulnalabrity (loadUrl)
 
