@@ -338,20 +338,37 @@ public class ListClassesExample {
 
 
         ArrayList<String> arrlist = new ArrayList<String>();
-        arrlist.add("cn.xender");
-        arrlist.add("com.apps.go.clean.boost.master");
-        arrlist.add("com.apusapps.launcher");
-        arrlist.add("com.azarlive.android");
-        arrlist.add("com.campmobile.snow");
-        arrlist.add("com.cmcm.lite");
-        arrlist.add("com.cmcm.locker");
-        arrlist.add("com.commsource.beautyplus");
+//        arrlist.add("cn.xender");
+//        arrlist.add("com.apps.go.clean.boost.master");
+//        arrlist.add("com.apusapps.launcher");
+//        arrlist.add("com.azarlive.android");
+//        arrlist.add("com.campmobile.snow");
+//        arrlist.add("com.cmcm.lite");
+//        arrlist.add("com.cmcm.locker");
+//        arrlist.add("com.commsource.beautyplus");
 
 
-        arrlist.add("com.contextlogic.wish");
-        arrlist.add("com.cricbuzz.android");
-        arrlist.add("com.cyberlink.youcammakeup");
-        arrlist.add("com.cyberlink.youperfect");
+//        arrlist.add("com.contextlogic.wish");
+//        arrlist.add("com.cricbuzz.android");
+//        arrlist.add("com.cyberlink.youcammakeup");
+//        arrlist.add("com.cyberlink.youperfect");
+
+//        arrlist.add("com.domobile.applock");
+//        arrlist.add("com.dotc.ime.latin.flash");
+//        arrlist.add("com.fundevs.app.mediaconverter");
+//        arrlist.add("com.ijinshan.kbatterydoctor_en");
+//        arrlist.add("com.imdb.mobile");
+//        arrlist.add("com.ismaker.android.simsimi");
+//        arrlist.add("com.jb.emoji.gokeyboard");
+//        arrlist.add("com.jb.gokeyboard");
+//        arrlist.add("com.jb.gosms");
+//        arrlist.add("com.jio.jioplay.tv");
+//        arrlist.add("com.jio.myjio");
+//        arrlist.add("com.joeware.android.gpulumera");
+//        arrlist.add("com.joom");
+//        arrlist.add("com.lazada.android");
+
+        arrlist.add("com.intsig.camscanner");
 //
 //        for (int counter = 0; counter < arrlist.size(); counter++) {
 //            String id_app = arrlist.get(counter);

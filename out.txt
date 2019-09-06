@@ -1,87 +1,210 @@
-APP ID: com.apps.go.clean.boost.master
-/sources/com/duapps/p103ad/base/NioActivity.java
+APP ID: com.ijinshan.kbatterydoctor_en
+/sources/com/cleanmaster/p019ui/app/market/activity/VideoWebViewActivity.java
+=============================================================================
+Found potential vulnalabrity (loadUrl)
+
+APP ID: com.imdb.mobile
+/sources/com/amazon/device/ads/InAppBrowser.java
 ================================================
-getIntent().getStringExtra("qg_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.apusapps.launcher
-/sources/mercury/p035ui/SearchActivity.java
-===========================================
-intent.getStringExtra("extra_target_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.apusapps.launcher
-/sources/com/apusapps/launcher/search/browser/SearchBrowserActivity.java
-========================================================================
 Found potential vulnalabrity (loadUrl)
 
-APP ID: com.apusapps.launcher
-/sources/com/apusapps/launcher/search/browser/SearchBrowserTabBarActivity.java
-==============================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.apusapps.launcher
-/sources/com/apusapps/launcher/campaign/activity/LauncherWebActivity.java
-=========================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.apusapps.launcher
-/sources/com/apusapps/plus/common/p021ui/RedirectActivity.java
-==============================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.azarlive.android
-/sources/com/facebook/accountkit/p134ui/AccountKitEmailRedirectActivity.java
-============================================================================
-getIntent().getDataString()
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.campmobile.snow
-/sources/com/linecorp/b612/android/activity/scheme/SchemeActivity.java
-======================================================================
-intent.getDataString()
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.campmobile.snow
-/sources/com/linecorp/b612/android/activity/InAppWebViewActivity.java
-=====================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.campmobile.snow
-/sources/com/linecorp/b612/android/activity/WebViewActivity.java
-================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.campmobile.snow
-/sources/com/campmobile/chaopai/base/WebActivity.java
-=====================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.cmcm.lite
-/sources/com/cleanmaster/function/main/CommonWebActivity.java
-=============================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.cmcm.locker
-/sources/com/cleanmaster/settings/drawer/theme/ThemePreviewActivity.java
-========================================================================
-intent.getStringExtra("extra_image_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.commsource.beautyplus
-/sources/com/commsource/beautyplus/PushSchemeActivity.java
-==========================================================
-intent.getDataString()
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.commsource.beautyplus
-/sources/com/commsource/beautyplus/HomeActivity.java
-====================================================
-Uri.parse(uri).getQueryParameter("url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.commsource.beautyplus
+APP ID: com.ismaker.android.simsimi
 /sources/com/mintegral/msdk/activity/MTGCommonActivity.java
 ===========================================================
 Found potential vulnalabrity (loadUrl)
+
+APP ID: com.jb.gosms
+/sources/com/jiubang/commerce/p142ad/p143h5/H5AdActivity.java
+=============================================================
+Found potential vulnalabrity (loadUrl)
+
+APP ID: com.jb.gosms
+/sources/com/p012cs/p013bd/infoflow/sdk/core/view/news/NewsDetailInnerActivity.java
+===================================================================================
+Found potential vulnalabrity (loadUrl)
+
+APP ID: com.jb.gosms
+/sources/com/gomo/gomopay/thirdpay/GomoPayWebview.java
+======================================================
+Found potential vulnalabrity (loadUrl)
+
+APP ID: com.jb.gosms
+/sources/com/p041jb/gosms/webapp/GoSmsWebPlusActivity.java
+==========================================================
+Found potential vulnalabrity (loadUrl)
+
+APP ID: com.jb.gosms
+/sources/com/p041jb/gosms/themeinfo/ThemeSettingTabActivity.java
+================================================================
+intent.getDataString()
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.jb.gosms
+/sources/com/p041jb/gosms/p128ui/ComposeMessageActivity.java
+============================================================
+intent.getDataString()
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.jio.jioplay.tv
+/sources/com/madme/mobile/sdk/activity/BrowserActivity.java
+===========================================================
+Found potential vulnalabrity (loadUrl)
+
+APP ID: com.jio.jioplay.tv
+/sources/com/madme/mobile/sdk/activity/WebViewActivity.java
+===========================================================
+Found potential vulnalabrity (loadUrl)
+
+APP ID: com.jio.jioplay.tv
+/sources/com/madme/mobile/sdk/activity/TermsActivity.java
+=========================================================
+Found potential vulnalabrity (loadUrl)
+
+APP ID: com.jio.jioplay.tv
+/sources/com/jio/jioplay/p018tv/activities/HomeActivity.java
+============================================================
+intent.getDataString()
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.jio.myjio
+/sources/com/jio/jioml/hellojio/hellojiolibrary/jiotalk/HJCentral/JioTalkActivity.java
+======================================================================================
+this.intentLaunchActivity.getStringExtra("url_recharge_specific_url")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.jio.myjio
+/sources/com/jio/jioml/hellojio/hellojiolibrary/jiotalk/JioTalkWebActivity.java
+===============================================================================
+Found potential vulnalabrity (loadUrl)
+
+APP ID: com.lazada.android
+/sources/com/lazada/shop/ShopCategoryActivity.java
+==================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/shop/LazShopDetailActivity.java
+===================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/relationship/activity/LazCommentListActivity.java
+=====================================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/relationship/activity/LazCommentItemActivity.java
+=====================================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/feed/FeedsLandingPageActivty.java
+=====================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/feed/CampainFeedsActivity.java
+==================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/feed/KolPostActivity.java
+=============================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/video/activity/ShortVideoActivity.java
+==================================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/myaccount/LazMyAccountPolicyActivity.java
+=====================================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/search/sap/SearchActivePageActivity.java
+====================================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/search/redmart/RedmartSearchResultPageActivity.java
+===============================================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/search/inshop/SearchInShopResultPageActivity.java
+=============================================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/search/srp/SearchResultActivity.java
+================================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/logistics/LazDeliveryDetailActivity.java
+====================================================================
+(intent == null ? null : intent.getData()).getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/logistics/LazLogisticsActivity.java
+===============================================================
+(intent == null ? null : intent.getData()).getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/p010dg/activity/DGHomepageActivity.java
+===================================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/live/anchor/AnchorLiveActivity.java
+=======================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/live/fans/FansLiveActivity.java
+===================================================
+uri.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.lazada.android
+/sources/com/lazada/FeedCommentReplyPromptActivity.java
+=======================================================
+data.getQueryParameter("__original_url__")
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.intsig.camscanner
+/sources/com/intsig/webview/WebViewFragment.java
+================================================
+Found potential vulnalabrity (loadUrl)
+
+APP ID: com.intsig.camscanner
+/sources/com/intsig/camscanner/MainMenuActivity.java
+====================================================
+intent.getDataString()
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.intsig.camscanner
+/sources/com/intsig/camscanner/UriRedirectActivity.java
+=======================================================
+intent.getStringExtra("back_url")
+Found potential vulnalabrity (Activity exported)
 
