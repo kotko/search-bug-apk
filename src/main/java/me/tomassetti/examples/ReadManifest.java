@@ -9,11 +9,13 @@ import org.w3c.dom.NodeList;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class ReadManifest {
 
 //    static ArrayList<String> arrlist;
+
 
 
     public static ArrayList main(String path) {
@@ -31,46 +33,91 @@ public class ReadManifest {
 //            System.out.println("Root element :" + doc.getDocumentElement().getNodeName());
 
             NodeList nList = doc.getElementsByTagName("activity");
+            NodeList nList2 = doc.getElementsByTagName("service");
+            NodeList nList3 = doc.getElementsByTagName("receiver");
+            NodeList nList4 = doc.getElementsByTagName("provider");
 
-//            System.out.println("----------------------------");
 
             for (int temp = 0; temp < nList.getLength(); temp++) {
-
                 Node nNode = nList.item(temp);
 
-//                System.out.println("\nCurrent Element :" + nNode.getNodeName());
-
                 if (nNode.getNodeType() == Node.ELEMENT_NODE) {
-
                     Element eElement = (Element) nNode;
 
-//                    Object intentFilter = eElement.getElementsByTagName("intent-filter").item(0);
+                    NodeList children = eElement.getChildNodes();
                     Object exported = eElement.getAttribute("android:exported");
-                    if(exported.equals("true") || nNode.getFirstChild() != null){
-//                        System.out.println("Name : " + eElement.getAttribute("android:name"));
-//                        System.out.println("Activity has exported");
+                    Object enabled = eElement.getAttribute("android:enabled");
+                    Object permission = eElement.getAttribute("android:permission");
 
-//                        panda.keyboard.emoji.theme
+                    String[] bits = eElement.getAttribute("android:name").split("\\.");
+                    String ActivityName = bits[bits.length-1];
+
+//                    String ActivityName = eElement.getAttribute("android:name");
 
 
-                        String[] bits = eElement.getAttribute("android:name").split("\\.");
-                        String ActivityName = bits[bits.length-1];
 
-                        arrlist.add(ActivityName.toString());
+                    try {
 
+//                            NodeList children = eElement.getChildNodes();
+                            Node current = null;
+                            int count = children.getLength();
+                            for (int i = 0; i < count; i++) {
+                                current = children.item(i);
+                                if (current.getNodeType() == Node.ELEMENT_NODE) {
+                                    Element element = (Element) current;
+                                    if (element.getTagName().equals("intent-filter")) {
+                                        if(!arrlist.contains(ActivityName)){
+                                            arrlist.add(ActivityName);
+                                        }
+                                    }
+                                }
+                            }
+
+
+//                              Node childrens = children.item(0);
+//                            System.out.println(childrens.getAttributes());
+//                            if (childrens.getNodeType() == Node.ELEMENT_NODE) {
+//                                System.out.println(childrens);
+//                                Element curfilterss = (Element) childrens;
+//
+
+//                                if(curfilterss.getTagName().equals("intent-filter") ){
+//                                    arrlist.add(ActivityName.toString());
+//                                }else{
+//                                    System.out.println("1"+ActivityName);
+//                                }
+
+
+//                            }
+
+
+                        }catch (Exception e) {
+
+                        }
+//                    if (children.item(0) != null) {
+
+//                        System.out.println("1"+ActivityName);
+//                    }
+                    if(exported.equals("true")){
+                        if(!permission.toString().matches(".*permission.*")){
+                            if(!enabled.equals("false")){
+                                if(!arrlist.contains(ActivityName)){
+                                    arrlist.add(ActivityName);
+                                }
+                            }
+                        }
+
+                    }else{
+//                        System.out.println("3" +ActivityName);
                     }
-
-//                    System.out.println("Exported : " + eElement.getElementsByTagName("firstname").item(0).getTextContent());
-//                    System.out.println("Last Name : " + eElement.getElementsByTagName("lastname").item(0).getTextContent());
-//                    System.out.println("Nick Name : " + eElement.getElementsByTagName("nickname").item(0).getTextContent());
-//                    System.out.println("Salary : " + eElement.getElementsByTagName("salary").item(0).getTextContent());
-
                 }
             }
+
 
         } catch (Exception e) {
             e.printStackTrace();
         }
+//        System.out.println(arrlist.size());
         return arrlist;
 
     }

@@ -1,32 +1,19 @@
 package me.tomassetti.examples;
 
 import com.github.javaparser.JavaParser;
-import com.github.javaparser.ParseException;
 import com.github.javaparser.ParseProblemException;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.CompilationUnit;
-import com.github.javaparser.ast.Node;
-import com.github.javaparser.ast.NodeList;
+import com.github.javaparser.ast.PackageDeclaration;
 import com.github.javaparser.ast.body.*;
-import com.github.javaparser.ast.comments.BlockComment;
 import com.github.javaparser.ast.expr.*;
-import com.github.javaparser.ast.stmt.BlockStmt;
-import com.github.javaparser.ast.stmt.DoStmt;
-import com.github.javaparser.ast.stmt.ReturnStmt;
-import com.github.javaparser.ast.visitor.TreeVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
-import com.github.javaparser.metamodel.ClassOrInterfaceDeclarationMetaModel;
-import com.github.javaparser.printer.XmlPrinter;
 import com.google.common.base.Strings;
 import me.tomassetti.support.DirExplorer;
 //import sun.tools.java.ClassDeclaration;
 
 import java.io.*;
 import java.util.*;
-import java.util.concurrent.ExecutionException;
-
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.DocumentBuilder;
 
 
 public class ListClassesExample {
@@ -43,7 +30,6 @@ public class ListClassesExample {
 
         ArrayList ActivityList = ReadManifest.main(ManifestApp);
 
-//        System.out.println(test);
 
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
 
@@ -53,240 +39,125 @@ public class ListClassesExample {
                     public void visit(MethodDeclaration n, Object arg) {
                         super.visit(n, arg);
 
+
+
+
                         try {
                             new VoidVisitorAdapter<Object>() {
                                 @Override
                                 public void visit(MethodCallExpr nn, Object arg) {
                                     super.visit(nn, arg);
-//                                    if(nn.getName().toString().equals("getStringExtra") || nn.getName().toString().equals("getQueryParameter")){
-
-
                                     if(nn.getName().toString().equals("getStringExtra") || nn.getName().toString().equals("getQueryParameter")){
+//                                    if(nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")){
                                         String field = nn.getArguments().get(0).toString();
                                         if(field.matches(".*url.*")){
-
-
-
-
-                                            //временно
-//                                            try {
-//                                                writeFile2("APP ID: "+ id_app);
-//                                                writeFile2(path);
-//                                                writeFile2(Strings.repeat("=", path.length()));
-//                                            } catch (IOException e) {
-//                                                e.printStackTrace();
-//                                            }
-
                                             System.out.println("APP ID: "+ id_app);
                                             System.out.println(path);
                                             System.out.println(Strings.repeat("=", path.length()));
-                                                try {
-                                                    new VoidVisitorAdapter<Object>() {
-                                                        @Override
-                                                        public void visit(MethodCallExpr nnn, Object arg) {
-                                                            super.visit(nnn, arg);
+                                            try {
+                                                new VoidVisitorAdapter<Object>() {
+                                                    @Override
+                                                    public void visit(MethodCallExpr nnn, Object arg) {
+                                                        super.visit(nnn, arg);
 
-                                                            String[] bits = path.split("/");
-                                                            String CurrentFileName = bits[bits.length-1];
-                                                            CurrentFileName = CurrentFileName.replace(".java", "");
+//                                                        System.out.println(nnn.getParentNode().);
+
+//                                                        CompilationUnit compilationUnit = null;
+//                                                        try {
+//                                                            compilationUnit = StaticJavaParser.parse(file);
+//                                                            System.out.println(compilationUnit.getPackageDeclaration());
+////                                                                System.out.println(compilationUnit.getPackageDeclaration());
+//                                                        } catch (ParseProblemException | IOException e) {
+////                                                                e.printStackTrace();
+//                                                        }
+
+                                                        String[] bits = path.split("/");
+                                                        String ActivityNameString = bits[bits.length-1];
+                                                        String ActivityName = ActivityNameString.replace(".java", "");
+//                                                        System.out.println(ActivityName);
+
+
+//                                                        String CurrentFileName = path;
+//                                                        CurrentFileName = CurrentFileName.replace(".java", "");
+//                                                        CurrentFileName = CurrentFileName.replace("/sources/", "");
+//                                                        CurrentFileName = CurrentFileName.replace("/", ".");
 //                                                            ActivityList
 
-                                                            final String files = "out.txt";
-                                                            String line = null;
-                                                            ArrayList<String> fileContents = new ArrayList<>();
+                                                        final String files = "out1.txt";
+                                                        String line = null;
+                                                        ArrayList<String> fileContents = new ArrayList<>();
+                                                        try {
+                                                            FileReader fReader = new FileReader(files);
+                                                            BufferedReader fileBuff = new BufferedReader(fReader);
+                                                            while ((line = fileBuff.readLine()) != null) {
+                                                                fileContents.add(line);
+                                                            }
+                                                            fileBuff.close();
+                                                        } catch (Exception e) {
+                                                            System.out.println(e.getMessage());
+                                                        }
+
+                                                        if(!fileContents.contains(path)) {
+//                                                                System.out.println(CurrentFileName);
+//                                                                System.out.println(ActivityList);
+
                                                             try {
-                                                                FileReader fReader = new FileReader(files);
-                                                                BufferedReader fileBuff = new BufferedReader(fReader);
-                                                                while ((line = fileBuff.readLine()) != null) {
-                                                                    fileContents.add(line);
-                                                                }
-                                                                fileBuff.close();
-                                                            } catch (Exception e) {
-                                                                System.out.println(e.getMessage());
+                                                                writeFile2("APP ID: " + id_app);
+                                                                writeFile2(path);
+                                                                writeFile2(Strings.repeat("=", path.length()));
+                                                            } catch (IOException e) {
+                                                                e.printStackTrace();
                                                             }
 
-                                                            if(!fileContents.contains(path)) {
-                                                                if (nnn.getName().toString().equals("loadUrl") || ActivityList.contains(CurrentFileName)) {
-                                                                    try {
-                                                                        writeFile2("APP ID: " + id_app);
-                                                                        writeFile2(path);
-                                                                        writeFile2(Strings.repeat("=", path.length()));
-                                                                    } catch (IOException e) {
-                                                                        e.printStackTrace();
-                                                                    }
-                                                                }
 
-                                                                if (nnn.getName().toString().equals("loadUrl")) {
-//                                                                    try {
-//                                                                        writeFile2("APP ID: " + id_app);
-//                                                                        writeFile2(path);
-//                                                                        writeFile2(Strings.repeat("=", path.length()));
-//                                                                    } catch (IOException e) {
-//                                                                        e.printStackTrace();
-//                                                                    }
-                                                                    System.out.println("Found potential vulnalabrity (loadUrl)");
-                                                                    try {
-                                                                        if (ActivityList.contains(CurrentFileName)) {
-                                                                            writeFile2(nn.toString());
-                                                                            writeFile2("Found potential vulnalabrity (loadUrl and Activity exported)");
-                                                                        }else{
-                                                                            writeFile2("Found potential vulnalabrity (loadUrl)");
-                                                                        }
-                                                                    } catch (IOException e) {
-                                                                        e.printStackTrace();
-                                                                    }
-                                                                }
-                                                                if (ActivityList.contains(CurrentFileName)) {
-//                                                                    try {
-//                                                                        writeFile2("APP ID: " + id_app);
-//                                                                        writeFile2(path);
-//                                                                        writeFile2(Strings.repeat("=", path.length()));
-//                                                                    } catch (IOException e) {
-//                                                                        e.printStackTrace();
-//                                                                    }
+                                                            try {
+                                                                writeFile2(nn.getParentNode().toString());
+                                                                if (ActivityList.contains(ActivityName)) {
                                                                     System.out.println("Found potential vulnalabrity (Activity exported)");
-                                                                    try {
-                                                                        writeFile2(nn.toString());
-                                                                        writeFile2("Found potential vulnalabrity (Activity exported)");
-                                                                    } catch (IOException e) {
-                                                                        e.printStackTrace();
-                                                                    }
+                                                                    writeFile2("Found potential vulnalabrity (Activity exported)");
                                                                 }
-                                                                if (nnn.getName().toString().equals("loadUrl") || ActivityList.contains(CurrentFileName)) {
-                                                                    try {
-                                                                        writeFile2("");
-                                                                    } catch (IOException e) {
-                                                                        e.printStackTrace();
-                                                                    }
-                                                                }
+                                                            } catch (IOException e) {
+                                                                e.printStackTrace();
+                                                            }
+
+
+                                                            try {
+                                                                writeFile2("");
+                                                            } catch (IOException e) {
+                                                                e.printStackTrace();
                                                             }
                                                         }
-                                                    }.visit(StaticJavaParser.parseMethodDeclaration(n.toString()), null);
-                                                } catch (ParseProblemException e) {
-                                                    new RuntimeException(e);
-                                                }
-
-
-                                                //временно
-//                                            try {
-////                                                writeFile2(nn.toString());
-//                                                writeFile2("");
-//                                            } catch (IOException e) {
-//                                                e.printStackTrace();
-//                                            }
+                                                    }
+                                                }.visit(StaticJavaParser.parseMethodDeclaration(n.toString()), null);
+                                            } catch (ParseProblemException e) {
+                                                new RuntimeException(e);
+                                            }
 
 
                                             System.out.println(nn);
                                             System.out.println();
-                                        }
-                                    }else if(nn.getName().toString().equals("getDataString")){
 
 
-                                        String[] bits = path.split("/");
-                                        String CurrentFileName = bits[bits.length-1];
-                                        CurrentFileName = CurrentFileName.replace(".java", "");
-//                                                            ActivityList
-
-                                        final String files = "out.txt";
-                                        String line = null;
-                                        ArrayList<String> fileContents = new ArrayList<>();
-                                        try {
-                                            FileReader fReader = new FileReader(files);
-                                            BufferedReader fileBuff = new BufferedReader(fReader);
-                                            while ((line = fileBuff.readLine()) != null) {
-                                                fileContents.add(line);
-                                            }
-                                            fileBuff.close();
-                                        } catch (Exception e) {
-                                            System.out.println(e.getMessage());
                                         }
 
-                                        if(!fileContents.contains(path)) {
-                                            if (ActivityList.contains(CurrentFileName)) {
-                                                try {
-                                                    writeFile2("APP ID: " + id_app);
-                                                    writeFile2(path);
-                                                    writeFile2(Strings.repeat("=", path.length()));
-                                                    writeFile2(nn.toString());
-                                                    writeFile2("Found potential vulnalabrity (Activity exported)");
-                                                    writeFile2("");
-                                                } catch (IOException e) {
-                                                    e.printStackTrace();
-                                                }
-                                            }
-                                        }
-//                                        try {
-//                                            writeFile2(path);
-//                                            writeFile2(Strings.repeat("=", path.length()));
-//                                        } catch (IOException e) {
-//                                            e.printStackTrace();
+
+
+
+                                    }if(nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")){
+                                        String field = nn.getArguments().get(0).toString();
+//                                        if(field.matches(".*getStringExtra.*")) {
+//                                            System.out.println(nn);
 //                                        }
-//
-//                                        System.out.println(path);
-//                                        System.out.println(Strings.repeat("=", path.length()));
-//                                        try {
-//                                            new VoidVisitorAdapter<Object>() {
-//                                                @Override
-//                                                public void visit(MethodCallExpr nnn, Object arg) {
-//                                                    super.visit(nnn, arg);
-//                                                    if(nnn.getName().toString().equals("loadUrl")) {
-//                                                        System.out.println("Found 100%");
-//
-//                                                        try {
-//                                                            writeFile2("Found 100%");
-//                                                        } catch (IOException e) {
-//                                                            e.printStackTrace();
-//                                                        }
-//
-//
-//                                                    }
-//                                                }
-//                                            }.visit(StaticJavaParser.parseMethodDeclaration(n.toString()), null);
-//                                        } catch (ParseProblemException e) {
-//                                            new RuntimeException(e);
-//                                        }
-//
-//                                        try {
-//                                            writeFile2(nn.toString());
-//                                            writeFile2("");
-//                                        } catch (IOException e) {
-//                                            e.printStackTrace();
-//                                        }
-//                                        System.out.println(nn);
-//                                        System.out.println();
+
                                     }else{
 
                                     }
                                 }
-                                }.visit(StaticJavaParser.parseMethodDeclaration(n.toString()), null);
-    //                System.out.println(); // empty line
-                            } catch (ParseProblemException e) {
-                                new RuntimeException(e);
-                            }
-
-//                        CompilationUnit compilationUnit = StaticJavaParser.parse(path);
-//                        Optional<ClassOrInterfaceDeclaration> classA = compilationUnit.;
-
-
-
-//                        if(n.getName().toString().equals("getStringExtra")){
-////                            System.out.println(" * " + n.getName());
-////                            System.out.println(n.getArguments());
-//
-//                            String field = n.getArguments().get(0).toString();
-////                            System.out.println(field);
-//                            if(field.matches(".*url.*")){
-//                                System.out.println(path);
-//                                System.out.println(Strings.repeat("=", path.length()));
-////                                System.out.println(" * " + n.getName());
-//                                System.out.println(n.getParentNode());
-////                                if(n.getName().toString().equals("loadUrl")){
-////                                    System.out.println("Found 100%");
-////                                }
-//                                System.out.println(n);
-//                                System.out.println();
-//                            }
-//                        }
+                            }.visit(StaticJavaParser.parseMethodDeclaration(n.toString()), null);
+                            //                System.out.println(); // empty line
+                        } catch (ParseProblemException e) {
+                            new RuntimeException(e);
+                        }
 
 
 
@@ -296,8 +167,8 @@ public class ListClassesExample {
             } catch (IndexOutOfBoundsException | ParseProblemException | IOException e) {
                 new RuntimeException(e);
             }
-
-
+//
+//
         }).explore(projectDir);
     }
 
@@ -320,9 +191,9 @@ public class ListClassesExample {
 //        }
 
 //        if(!fileContents.contains(path)){
-            BufferedWriter writer = new BufferedWriter(new FileWriter("out.txt", true));
-            writer.append(text+"\n");
-            writer.close();
+        BufferedWriter writer = new BufferedWriter(new FileWriter("out1.txt", true));
+        writer.append(text+"\n");
+        writer.close();
 //        }
 
 
@@ -340,19 +211,19 @@ public class ListClassesExample {
         ArrayList<String> arrlist = new ArrayList<String>();
 //        arrlist.add("cn.xender");
 //        arrlist.add("com.apps.go.clean.boost.master");
-//        arrlist.add("com.apusapps.launcher");
+        arrlist.add("com.apusapps.launcher");
 //        arrlist.add("com.azarlive.android");
 //        arrlist.add("com.campmobile.snow");
 //        arrlist.add("com.cmcm.lite");
 //        arrlist.add("com.cmcm.locker");
 //        arrlist.add("com.commsource.beautyplus");
-
-
+//
+//
 //        arrlist.add("com.contextlogic.wish");
 //        arrlist.add("com.cricbuzz.android");
 //        arrlist.add("com.cyberlink.youcammakeup");
 //        arrlist.add("com.cyberlink.youperfect");
-
+//
 //        arrlist.add("com.domobile.applock");
 //        arrlist.add("com.dotc.ime.latin.flash");
 //        arrlist.add("com.fundevs.app.mediaconverter");
@@ -367,15 +238,15 @@ public class ListClassesExample {
 //        arrlist.add("com.joeware.android.gpulumera");
 //        arrlist.add("com.joom");
 //        arrlist.add("com.lazada.android");
-
-        arrlist.add("com.intsig.camscanner");
 //
-//        for (int counter = 0; counter < arrlist.size(); counter++) {
-//            String id_app = arrlist.get(counter);
-//            String AppDir = AppsDir+id_app+"/";
-//            File projectDir = new File(AppDir);
-//            listClasses(projectDir, id_app);
-//        }
+//        arrlist.add("com.cyberlink.youcammakeup");
+
+        for (int counter = 0; counter < arrlist.size(); counter++) {
+            String id_app = arrlist.get(counter);
+            String AppDir = AppsDir+id_app+"/";
+            File projectDir = new File(AppDir);
+            listClasses(projectDir, id_app);
+        }
 //        File file = new File(AppsDir);
 //        String[] directories = file.list(new FilenameFilter(){
 //
@@ -385,17 +256,17 @@ public class ListClassesExample {
 //            }
 //        });
 //        ArrayList<String> arrlist =  new ArrayList<String>(Arrays.asList(directories));
-//        System.out.println(arrlist);
-
-
-
-
-        for (int counter = 0; counter < arrlist.size(); counter++) {
-            String id_app = arrlist.get(counter);
-            String AppDir = AppsDir+id_app+"/";
-            File projectDir = new File(AppDir);
-            listClasses(projectDir, id_app);
-        }
+////        System.out.println(arrlist);
+//
+//
+//
+//
+//        for (int counter = 0; counter < arrlist.size(); counter++) {
+//            String id_app = arrlist.get(counter);
+//            String AppDir = AppsDir+id_app+"/";
+//            File projectDir = new File(AppDir);
+//            listClasses(projectDir, id_app);
+//        }
 
     }
 }
