@@ -211,7 +211,7 @@ public class ListClassesExample {
         ArrayList<String> arrlist = new ArrayList<String>();
 //        arrlist.add("cn.xender");
 //        arrlist.add("com.apps.go.clean.boost.master");
-        arrlist.add("com.apusapps.launcher");
+//        arrlist.add("com.apusapps.launcher");
 //        arrlist.add("com.azarlive.android");
 //        arrlist.add("com.campmobile.snow");
 //        arrlist.add("com.cmcm.lite");
@@ -239,7 +239,15 @@ public class ListClassesExample {
 //        arrlist.add("com.joom");
 //        arrlist.add("com.lazada.android");
 //
-//        arrlist.add("com.cyberlink.youcammakeup");
+        arrlist.add("com.lbe.parallel.intl");
+        arrlist.add("com.linecorp.b612.android");
+        arrlist.add("com.ludashi.dualspace");
+        arrlist.add("com.lyrebirdstudio.collage");
+        arrlist.add("com.lyrebirdstudio.montagenscolagem");
+        arrlist.add("com.melodis.midomiMusicIdentifier.freemium");
+        arrlist.add("com.mobilemotion.dubsmash");
+        arrlist.add("com.nexstreaming.app.kinemasterfree");
+        arrlist.add("com.ogqcorp.bgh");
 
         for (int counter = 0; counter < arrlist.size(); counter++) {
             String id_app = arrlist.get(counter);
