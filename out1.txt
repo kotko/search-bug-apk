@@ -1,0 +1,70 @@
+APP ID: com.uc.vmate
+/sources/com/p000uc/vmate/p014ui/p019me/Picture2Activity.java
+=============================================================
+Optional[stringExtra = intent.getStringExtra("image_url")]
+
+APP ID: com.telcel.contenedor
+/sources/com/krux/androidsdk/aggregator/EventPublisherService.java
+==================================================================
+Optional[C1597c.m927a().mo20639a(intent.getStringExtra("request_url"))]
+
+APP ID: com.telcel.contenedor
+/sources/com/claroColombia/contenedor/utils/ImageDownloader.java
+================================================================
+Optional[stringExtra = intent.getStringExtra("url")]
+
+APP ID: com.telcel.contenedor
+/sources/com/urbanairship/ChannelCaptureActivity.java
+=====================================================
+Optional[stringExtra2 = intent.getStringExtra("url")]
+
+APP ID: com.studiosol.palcomp3
+/sources/com/google/android/gms/internal/ads/zzvt.java
+======================================================
+Optional[queryParameter = uri.getQueryParameter("url")]
+
+APP ID: com.studiosol.palcomp3
+/sources/com/facebook/ads/internal/p009a/C1806f.java
+====================================================
+Optional[queryParameter = this.f6297f.getQueryParameter("store_url_web_fallback")]
+
+APP ID: com.studiosol.palcomp3
+/sources/com/facebook/ads/internal/p007a/C1401f.java
+====================================================
+Optional[queryParameter = this.f4905f.getQueryParameter("store_url_web_fallback")]
+
+APP ID: com.studiosol.palcomp3
+/sources/com/mopub/common/util/Intents.java
+===========================================
+Optional[queryParameter = uri.getQueryParameter("url")]
+
+APP ID: com.truecaller
+/sources/com/inmobi/commons/core/utilities/C11106b.java
+=======================================================
+Optional[return Intent.parseUri(str, 1).getStringExtra("browser_fallback_url");]
+
+APP ID: com.truecaller
+/sources/com/facebook/ads/internal/p141a/C3217e.java
+====================================================
+Optional[queryParameter2 = this.f9435e.getQueryParameter("store_url_web_fallback")]
+
+APP ID: com.tripadvisor.tripadvisor
+/sources/com/tripadvisor/android/lib/tamobile/shoppingcart/confirmation/CartConfirmationActivity.java
+=====================================================================================================
+Optional[stringExtra3 = intent.getStringExtra("intent_confirmation_voucher_url")]
+
+APP ID: com.tripadvisor.tripadvisor
+/sources/com/tripadvisor/android/lib/tamobile/activities/booking/mybooking/AttractionVoucherActivity.java
+=========================================================================================================
+Optional[stringExtra = getIntent().getStringExtra("voucher_url")]
+
+APP ID: com.tripadvisor.tripadvisor
+/sources/com/tripadvisor/android/lib/tamobile/activities/ExternalWebViewActivity.java
+=====================================================================================
+Optional[stringExtra = parseUri.getStringExtra("browser_fallback_url")]
+
+APP ID: com.tripadvisor.tripadvisor
+/sources/com/tripadvisor/android/login/samsung/SamsungLoginTransparentActivity.java
+===================================================================================
+Optional[stringExtra2 = intent.getStringExtra("api_server_url")]
+
