@@ -98,9 +98,6 @@ public class ListClassesExample {
                                                         }
 
                                                         if(!fileContents.contains(path)) {
-//                                                                System.out.println(CurrentFileName);
-//                                                                System.out.println(ActivityList);
-
                                                             try {
                                                                 writeFile2("APP ID: " + id_app);
                                                                 writeFile2(path);
@@ -249,49 +246,86 @@ public class ListClassesExample {
 //        arrlist.add("com.nexstreaming.app.kinemasterfree");
 //        arrlist.add("com.ogqcorp.bgh");
 
-        arrlist.add("com.uc.iflow");
-        arrlist.add("com.uc.vmate");
-        arrlist.add("com.telcel.contenedor");
-        arrlist.add("com.studiosol.palcomp3");
-        arrlist.add("com.truecaller");
-        arrlist.add("com.tripadvisor.tripadvisor");
-        arrlist.add("com.rsupport.mvagent");
-        arrlist.add("com.quvideo.xiaoying");
-        arrlist.add("com.tinder");
-        arrlist.add("com.lyft.android.driver");
-        arrlist.add("me.lyft.android");
-        arrlist.add("ru.yandex.yandexnavi");
-        arrlist.add("com.yandex.browser");
-        arrlist.add("com.snapchat.android");
-        arrlist.add("com.xoom.android.app");
-        arrlist.add("com.paypal.android.p2pmobile");
-        arrlist.add("com.my.mail");
-        arrlist.add("com.dropbox.android");
-//        arrlist.add("com.shopify.mobile");
-        arrlist.add("com.grabtaxi.driver2");
-        arrlist.add("com.grabtaxi.passenger");
-        arrlist.add("com.grab.food.dax");
-        arrlist.add("com.shopify.pos");
-        arrlist.add("ru.ok.live");
-        arrlist.add("ru.ok.messages");
-        arrlist.add("ru.ok.android");
-        arrlist.add("ru.yandex.yandexmaps");
-        arrlist.add("com.vk.quiz");
-        arrlist.add("com.vk.admin");
-        arrlist.add("com.spotify.s4a");
-        arrlist.add("com.spotify.music");
-        arrlist.add("com.vkontakte.android");
-        arrlist.add("com.venmo");
-        arrlist.add("com.paypal.here");
-        arrlist.add("ru.yandex.mail");
-        arrlist.add("ru.yandex.music");
-        arrlist.add("ru.yandex.metro");
-        arrlist.add("com.pinterest");
-        arrlist.add("ru.mail.calendar");
-        arrlist.add("com.airbnb.android");
-        arrlist.add("ru.mail.mailapp");
-        arrlist.add("com.dropbox.paper");
-        arrlist.add("com.priceline.android.negotiator");
+//        arrlist.add("com.uc.iflow");
+//        arrlist.add("com.uc.vmate");
+//        arrlist.add("com.telcel.contenedor");
+//        arrlist.add("com.studiosol.palcomp3");
+//        arrlist.add("com.truecaller");
+//        arrlist.add("com.tripadvisor.tripadvisor");
+//        arrlist.add("com.rsupport.mvagent");
+//        arrlist.add("com.quvideo.xiaoying");
+//        arrlist.add("com.tinder");
+//        arrlist.add("com.lyft.android.driver");
+//        arrlist.add("me.lyft.android");
+//        arrlist.add("ru.yandex.yandexnavi");
+//        arrlist.add("com.yandex.browser");
+//        arrlist.add("com.snapchat.android");
+//        arrlist.add("com.xoom.android.app");
+//        arrlist.add("com.paypal.android.p2pmobile");
+//        arrlist.add("com.my.mail");
+//        arrlist.add("com.dropbox.android");
+////        arrlist.add("com.shopify.mobile");
+//        arrlist.add("com.grabtaxi.driver2");
+//        arrlist.add("com.grabtaxi.passenger");
+//        arrlist.add("com.grab.food.dax");
+//        arrlist.add("com.shopify.pos");
+//        arrlist.add("ru.ok.live");
+//        arrlist.add("ru.ok.messages");
+//        arrlist.add("ru.ok.android");
+//        arrlist.add("ru.yandex.yandexmaps");
+//        arrlist.add("com.vk.quiz");
+//        arrlist.add("com.vk.admin");
+//        arrlist.add("com.spotify.s4a");
+//        arrlist.add("com.spotify.music");
+//        arrlist.add("com.vkontakte.android");
+//        arrlist.add("com.venmo");
+//        arrlist.add("com.paypal.here");
+//        arrlist.add("ru.yandex.mail");
+//        arrlist.add("ru.yandex.music");
+//        arrlist.add("ru.yandex.metro");
+//        arrlist.add("com.pinterest");
+//        arrlist.add("ru.mail.calendar");
+//        arrlist.add("com.airbnb.android");
+//        arrlist.add("ru.mail.mailapp");
+//        arrlist.add("com.dropbox.paper");
+//        arrlist.add("com.priceline.android.negotiator");
+
+//        arrlist.add("io.faceapp");
+//        arrlist.add("in.startv.hotstar");
+//        arrlist.add("flipboard.app");
+//        arrlist.add("com.zentertain.photoeditor");
+//        arrlist.add("com.zentertain.photocollage");
+//        arrlist.add("com.xvideostudio.videoeditor");
+//        arrlist.add("com.surpax.ledflashlight.panel");
+//        arrlist.add("com.stupeflix.replay");
+//        arrlist.add("com.studiosol.palcomp3");
+//        arrlist.add("com.sirma.mobile.bible.android");
+//        arrlist.add("com.sgiggle.production");
+//        arrlist.add("com.glu.deerhunt2");
+//        arrlist.add("com.kabam.marvelbattle");
+
+        arrlist.add("air.com.hypah.io.slither");
+        arrlist.add("all.video.downloader.allvideodownloader");
+        arrlist.add("app.buzz.share");
+        arrlist.add("at.ner.lepsWorld2");
+        arrlist.add("bubbleshooter.orig");
+        arrlist.add("cn.wps.moffice_eng");
+        arrlist.add("cn.xender");
+        arrlist.add("com.adobe.psmobile");
+        arrlist.add("com.adobe.reader");
+        arrlist.add("com.aim.racing");
+        arrlist.add("com.alibaba.aliexpresshd");
+        arrlist.add("com.amazon.avod.thirdpartyclient");
+        arrlist.add("com.amazon.kindle");
+        arrlist.add("com.amazon.mp3");
+        arrlist.add("com.amazon.mShop.android.shopping");
+        arrlist.add("com.android.chrome");
+        arrlist.add("com.ansangha.drdriving");
+        arrlist.add("com.antivirus");
+        arrlist.add("com.app.downloadmanager");
+        arrlist.add("com.apps.go.clean.boost.master");
+
+
 
         for (int counter = 0; counter < arrlist.size(); counter++) {
             String id_app = arrlist.get(counter);
