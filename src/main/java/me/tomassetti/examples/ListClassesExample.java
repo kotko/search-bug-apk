@@ -16,6 +16,7 @@ import me.tomassetti.support.DirExplorer;
 //import sun.tools.java.ClassDeclaration;
 
 import java.io.*;
+import com.google.common.base.Strings;
 import java.util.*;
 
 
@@ -71,10 +72,16 @@ public class ListClassesExample {
 
 //                                CompilationUnit compilationUnit = StaticJavaParser.parse("class A { }");
 //                                Optional<ClassExpr> classA = n;
-                                System.out.println("APP ID: "+ id_app);
-                                System.out.println(path);
-                                System.out.println(Strings.repeat("=", path.length()));
-                                System.out.println(n);
+
+                                if(n.toString().matches(".*new Intent\\(\".*")){
+                                    System.out.println("APP ID: "+ id_app);
+                                    System.out.println(path);
+                                    System.out.println(Strings.repeat("=", path.length()));
+                                    System.out.println(n);
+                                    System.out.println();
+                                }
+//                                System.out.println(n.getArguments());
+
 //                                CompilationUnit compilationUnit = StaticJavaParser.parse(file.toString());
 //                                Optional<ClassOrInterfaceDeclaration> classA = compilationUnit.getClassByName("InputStreamReader");
 //                                System.out.println(classA);
