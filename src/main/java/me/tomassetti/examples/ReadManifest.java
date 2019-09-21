@@ -66,7 +66,7 @@ public class ReadManifest {
                                 if (current.getNodeType() == Node.ELEMENT_NODE) {
                                     Element element = (Element) current;
                                     if (element.getTagName().equals("intent-filter")) {
-                                        if(!arrlist.contains(ActivityName)){
+                                        if(!arrlist.contains(ActivityName)){ // && !exported.equals("false")
                                             arrlist.add(ActivityName);
                                         }
                                     }
