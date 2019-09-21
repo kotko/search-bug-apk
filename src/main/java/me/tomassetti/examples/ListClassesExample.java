@@ -43,14 +43,9 @@ public class ListClassesExample {
                     public void visit(ObjectCreationExpr n, Object arg) {
                         super.visit(n, arg);
 
-//                                    System.out.println(n.getName().toString());
-//                                    System.out.println(n);
-//                        InputStreamReader
-
                         String[] bits = path.split("/");
                         String ActivityNameString = bits[bits.length-1];
                         String ActivityName = ActivityNameString.replace(".java", "");
-
 
                         final String files = "out1.txt";
                         String line = null;
@@ -68,27 +63,22 @@ public class ListClassesExample {
 
                         if(!fileContents.contains(path)) {
                             if(ActivityList.contains(ActivityName)) {
-
-
-//                                CompilationUnit compilationUnit = StaticJavaParser.parse("class A { }");
-//                                Optional<ClassExpr> classA = n;
-
                                 if(n.toString().matches(".*new Intent\\(\".*")){
                                     System.out.println("APP ID: "+ id_app);
                                     System.out.println(path);
                                     System.out.println(Strings.repeat("=", path.length()));
                                     System.out.println(n);
                                     System.out.println();
+                                    try {
+                                        writeFile2("APP ID: " + id_app);
+                                        writeFile2(path);
+                                        writeFile2(Strings.repeat("=", path.length()));
+                                        writeFile2(n.toString());
+                                        writeFile2("");
+                                    } catch (IOException e) {
+                                        e.printStackTrace();
+                                    }
                                 }
-//                                System.out.println(n.getArguments());
-
-//                                CompilationUnit compilationUnit = StaticJavaParser.parse(file.toString());
-//                                Optional<ClassOrInterfaceDeclaration> classA = compilationUnit.getClassByName("InputStreamReader");
-//                                System.out.println(classA);
-//                                n.findAll(FieldDeclaration.class).stream()
-//                                        .filter(f -> f.isPublic() && !f.isStatic())
-//                                        .forEach(f -> System.out.println("Check field at line " +
-//                                                f.getRange().map(r -> r.begin.line).orElse(-1)));
                             }
                         }
 
@@ -230,28 +220,8 @@ public class ListClassesExample {
 //        listClasses(projectDir);
 
 
-        ArrayList<String> arrlist = new ArrayList<String>();
-        arrlist.add("org.telegram.messenger");
-
-
-        for (int counter = 0; counter < arrlist.size(); counter++) {
-            String id_app = arrlist.get(counter);
-            String AppDir = AppsDir+id_app+"/";
-            File projectDir = new File(AppDir);
-            listClasses(projectDir, id_app);
-        }
-//        File file = new File(AppsDir);
-//        String[] directories = file.list(new FilenameFilter(){
-//
-//            @Override
-//            public boolean accept(File current, String name) {
-//                return new File(current, name).isDirectory();
-//            }
-//        });
-//        ArrayList<String> arrlist =  new ArrayList<String>(Arrays.asList(directories));
-////        System.out.println(arrlist);
-//
-//
+//        ArrayList<String> arrlist = new ArrayList<String>();
+//        arrlist.add("org.telegram.messenger");
 //
 //
 //        for (int counter = 0; counter < arrlist.size(); counter++) {
@@ -260,6 +230,26 @@ public class ListClassesExample {
 //            File projectDir = new File(AppDir);
 //            listClasses(projectDir, id_app);
 //        }
+        File file = new File(AppsDir);
+        String[] directories = file.list(new FilenameFilter(){
+
+            @Override
+            public boolean accept(File current, String name) {
+                return new File(current, name).isDirectory();
+            }
+        });
+        ArrayList<String> arrlist =  new ArrayList<String>(Arrays.asList(directories));
+//        System.out.println(arrlist);
+
+
+
+
+        for (int counter = 0; counter < arrlist.size(); counter++) {
+            String id_app = arrlist.get(counter);
+            String AppDir = AppsDir+id_app+"/";
+            File projectDir = new File(AppDir);
+            listClasses(projectDir, id_app);
+        }
 
     }
 }
