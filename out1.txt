@@ -1,0 +1,40 @@
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/DeepLinkActivity.java
+===============================================
+new Intent("android.intent.action.SENDTO", !TextUtils.isEmpty(str9) ? Uri.parse("smsto:".concat(String.valueOf(str9))) : Uri.parse("smsto:"))
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/setting/PushSettingActivity.java
+==========================================================
+new Intent("android.settings.CHANNEL_NOTIFICATION_SETTINGS")
+
+APP ID: com.xvideostudio.videoeditor
+/sources/com/xvideostudio/videoeditor/activity/CameraPermissionActivity.java
+============================================================================
+new Intent("android.settings.APPLICATION_DETAILS_SETTINGS")
+
+APP ID: com.xvideostudio.videoeditor
+/sources/com/xvideostudio/videoeditor/activity/SplashActivity.java
+==================================================================
+new Intent("android.intent.action.VIEW", Uri.parse(extras.getString("url")))
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/AJRJarvisSplash.java
+=============================================
+new Intent("android.intent.action.MAIN", Uri.EMPTY, this, AJRLauncherUtility.class)
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/wallet/activity/AJRQRActivity.java
+===========================================================
+new Intent("android.intent.action.VIEW")
+
+APP ID: net.one97.paytm
+/sources/com/google/zxing/client/android/encode/EncodeActivity.java
+===================================================================
+new Intent("android.intent.action.SEND", Uri.parse("mailto:"))
+
+APP ID: net.one97.paytm
+/sources/com/urbanairship/actions/RateAppActivity.java
+======================================================
+new Intent("android.intent.action.VIEW", uri)
+

@@ -68,12 +68,14 @@ public class ListClassesExample {
                                     System.out.println(path);
                                     System.out.println(Strings.repeat("=", path.length()));
                                     System.out.println(n);
+                                    System.out.println(Strings.repeat("+", path.length()));
                                     System.out.println();
                                     try {
                                         writeFile2("APP ID: " + id_app);
                                         writeFile2(path);
                                         writeFile2(Strings.repeat("=", path.length()));
                                         writeFile2(n.toString());
+                                        writeFile2(Strings.repeat("+", path.length()));
                                         writeFile2("");
                                     } catch (IOException e) {
                                         e.printStackTrace();
