@@ -26,6 +26,29 @@ public class ListClassesExample {
 
 
 
+        ArrayList<String> AndroidActions = new ArrayList<String>();
+        AndroidActions.add("android.intent.action.INSTALL_PACKAGE");
+        AndroidActions.add("android.settings.MANAGE_UNKNOWN_APP_SOURCES");
+        AndroidActions.add("android.support.BIND_NOTIFICATION_SIDE_CHANNEL");
+        AndroidActions.add("android.settings.AIRPLANE_MODE_SETTINGS");
+        AndroidActions.add("android.intent.action.VIEW");
+        AndroidActions.add("android.media.action.IMAGE_CAPTURE");
+        AndroidActions.add("android.speech.action.WEB_SEARCH");
+        AndroidActions.add("android.settings.APPLICATION_DETAILS_SETTINGS");
+        AndroidActions.add("android.settings.MANAGE_UNKNOWN_APP_SOURCES");
+        AndroidActions.add("android.intent.action.DIAL");
+        AndroidActions.add("android.settings.LOCATION_SOURCE_SETTINGS");
+        AndroidActions.add("android.intent.action.MEDIA_BUTTON");
+        AndroidActions.add("com.google.firebase.MESSAGING_EVENT");
+        AndroidActions.add("com.google.android.c2dm.intent.REGISTER");
+        AndroidActions.add("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        AndroidActions.add("android.intent.action.SENDTO");
+        AndroidActions.add("android.intent.action.GET_CONTENT");
+        AndroidActions.add("android.settings.action.MANAGE_OVERLAY_PERMISSION");
+
+
+
+
         System.out.println("APP ID: "+ id_app);
         String ManifestApp = "/Users/kot0x1/Documents/hackerone/sources/"+id_app+"/resources/AndroidManifest.xml";
         System.out.println("Manifest: "+ ManifestApp);
@@ -62,26 +85,40 @@ public class ListClassesExample {
                         }
 
                         if(!fileContents.contains(path)) {
-                            if(ActivityList.contains(ActivityName)) {
+//                            if(ActivityList.contains(ActivityName)) {
                                 if(n.toString().matches(".*new Intent\\(\".*")){
-                                    System.out.println("APP ID: "+ id_app);
-                                    System.out.println(path);
-                                    System.out.println(Strings.repeat("=", path.length()));
-                                    System.out.println(n);
-                                    System.out.println(Strings.repeat("+", path.length()));
-                                    System.out.println();
-                                    try {
-                                        writeFile2("APP ID: " + id_app);
-                                        writeFile2(path);
-                                        writeFile2(Strings.repeat("=", path.length()));
-                                        writeFile2(n.toString());
-                                        writeFile2(Strings.repeat("+", path.length()));
-                                        writeFile2("");
-                                    } catch (IOException e) {
-                                        e.printStackTrace();
+
+                                    String Action = n.getArguments().get(0).toString();
+                                    Action = Action.replace("\"", "");
+                                    if(AndroidActions.contains(Action) || Action.matches("androidx.work.*") || Action.matches("android.intent.action.*") || Action.matches("com.google.*")){
+
+                                    }else{
+                                        System.out.println("APP ID: "+ id_app);
+                                        System.out.println(path);
+                                        System.out.println(Strings.repeat("=", path.length()));
+                                        System.out.println(n);
+                                        System.out.println(Strings.repeat("+", path.length()));
+                                        System.out.println();
+                                        System.out.println();
+                                        try {
+                                            writeFile2("APP ID: " + id_app);
+                                            writeFile2(path);
+                                            writeFile2(Strings.repeat("=", path.length()));
+                                            writeFile2(n.toString());
+                                            writeFile2(Strings.repeat("+", path.length()));
+                                            writeFile2("");
+                                            writeFile2("");
+                                        } catch (IOException e) {
+                                            e.printStackTrace();
+                                        }
                                     }
+//                                        System.out.println(Action);
+
+
+
+
                                 }
-                            }
+//                            }
                         }
 
 
@@ -244,13 +281,25 @@ public class ListClassesExample {
 //        System.out.println(arrlist);
 
 
-
-
+        int totalLines = 0;
+        int lineNumber = 1;
+        double x = 0;
         for (int counter = 0; counter < arrlist.size(); counter++) {
+
             String id_app = arrlist.get(counter);
             String AppDir = AppsDir+id_app+"/";
             File projectDir = new File(AppDir);
             listClasses(projectDir, id_app);
+
+            float percent = lineNumber * 100f / arrlist.size();
+            if (Math.round(percent) != x) {
+                System.out.println(x + "% read.");
+                x = Math.round(percent);
+//                System.out.println(x + "% read.");
+            }
+            lineNumber++;
+
+
         }
 
     }

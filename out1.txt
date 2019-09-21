@@ -1,40 +1,266 @@
+APP ID: org.telegram.messenger
+/sources/org/telegram/p006ui/Components/voip/VoIPHelper.java
+============================================================
+new Intent("android.settings.AIRPLANE_MODE_SETTINGS")
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: org.telegram.messenger
+/sources/org/telegram/messenger/XiaomiUtilities.java
+====================================================
+new Intent("miui.intent.action.APP_PERM_EDITOR")
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: org.telegram.messenger
+/sources/org/telegram/messenger/NotificationsService.java
+=========================================================
+new Intent("org.telegram.start")
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: org.telegram.messenger
+/sources/org/telegram/messenger/NotificationBadge.java
+======================================================
+new Intent("launcher.action.CHANGE_APPLICATION_NOTIFICATION_NUM")
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
 APP ID: sg.bigo.live
-/sources/p155sg/bigo/live/DeepLinkActivity.java
-===============================================
-new Intent("android.intent.action.SENDTO", !TextUtils.isEmpty(str9) ? Uri.parse("smsto:".concat(String.valueOf(str9))) : Uri.parse("smsto:"))
+/sources/p155sg/bigo/alive/awake/pull/C11363z.java
+==================================================
+new Intent("android.intent.bigo.wakeup.action")
+++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/sdk/network/p777y/C25403p.java
+===================================================
+new Intent("diagnose_network_action")
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/sdk/network/p758b/p762z/C25083m.java
+=========================================================
+new Intent("stat_sdk_front_ip_result_action")
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/sdk/p783z/C25611y.java
+===========================================
+new Intent("risk_app_install_action")
++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/themeroom/C22632af.java
+=================================================
+new Intent("sg.bigo.live.action.THEME_MIC_PREPARE_GIVE_UP")
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/room/activities/ActivitiesManager.java
+================================================================
+new Intent("sg.bigo.live.ACTION_ACTIVITY_RESOURCE")
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/room/controllers/p644x/C21503y.java
+=============================================================
+new Intent("sg.bigo.live.action.PLAY_CENTER_DATA_RES")
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/imchat/NewChatBaseActivity.java
+=========================================================
+new Intent("sg.bigo.live.new_chat_close")
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/imchat/manager/C16901p.java
+=====================================================
+new Intent("sg.bigo.live.ACTION_MESSAGE")
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/collocation/p452z/C12449v.java
+========================================================
+new Intent("sg.bigo.live.action.TIMEOUT_CONFIG_UPDATE")
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/p535j/C17253s.java
+============================================
+new Intent("sg.bigo.live.action.NOTIFY_ADD_FOLLOW")
+++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/p535j/C17254t.java
+============================================
+new Intent("sg.bigo.live.action.NOTIFY_DELETE_FOLLOW")
+++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/p535j/C17242m.java
+============================================
+new Intent("biu_relation_refresh_notify")
+++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/livefloatwindow/LiveFloatWindowService.java
+=====================================================================
+new Intent("action.live_window_closed")
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/component/endpage/C13853p.java
+========================================================
+new Intent("android.settings.SETTINGS")
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/user/C23529b.java
+===========================================
+new Intent("sg.bigo.live.ACTION_SHOW_HAPPY_POP_WINDOW")
++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/user/C23607dv.java
+============================================
+new Intent("sg.bigo.live.action.SYNC_USER_INFO")
+++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/accountAuth/Login.java
+================================================
+new Intent("sg.bigo.live.action.LOGIN_TROUBLE")
+++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/gift/C15862cm.java
+============================================
+new Intent("sg.bigo.live.ACTION_NEW_GIFT_ONLINE")
+++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/gift/giftbox/C15909x.java
+===================================================
+new Intent("sg.bigo.live.ACTION_GIFT_BOX_PUSH")
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/manager/C18540z.java
+==============================================
+new Intent("sg.bigo.live.action.SHOW_FEEDBACK_DIALOG")
+++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/manager/payment/C18297i.java
+======================================================
+new Intent("sg.bigo.live.action.ACTION_GIFT_STATUS_CHANGED")
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/tieba/club/view/C22704b.java
+======================================================
+new Intent("action_clean_unread")
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
 
 APP ID: sg.bigo.live
 /sources/p155sg/bigo/live/setting/PushSettingActivity.java
 ==========================================================
 new Intent("android.settings.CHANNEL_NOTIFICATION_SETTINGS")
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-APP ID: com.xvideostudio.videoeditor
-/sources/com/xvideostudio/videoeditor/activity/CameraPermissionActivity.java
-============================================================================
-new Intent("android.settings.APPLICATION_DETAILS_SETTINGS")
 
-APP ID: com.xvideostudio.videoeditor
-/sources/com/xvideostudio/videoeditor/activity/SplashActivity.java
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/community/mediashare/mvp/presenter/C12634w.java
+=========================================================================
+new Intent("sg.bigo.live.action.NOTIFY_KANKAN_VIDEO_LIKE_CHANGED")
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/community/mediashare/mvp/presenter/C12622k.java
+=========================================================================
+new Intent("sg.bigo.live.action.NOTIFY_KANKAN_VIDEO_DELETED")
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/community/mediashare/mvp/presenter/C12618g.java
+=========================================================================
+new Intent("sg.bigo.live.action.NOTIFY_KANKAN_VIDEO_LIKE_CHANGED")
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/community/mediashare/utils/C12916aq.java
 ==================================================================
-new Intent("android.intent.action.VIEW", Uri.parse(extras.getString("url")))
+new Intent("sg.bigo.live.action.NOTIFY_KANKAN_VIDEO_PUBLISH")
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-APP ID: net.one97.paytm
-/sources/net/one97/paytm/AJRJarvisSplash.java
-=============================================
-new Intent("android.intent.action.MAIN", Uri.EMPTY, this, AJRLauncherUtility.class)
 
-APP ID: net.one97.paytm
-/sources/net/one97/paytm/wallet/activity/AJRQRActivity.java
-===========================================================
-new Intent("android.intent.action.VIEW")
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/community/mediashare/utils/C12952j.java
+=================================================================
+new Intent("sg.bigo.live.action.NOTIFY_KANKAN_POST_INFO_CHANGED")
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-APP ID: net.one97.paytm
-/sources/com/google/zxing/client/android/encode/EncodeActivity.java
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/community/mediashare/p458ui/C12879t.java
+==================================================================
+new Intent("sg.bigo.live.action.NOTIFY_VIDEO_PLAYED")
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/community/mediashare/p458ui/C12854ak.java
 ===================================================================
-new Intent("android.intent.action.SEND", Uri.parse("mailto:"))
+new Intent("sg.bigo.live.action.NOTIFY_KAN_KAN_FAILED_VIDEO_DELETED")
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-APP ID: net.one97.paytm
-/sources/com/urbanairship/actions/RateAppActivity.java
-======================================================
-new Intent("android.intent.action.VIEW", uri)
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/community/mediashare/VideoDetailFragment.java
+=======================================================================
+new Intent("sg.bigo.live.action.NOTIFY_KANKAN_VIDEO_DELETED")
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/p666t/C22564y.java
+============================================
+new Intent("action.bigo_multi_process_config")
+++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/C12406ci.java
+=======================================
+new Intent("sg.bigo.live.ACTION_OWNER_END_FANS_COUNT")
++++++++++++++++++++++++++++++++++++++++
+
 
