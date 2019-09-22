@@ -49,8 +49,9 @@ public class ReadManifest {
                     Object enabled = eElement.getAttribute("android:enabled");
                     Object permission = eElement.getAttribute("android:permission");
 
-                    String[] bits = eElement.getAttribute("android:name").split("\\.");
-                    String ActivityName = bits[bits.length-1];
+                    String ActivityName = eElement.getAttribute("android:name");
+//                    String[] bits = eElement.getAttribute("android:name").split("\\.");
+//                    String ActivityName = bits[bits.length-1];
 
 //                    String ActivityName = eElement.getAttribute("android:name");
 
@@ -67,6 +68,8 @@ public class ReadManifest {
                                     Element element = (Element) current;
                                     if (element.getTagName().equals("intent-filter")) {
                                         if(!arrlist.contains(ActivityName)){ // && !exported.equals("false")
+                                            ActivityName = ActivityName.replace(".", "/");
+                                            ActivityName = "/sources/"+ActivityName+".java";
                                             arrlist.add(ActivityName);
                                         }
                                     }
