@@ -181,6 +181,10 @@ public class ListClassesExample {
 //                                                        System.out.println(ActivityNames);
 
 
+//                                                        String[] bitss = path.split("/");
+//                                                        String ActivityNameString = bitss[bitss.length-1];
+//                                                        String ActivityName = ActivityNameString.replace(".java", "");
+
 
                                                         if(!fileContents.contains(path)) {
 
@@ -208,7 +212,7 @@ public class ListClassesExample {
                                                                             act = act.replace(";", "");
                                                                             act = act.replace(" ", "");
                                                                             act = act.replace("\n", "");
-                                                                            if(act.equals(ActivityNamess)){
+                                                                            if(act.equals(ActivityNamess) || ActivityList.contains(path)){
 
                                                                                 try {
                                                                                     writeFile2("APP ID: " + id_app);
@@ -390,7 +394,7 @@ public class ListClassesExample {
 //        listClasses(projectDir);
 
 
-        ArrayList<String> arrlist = new ArrayList<String>();
+//        ArrayList<String> arrlist = new ArrayList<String>();
 //        arrlist.add("cn.xender");
 //        arrlist.add("com.apps.go.clean.boost.master");
 //        arrlist.add("com.apusapps.launcher");
@@ -574,27 +578,7 @@ public class ListClassesExample {
 //        arrlist.add("com.explorationbase.ExplorationLite");
 //        arrlist.add("com.facebook.katana");
 //        arrlist.add("com.facebook.lite");
-        arrlist.add("net.one97.paytm");
-
-        
-
-        for (int counter = 0; counter < arrlist.size(); counter++) {
-            String id_app = arrlist.get(counter);
-            String AppDir = AppsDir+id_app+"/";
-            File projectDir = new File(AppDir);
-            listClasses(projectDir, id_app);
-        }
-//        File file = new File(AppsDir);
-//        String[] directories = file.list(new FilenameFilter(){
-//
-//            @Override
-//            public boolean accept(File current, String name) {
-//                return new File(current, name).isDirectory();
-//            }
-//        });
-//        ArrayList<String> arrlist =  new ArrayList<String>(Arrays.asList(directories));
-////        System.out.println(arrlist);
-//
+//        arrlist.add("net.one97.paytm");
 //
 //
 //
@@ -604,6 +588,26 @@ public class ListClassesExample {
 //            File projectDir = new File(AppDir);
 //            listClasses(projectDir, id_app);
 //        }
+        File file = new File(AppsDir);
+        String[] directories = file.list(new FilenameFilter(){
+
+            @Override
+            public boolean accept(File current, String name) {
+                return new File(current, name).isDirectory();
+            }
+        });
+        ArrayList<String> arrlist =  new ArrayList<String>(Arrays.asList(directories));
+//        System.out.println(arrlist);
+
+
+
+
+        for (int counter = 0; counter < arrlist.size(); counter++) {
+            String id_app = arrlist.get(counter);
+            String AppDir = AppsDir+id_app+"/";
+            File projectDir = new File(AppDir);
+            listClasses(projectDir, id_app);
+        }
 
     }
 }

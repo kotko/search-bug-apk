@@ -1,6 +1,0 @@
-APP ID: net.one97.paytm
-/sources/net/one97/paytm/p516j/C8891a.java
-==========================================
-Optional[cJROrderSummary.getQueryParameter("url").contains("cancel")]
-Found potential vulnalabrity (Activity exported)
-
