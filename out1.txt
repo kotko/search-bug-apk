@@ -1,0 +1,318 @@
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/threeparty/common/BaseWebPageActivity.java
+===============================================================
+Optional[this.mUrl = intent.getStringExtra("url")]
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/web/WebProcessActivity.java
+=====================================================
+Optional[this.mUrl = intent.getStringExtra("url")]
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/web/WebPageForTwitterActivity.java
+============================================================
+Optional[this.mUrl = intent.getStringExtra("url")]
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/gift/props/BaggagePreviewActivity.java
+================================================================
+Optional[stringExtra = getIntent().getStringExtra("url")]
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/DeepLinkActivity.java
+===============================================
+Optional[(Uri) this.intent.getParcelableExtra("android.intent.extra.STREAM")]
+Found potential vulnalabrity (Activity exported)
+
+APP ID: sg.bigo.live
+/sources/p155sg/bigo/live/community/mediashare/p458ui/C12880u.java
+==================================================================
+Optional[stringExtra = intent.getStringExtra("url")]
+
+APP ID: sg.bigo.live
+/sources/com/p300yy/iheima/fgservice/FgWorkService.java
+=======================================================
+Optional[bigoVideoDownload.video_url = intent2.getStringExtra("videourl")]
+
+APP ID: com.xvideostudio.videoeditor
+/sources/com/adt/p073a/C1541d.java
+==================================
+Optional[stringExtra = activity.getIntent().getStringExtra("adurl")]
+
+APP ID: com.xvideostudio.videoeditor
+/sources/com/adt/p073a/C1415ak.java
+===================================
+Optional[this.f4236c = activity.getIntent().getStringExtra("adurl")]
+
+APP ID: com.xvideostudio.videoeditor
+/sources/com/google/android/gms/internal/ads/zzhl.java
+======================================================
+Optional[queryParameter = uri.getQueryParameter("url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/upi/util/UpiWebViewActivity.java
+=========================================================
+Optional[this.mUrl = getIntent().getStringExtra("url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/upi/awareness/view/AwarenessSelectBankActivity.java
+============================================================================
+Optional[this.f47803k = getIntent().getStringExtra("redirection_url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/weex/WeexOfferActivity.java
+====================================================
+Optional[this.f54200b = intent.getStringExtra("url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/brandStore/activity/AJRYoutubeFullScreenPage.java
+==========================================================================
+Optional[stringExtra = getIntent().getStringExtra("url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/oauth/activity/OauthWebViewActivity.java
+=================================================================
+Optional[this.f37985b = getIntent().getStringExtra("webview_url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/AJREmbedWebView.java
+=============================================
+Optional[Uri.parse(parseUri.getStringExtra("browser_fallback_url"))]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/AJRPaytmAutomaticConfirmActivity.java
+==============================================================
+Optional[this.f25543i = intent.getStringExtra("automatic_operator_url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/marketplace/activity/AJRLuckyLifafa.java
+=================================================================
+Optional[this.f35570i = getIntent().getStringExtra("url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/marketplace/search/activity/AJRSearchActivity.java
+===========================================================================
+Optional[this.f35920e = getIntent().getStringExtra("badge_url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/marketplace/infinitegridutils/PostPaymentGridActivity.java
+===================================================================================
+Optional[bundle.putString("uni_p2p_landing_intent_extra_image_url", intent.getStringExtra("uni_p2p_landing_intent_extra_image_url"))]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/utils/C14497ag.java
+============================================
+Optional[cJRHomePageItem.setGiftCardUrl(uri.getQueryParameter("url"))]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/moneytransfer/view/activities/MoneyTransferV3PostPaymentActivity.java
+==============================================================================================
+Optional[this.f36798k = getIntent().getStringExtra("ref_url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/recharge/automatic/activity/AJRAutomaticSelectDuration.java
+====================================================================================
+Optional[this.f40973j = getIntent().getStringExtra("product_image_url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/recharge/automatic/activity/AJRAutomaticSubscriptionTnCWebView.java
+============================================================================================
+Optional[this.f41102a.loadUrl(getIntent().getStringExtra("url"))]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/recharge/automatic/activity/AJRAutomaticSubscriptionSelectCardActivity.java
+====================================================================================================
+Optional[this.f41044g = intent.getStringExtra("product_image_url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/recharge/automatic/activity/AJRAutomaticSubscriptionSummary.java
+=========================================================================================
+Optional[this.f41079k = intent.getStringExtra("product_image_url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/wallet/activity/AJRScanWebView.java
+============================================================
+Optional[Uri.parse(parseUri.getStringExtra("browser_fallback_url"))]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/wallet/p2p/P2PLandingPageActivity.java
+===============================================================
+Optional[this.f53699s = getIntent().getStringExtra("uni_p2p_landing_intent_extra_image_url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/wallet/newdesign/addmoney/view/AJRPostPaymentLuckyLifafa.java
+======================================================================================
+Optional[C8987a.m36571b().mo34754a(getIntent().getStringExtra("lifafa_url"), getIntent().getStringExtra("order_id"))]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/AJRAppWebView.java
+===========================================
+Optional[this.f24827a.loadUrl(getIntent().getStringExtra("url"))]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/verifier/activity/VerifierBasicActivity.java
+=====================================================================
+Optional[stringExtra = intent.getStringExtra("verifier_callback_url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/verifier/activity/VerificationProcessActivity.java
+===========================================================================
+Optional[m51040b(intent.getStringExtra("verifier_callback_url"))]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/AJRUpdateMessage.java
+==============================================
+Optional[this.f25741d = getIntent().getStringExtra("url_type")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/landingpage/activity/InterstitialAdActivity.java
+=========================================================================
+Optional[stringExtra = this.f33316a.getIntent().getStringExtra(this.f33316a.getString(C8994R.string.home_key_interstitial_ad_click_url))]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/landingpage/p529h/C9337c.java
+======================================================
+Optional[TextUtils.isEmpty(intent.getStringExtra("intent_extra_load_target_page_url_type"))]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/deeplink/C8691af.java
+==============================================
+Optional[queryParameter2 = parse.getQueryParameter("url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/deeplink/C8711j.java
+=============================================
+Optional[queryParameter = parse.getQueryParameter("url")]
+
+APP ID: net.one97.paytm
+/sources/net/one97/paytm/deeplink/C8721p.java
+=============================================
+Optional[Uri.parse(uri.getQueryParameter("url"))]
+
+APP ID: net.one97.paytm
+/sources/com/google/zxing/client/android/share/ShareActivity.java
+=================================================================
+Optional[stringExtra = intent.getStringExtra("url")]
+
+APP ID: net.one97.paytm
+/sources/com/urbanairship/ChannelCaptureActivity.java
+=====================================================
+Optional[stringExtra2 = intent.getStringExtra("url")]
+
+APP ID: net.one97.paytm
+/sources/com/paytm/network/activity/AJRCommonNetworkDialogActivity.java
+=======================================================================
+Optional[this.f17552i = intent.getStringExtra("vertical_url")]
+
+APP ID: net.one97.paytm
+/sources/com/travel/AJRTravelHelpFaqWebActivity.java
+====================================================
+Optional[this.travelVerticalUrl = getIntent().getStringExtra("url")]
+
+APP ID: net.one97.paytm
+/sources/com/travel/utils/DeepLinkUtility.java
+==============================================
+Optional[cJRHomePageItem.setGiftCardUrl(uri.getQueryParameter("url"))]
+
+APP ID: com.utorrent.client
+/sources/p049b/p099g/p105c/p107b/p115h/C2157d.java
+==================================================
+Optional[return Intent.parseUri(str, 1).getStringExtra("browser_fallback_url");]
+
+APP ID: com.utorrent.client
+/sources/com/bittorrent/client/Main.java
+========================================
+Optional[(Uri) intent.getParcelableExtra(VideoPlayerActivity.f9484t)]
+Found potential vulnalabrity (Activity exported)
+
+APP ID: com.utorrent.client
+/sources/com/google/android/gms/internal/ads/zzvv.java
+======================================================
+Optional[queryParameter = uri.getQueryParameter("url")]
+
+APP ID: com.utorrent.client
+/sources/com/verizon/ads/webview/MRAIDExpandedActivity.java
+===========================================================
+Optional[stringExtra2 = getIntent().getStringExtra("url")]
+
+APP ID: com.utorrent.client
+/sources/com/mopub/common/util/Intents.java
+===========================================
+Optional[queryParameter = uri.getQueryParameter("url")]
+
+APP ID: jp.naver.linecamera.android
+/sources/p066jp/naver/common/android/bbshelp/BBSHelpActivity.java
+=================================================================
+Optional[stringExtra = getIntent().getStringExtra("url")]
+
+APP ID: jp.naver.linecamera.android
+/sources/p066jp/naver/linecamera/android/activity/EditActivity.java
+===================================================================
+Optional[(EditParam) intent.getParcelableExtra("edit")]
+Found potential vulnalabrity (Activity exported)
+
+APP ID: jp.naver.linecamera.android
+/sources/com/facebook/ads/internal/p005a/C0402c.java
+====================================================
+Optional[queryParameter = uri.getQueryParameter("video_url")]
+
+APP ID: jp.naver.linecamera.android
+/sources/com/facebook/ads/internal/p005a/C0406f.java
+====================================================
+Optional[queryParameter = this.f215f.getQueryParameter("store_url_web_fallback")]
+
+APP ID: com.topfreegames.bikeracefreeworld
+/sources/com/inmobi/commons/core/utilities/C6340b.java
+======================================================
+Optional[return Intent.parseUri(str, 1).getStringExtra("browser_fallback_url");]
+
+APP ID: com.topfreegames.bikeracefreeworld
+/sources/com/google/android/gms/internal/zzhu.java
+==================================================
+Optional[queryParameter = uri.getQueryParameter("url")]
+
+APP ID: com.topfreegames.bikeracefreeworld
+/sources/com/facebook/ads/internal/p107a/C2669f.java
+====================================================
+Optional[queryParameter = this.f8215f.getQueryParameter("store_url_web_fallback")]
+
+APP ID: com.topfreegames.bikeracefreeworld
+/sources/com/facebook/ads/internal/p107a/C2665c.java
+====================================================
+Optional[queryParameter = uri.getQueryParameter("video_url")]
+
+APP ID: video.like
+/sources/p176sg/bigo/live/web/WebPageActivity.java
+==================================================
+Optional[this.mUrl = intent.getStringExtra("url")]
+
+APP ID: video.like
+/sources/p176sg/bigo/live/web/WebPageForTwitterActivity.java
+============================================================
+Optional[this.mUrl = intent.getStringExtra("url")]
+
+APP ID: video.like
+/sources/p176sg/bigo/live/p213v/C22008l.java
+============================================
+Optional[queryParameter = Uri.parse(str).getQueryParameter("url")]
+
+APP ID: video.like
+/sources/p176sg/bigo/live/p213v/C21993ap.java
+=============================================
+Optional[queryParameter5 = parse.getQueryParameter("videourl")]
+
+APP ID: video.like
+/sources/p176sg/bigo/live/p213v/C21992ao.java
+=============================================
+Optional[queryParameter5 = parse.getQueryParameter("videourl")]
+
+APP ID: video.like
+/sources/p176sg/bigo/live/model/live/LiveCameraOwnerActivity.java
+=================================================================
+Optional[this.mOwnerInfo.mo45433z(intent.getIntExtra("extra_live_video_owner_info", 0), intent.getStringExtra("extra_live_video_owner_nickname"), intent.getStringExtra("extra_live_video_owner_avatar_url"))]
+
+APP ID: video.like
+/sources/com/p153yy/iheima/fgservice/FgWorkService.java
+=======================================================
+Optional[bigoVideoDownload.video_url = intent2.getStringExtra("videourl")]
+
