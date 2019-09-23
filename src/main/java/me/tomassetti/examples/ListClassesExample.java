@@ -135,10 +135,10 @@ public class ListClassesExample {
                                     }else if(nn.getName().toString().equals("getStringExtra") || nn.getName().toString().equals("getQueryParameter")){
 //                                    if(nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")){
                                         String field = nn.getArguments().get(0).toString();
-                                        if(field.matches(".*(url|Url|URL).*")){
-                                            System.out.println("APP ID: "+ id_app);
-                                            System.out.println(path);
-                                            System.out.println(Strings.repeat("=", path.length()));
+                                        if(field.matches(".*(?i)(webview|web|browser|link|deeplink|url).*")){
+//                                            System.out.println("APP ID: "+ id_app);
+//                                            System.out.println(path);
+//                                            System.out.println(Strings.repeat("=", path.length()));
 //                                            try {
 //                                                new VoidVisitorAdapter<Object>() {
 //                                                    @Override
@@ -151,19 +151,7 @@ public class ListClassesExample {
                                                         String CurrentActivitys = CurrentActivityss.replace(".java", "");
 
 
-                                                        final String files = "out1.txt";
-                                                        String line = null;
-                                                        ArrayList<String> fileContents = new ArrayList<>();
-                                                        try {
-                                                            FileReader fReader = new FileReader(files);
-                                                            BufferedReader fileBuff = new BufferedReader(fReader);
-                                                            while ((line = fileBuff.readLine()) != null) {
-                                                                fileContents.add(line);
-                                                            }
-                                                            fileBuff.close();
-                                                        } catch (Exception e) {
-                                                            System.out.println(e.getMessage());
-                                                        }
+
 
 
 
@@ -186,7 +174,7 @@ public class ListClassesExample {
 //                                                        String ActivityName = ActivityNameString.replace(".java", "");
 
 
-                                                        if(!fileContents.contains(path)) {
+//                                                        if(!fileContents.contains(path)) {
 
 
 
@@ -194,12 +182,41 @@ public class ListClassesExample {
                                                             for (int counter = 0; counter < ActivityList.size(); counter++) {
                                                                 String curfile = (String) ActivityList.get(counter);
                                                                 curfile = projectDir+curfile;
+
+
+
+
+                                                                String[] bitssss = curfile.split("/");
+                                                                String handleActivityName = bitssss[bitssss.length-1];
+                                                                String handleActivityNamef = handleActivityName.replace(".java", "");
+                                                                final String currentacti = handleActivityNamef;
+
+
                                                                 File curfileFile = new File(curfile);
 //                                                                File curfileFile = new File(curfile);
 //                                                                writer.write("Test data");
 //                                                                System.out.println(curfile);
 //                                                                System.out.println("swewewewewe");
 //                                                                System.out.println(curfile+" dfddf");
+
+
+
+                                                                final String files = "out1.txt";
+                                                                String line = null;
+                                                                ArrayList<String> fileContents = new ArrayList<>();
+                                                                try {
+                                                                    FileReader fReader = new FileReader(files);
+                                                                    BufferedReader fileBuff = new BufferedReader(fReader);
+                                                                    while ((line = fileBuff.readLine()) != null) {
+                                                                        line = line.replace("/", ".");
+                                                                        fileContents.add(line);
+                                                                    }
+                                                                    fileBuff.close();
+                                                                } catch (Exception e) {
+                                                                    System.out.println(e.getMessage());
+                                                                }
+
+
                                                                 try {
                                                                     new VoidVisitorAdapter<Object>() {
                                                                         @Override
@@ -212,9 +229,17 @@ public class ListClassesExample {
                                                                             act = act.replace(";", "");
                                                                             act = act.replace(" ", "");
                                                                             act = act.replace("\n", "");
-                                                                            if(act.equals(ActivityNamess) || ActivityList.contains(path)){
+//                                                                            System.out.println(fileContents);
+
+                                                                            String paths = path.replace("/", ".");
+
+                                                                            if((ActivityList.contains(path) || act.equals(ActivityNamess)) && !fileContents.contains(paths)){
 
                                                                                 try {
+                                                                                    System.out.println("APP ID: "+ id_app);
+                                                                                    System.out.println(path);
+                                                                                    System.out.println(Strings.repeat("=", path.length()));
+
                                                                                     writeFile2("APP ID: " + id_app);
                                                                                     writeFile2(path);
                                                                                     writeFile2(Strings.repeat("=", path.length()));
@@ -225,9 +250,17 @@ public class ListClassesExample {
 
                                                                                 try {
                                                                                     writeFile2(nn.getParentNode().toString());
-                    //                                                                if (ActivityList.contains(ActivityName)) {
-                                                                                        System.out.println("Found potential vulnalabrity (Activity exported)");
-                                                                                        writeFile2("Found potential vulnalabrity (Activity exported)");
+                                                                                    writeFile2("Found potential vulnalabrity (Activity exported)");
+                    //
+                                                                                    if(act.equals(ActivityNamess)){
+                                                                                        writeFile2("Parent activity: "+currentacti);
+                                                                                    }
+                                                                                    System.out.println(nn);
+                                                                                    System.out.println("Found potential vulnalabrity (Activity exported)");
+                                                                                    if(act.equals(ActivityNamess)){
+                                                                                        System.out.println("Parent activity: "+currentacti);
+                                                                                    }
+
                     //                                                                }
                                                                                 } catch (IOException e) {
                                                                                     e.printStackTrace();
@@ -236,6 +269,8 @@ public class ListClassesExample {
 
                                                                                 try {
                                                                                     writeFile2("");
+
+                                                                                    System.out.println();
                                                                                 } catch (IOException e) {
                                                                                     e.printStackTrace();
                                                                                 }
@@ -257,7 +292,7 @@ public class ListClassesExample {
 
 
 
-                                                        }
+//                                                        }
 //                                                    }
 //                                                }.visit(StaticJavaParser.parseMethodDeclaration(n.toString()), null);
 //                                            } catch (ParseProblemException e) {
@@ -265,8 +300,7 @@ public class ListClassesExample {
 //                                            }
 
 
-                                            System.out.println(nn);
-                                            System.out.println();
+
 
 
                                         }
