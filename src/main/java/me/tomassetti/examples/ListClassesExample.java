@@ -32,7 +32,7 @@ public class ListClassesExample {
 
 
         ArrayList ActivityList = ReadManifest.main(ManifestApp);
-        System.out.println(ActivityList);
+//        System.out.println(ActivityList);
 
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
 
@@ -201,20 +201,6 @@ public class ListClassesExample {
 
 
 
-                                                                final String files = "out1.txt";
-                                                                String line = null;
-                                                                ArrayList<String> fileContents = new ArrayList<>();
-                                                                try {
-                                                                    FileReader fReader = new FileReader(files);
-                                                                    BufferedReader fileBuff = new BufferedReader(fReader);
-                                                                    while ((line = fileBuff.readLine()) != null) {
-                                                                        line = line.replace("/", ".");
-                                                                        fileContents.add(line);
-                                                                    }
-                                                                    fileBuff.close();
-                                                                } catch (Exception e) {
-                                                                    System.out.println(e.getMessage());
-                                                                }
 
 
                                                                 try {
@@ -231,50 +217,73 @@ public class ListClassesExample {
                                                                             act = act.replace("\n", "");
 //                                                                            System.out.println(fileContents);
 
-                                                                            String paths = path.replace("/", ".");
+//                                                                            String paths = path.replace("/", ".");
+                                                                            String paths = path;
 
-                                                                            if((ActivityList.contains(path) || act.equals(ActivityNamess)) && !fileContents.contains(paths)){
 
-                                                                                try {
-                                                                                    System.out.println("APP ID: "+ id_app);
-                                                                                    System.out.println(path);
-                                                                                    System.out.println(Strings.repeat("=", path.length()));
 
-                                                                                    writeFile2("APP ID: " + id_app);
-                                                                                    writeFile2(path);
-                                                                                    writeFile2(Strings.repeat("=", path.length()));
-                                                                                } catch (IOException e) {
-                                                                                    e.printStackTrace();
+
+                                                                            final String files = "out1.txt";
+                                                                            String line = null;
+                                                                            ArrayList<String> fileContents = new ArrayList<>();
+                                                                            try {
+                                                                                FileReader fReader = new FileReader(files);
+                                                                                BufferedReader fileBuff = new BufferedReader(fReader);
+                                                                                while ((line = fileBuff.readLine()) != null) {
+                                                                                    fileContents.add(line);
                                                                                 }
+                                                                                fileBuff.close();
+                                                                            } catch (Exception e) {
+                                                                                System.out.println(e.getMessage());
+                                                                            }
 
 
-                                                                                try {
-                                                                                    writeFile2(nn.getParentNode().toString());
-                                                                                    writeFile2("Found potential vulnalabrity (Activity exported)");
-                    //
-                                                                                    if(act.equals(ActivityNamess)){
-                                                                                        writeFile2("Parent activity: "+currentacti);
+                                                                            if(!fileContents.contains(paths)){
+                                                                                if(ActivityList.contains(paths) || act.equals(ActivityNamess)){
+
+                                                                                    try {
+                                                                                        System.out.println("APP ID: "+ id_app);
+                                                                                        System.out.println(path);
+                                                                                        System.out.println(Strings.repeat("=", path.length()));
+
+                                                                                        writeFile2("APP ID: " + id_app);
+                                                                                        writeFile2(path);
+                                                                                        writeFile2(Strings.repeat("=", path.length()));
+                                                                                    } catch (IOException e) {
+                                                                                        e.printStackTrace();
                                                                                     }
-                                                                                    System.out.println(nn);
-                                                                                    System.out.println("Found potential vulnalabrity (Activity exported)");
-                                                                                    if(act.equals(ActivityNamess)){
-                                                                                        System.out.println("Parent activity: "+currentacti);
+
+
+                                                                                    try {
+                                                                                        writeFile2(nn.getParentNode().toString());
+                                                                                        if(act.equals(ActivityNamess)){
+                                                                                            writeFile2("Parent activity: "+currentacti);
+                                                                                        }
+                                                                                        writeFile2("Found potential vulnalabrity (Activity exported)");
+                                                                                        writeFile2(Strings.repeat("+", path.length()));
+                                                                                        System.out.println(nn);
+                                                                                        if(act.equals(ActivityNamess)){
+                                                                                            System.out.println("Parent activity: "+currentacti);
+                                                                                        }
+                                                                                        System.out.println("Found potential vulnalabrity (Activity exported)");
+                                                                                        System.out.println(Strings.repeat("+", path.length()));
+
+                                                                                        //                                                                }
+                                                                                    } catch (IOException e) {
+                                                                                        e.printStackTrace();
                                                                                     }
 
-                    //                                                                }
-                                                                                } catch (IOException e) {
-                                                                                    e.printStackTrace();
-                                                                                }
 
+                                                                                    try {
+                                                                                        writeFile2("");
 
-                                                                                try {
-                                                                                    writeFile2("");
-
-                                                                                    System.out.println();
-                                                                                } catch (IOException e) {
-                                                                                    e.printStackTrace();
+                                                                                        System.out.println();
+                                                                                    } catch (IOException e) {
+                                                                                        e.printStackTrace();
+                                                                                    }
                                                                                 }
                                                                             }
+
 
 
                                                                         }
@@ -427,221 +436,47 @@ public class ListClassesExample {
         String AppsDir = "/Users/kot0x1/Documents/hackerone/sources/";
 //        listClasses(projectDir);
 
-
-//        ArrayList<String> arrlist = new ArrayList<String>();
-//        arrlist.add("cn.xender");
-//        arrlist.add("com.apps.go.clean.boost.master");
-//        arrlist.add("com.apusapps.launcher");
-//        arrlist.add("com.azarlive.android");
-//        arrlist.add("com.campmobile.snow");
-//        arrlist.add("com.cmcm.lite");
-//        arrlist.add("com.cmcm.locker");
-//        arrlist.add("com.commsource.beautyplus");
-//
-//
-//        arrlist.add("com.contextlogic.wish");
-//        arrlist.add("com.cricbuzz.android");
-//        arrlist.add("com.cyberlink.youcammakeup");
-//        arrlist.add("com.cyberlink.youperfect");
-//
-//        arrlist.add("com.domobile.applock");
-//        arrlist.add("com.dotc.ime.latin.flash");
-//        arrlist.add("com.fundevs.app.mediaconverter");
-//        arrlist.add("com.ijinshan.kbatterydoctor_en");
-//        arrlist.add("com.imdb.mobile");
-//        arrlist.add("com.ismaker.android.simsimi");
-//        arrlist.add("com.jb.emoji.gokeyboard");
-//        arrlist.add("com.jb.gokeyboard");
-//        arrlist.add("com.jb.gosms");
-//        arrlist.add("com.jio.jioplay.tv");
-//        arrlist.add("com.jio.myjio");
-//        arrlist.add("com.joeware.android.gpulumera");
-//        arrlist.add("com.joom");
-//        arrlist.add("com.lazada.android");
-//
-//        arrlist.add("com.lbe.parallel.intl");
-//        arrlist.add("com.linecorp.b612.android");
-//        arrlist.add("com.ludashi.dualspace");
-//        arrlist.add("com.lyrebirdstudio.collage");
-//        arrlist.add("com.lyrebirdstudio.montagenscolagem");
-//        arrlist.add("com.melodis.midomiMusicIdentifier.freemium");
-//        arrlist.add("com.mobilemotion.dubsmash");
-//        arrlist.add("com.nexstreaming.app.kinemasterfree");
-//        arrlist.add("com.ogqcorp.bgh");
-
-//        arrlist.add("com.uc.iflow");
-//        arrlist.add("com.uc.vmate");
-//        arrlist.add("com.telcel.contenedor");
-//        arrlist.add("com.studiosol.palcomp3");
-//        arrlist.add("com.truecaller");
-//        arrlist.add("com.tripadvisor.tripadvisor");
-//        arrlist.add("com.rsupport.mvagent");
-//        arrlist.add("com.quvideo.xiaoying");
-//        arrlist.add("com.tinder");
-//        arrlist.add("com.lyft.android.driver");
-//        arrlist.add("me.lyft.android");
-//        arrlist.add("ru.yandex.yandexnavi");
-//        arrlist.add("com.yandex.browser");
-//        arrlist.add("com.snapchat.android");
-//        arrlist.add("com.xoom.android.app");
-//        arrlist.add("com.paypal.android.p2pmobile");
-//        arrlist.add("com.my.mail");
-//        arrlist.add("com.dropbox.android");
-////        arrlist.add("com.shopify.mobile");
-//        arrlist.add("com.grabtaxi.driver2");
-//        arrlist.add("com.grabtaxi.passenger");
-//        arrlist.add("com.grab.food.dax");
-//        arrlist.add("com.shopify.pos");
-//        arrlist.add("ru.ok.live");
-//        arrlist.add("ru.ok.messages");
-//        arrlist.add("ru.ok.android");
-//        arrlist.add("ru.yandex.yandexmaps");
-//        arrlist.add("com.vk.quiz");
-//        arrlist.add("com.vk.admin");
-//        arrlist.add("com.spotify.s4a");
-//        arrlist.add("com.spotify.music");
-//        arrlist.add("com.vkontakte.android");
-//        arrlist.add("com.venmo");
-//        arrlist.add("com.paypal.here");
-//        arrlist.add("ru.yandex.mail");
-//        arrlist.add("ru.yandex.music");
-//        arrlist.add("ru.yandex.metro");
-//        arrlist.add("com.pinterest");
-//        arrlist.add("ru.mail.calendar");
-//        arrlist.add("com.airbnb.android");
-//        arrlist.add("ru.mail.mailapp");
-//        arrlist.add("com.dropbox.paper");
-//        arrlist.add("com.priceline.android.negotiator");
-
-//        arrlist.add("io.faceapp");
-//        arrlist.add("in.startv.hotstar");
-//        arrlist.add("flipboard.app");
-//        arrlist.add("com.zentertain.photoeditor");
-//        arrlist.add("com.zentertain.photocollage");
-//        arrlist.add("com.xvideostudio.videoeditor");
-//        arrlist.add("com.surpax.ledflashlight.panel");
-//        arrlist.add("com.stupeflix.replay");
-//        arrlist.add("com.studiosol.palcomp3");
-//        arrlist.add("com.sirma.mobile.bible.android");
-//        arrlist.add("com.sgiggle.production");
-//        arrlist.add("com.glu.deerhunt2");
-//        arrlist.add("com.kabam.marvelbattle");
-
-//        arrlist.add("air.com.hypah.io.slither");
-//        arrlist.add("all.video.downloader.allvideodownloader");
-//        arrlist.add("app.buzz.share");
-//        arrlist.add("at.ner.lepsWorld2");
-//        arrlist.add("bubbleshooter.orig");
-//        arrlist.add("cn.wps.moffice_eng");
-//        arrlist.add("cn.xender");
-//        arrlist.add("com.adobe.psmobile");
-//        arrlist.add("com.adobe.reader");
-//        arrlist.add("com.aim.racing");
-//        arrlist.add("com.alibaba.aliexpresshd");
-//        arrlist.add("com.amazon.avod.thirdpartyclient");
-//        arrlist.add("com.amazon.kindle");
-//        arrlist.add("com.amazon.mp3");
-//        arrlist.add("com.amazon.mShop.android.shopping");
-//        arrlist.add("com.android.chrome");
-//        arrlist.add("com.ansangha.drdriving");
-//        arrlist.add("com.antivirus");
-//        arrlist.add("com.app.downloadmanager");
-//        arrlist.add("com.apps.go.clean.boost.master");
-
-//        arrlist.add("com.appsomniacs.da2");
-//        arrlist.add("com.appstar.callrecorder");
-//        arrlist.add("com.apusapps.launcher");
-//        arrlist.add("com.asus.filemanager");
-//        arrlist.add("com.audible.application");
-//        arrlist.add("com.avast.android.mobilesecurity");
-//        arrlist.add("com.azarlive.android");
-//        arrlist.add("com.badoo.mobile");
-//        arrlist.add("com.bbm");
-//        arrlist.add("com.bestcoolfungames.antsmasher");
-//        arrlist.add("com.bigduckgames.flow");
-//        arrlist.add("com.billiards.city.pool.nation.club");
-//        arrlist.add("com.bitmango.rolltheballunrollme");
-//        arrlist.add("com.bitstrips.imoji");
-//        arrlist.add("com.booking");
-//        arrlist.add("com.bsb.hike");
-//        arrlist.add("com.cam001.selfie");
-//        arrlist.add("com.camerasideas.instashot");
-//        arrlist.add("com.campmobile.snow");
-//        arrlist.add("com.cleanmaster.mguard");
-//
-//
-//        arrlist.add("com.cleanmaster.security");
-//        arrlist.add("com.cmcm.lite");
-//        arrlist.add("com.cmcm.locker");
-//        arrlist.add("com.cmplay.tiles2");
-//        arrlist.add("com.colorup.game");
-//        arrlist.add("com.combineinc.streetracing.driftthreeD");
-//        arrlist.add("com.commsource.beautyplus");
-//        arrlist.add("com.contextlogic.wish");
-//        arrlist.add("com.creativemobile.DragRacing");
-//        arrlist.add("com.cricbuzz.android");
-//        arrlist.add("com.cyberlink.youcammakeup");
-//        arrlist.add("com.cyberlink.youperfect");
-//        arrlist.add("com.cyworld.camera");
-//        arrlist.add("com.devuni.flashlight");
-//        arrlist.add("com.differencetenderwhite.skirt");
-//        arrlist.add("com.digidust.elokence.akinator.freemium");
-//        arrlist.add("com.disney.wheresmywater2_goo");
-//        arrlist.add("com.domobile.applock");
-//        arrlist.add("com.dotc.ime.latin.flash");
-//        arrlist.add("com.dropbox.android");
+        String runs = "12";
 
 
-//        arrlist.add("com.drweb");
-//        arrlist.add("com.dsi.ant.plugins.antplus");
-//        arrlist.add("com.dsi.ant.service.socket");
-//        arrlist.add("com.dts.freefireth");
-//        arrlist.add("com.duolingo");
-//        arrlist.add("com.dvloper.granny");
-//        arrlist.add("com.ea.game.pvz2_row");
-//        arrlist.add("com.ea.game.pvzfree_row");
-//        arrlist.add("com.ea.game.simpsons4_row");
-//        arrlist.add("com.ea.games.r3_row");
-//        arrlist.add("com.ea.games.simsfreeplay_row");
-//        arrlist.add("com.ea.gp.fifamobile");
-//        arrlist.add("com.ebay.mobile");
-//        arrlist.add("com.emoji.coolkeyboard");
-//        arrlist.add("com.etermax.preguntados.lite");
-//        arrlist.add("com.eterno");
-//        arrlist.add("com.evernote");
-//        arrlist.add("com.explorationbase.ExplorationLite");
-//        arrlist.add("com.facebook.katana");
-//        arrlist.add("com.facebook.lite");
-//        arrlist.add("net.one97.paytm");
+        if(runs.equals("1")){
+            ArrayList<String> arrlist = new ArrayList<String>();
 //
-//
-//
-//        for (int counter = 0; counter < arrlist.size(); counter++) {
-//            String id_app = arrlist.get(counter);
-//            String AppDir = AppsDir+id_app+"/";
-//            File projectDir = new File(AppDir);
-//            listClasses(projectDir, id_app);
-//        }
-        File file = new File(AppsDir);
-        String[] directories = file.list(new FilenameFilter(){
+            arrlist.add("video.like");
 
-            @Override
-            public boolean accept(File current, String name) {
-                return new File(current, name).isDirectory();
+
+
+            for (int counter = 0; counter < arrlist.size(); counter++) {
+                String id_app = arrlist.get(counter);
+                String AppDir = AppsDir+id_app+"/";
+                File projectDir = new File(AppDir);
+                listClasses(projectDir, id_app);
             }
-        });
-        ArrayList<String> arrlist =  new ArrayList<String>(Arrays.asList(directories));
-//        System.out.println(arrlist);
+        }else{
+            File file = new File(AppsDir);
+            String[] directories = file.list(new FilenameFilter(){
 
+                @Override
+                public boolean accept(File current, String name) {
+                    return new File(current, name).isDirectory();
+                }
+            });
+            ArrayList<String> arrlist =  new ArrayList<String>(Arrays.asList(directories));
 
-
-
-        for (int counter = 0; counter < arrlist.size(); counter++) {
-            String id_app = arrlist.get(counter);
-            String AppDir = AppsDir+id_app+"/";
-            File projectDir = new File(AppDir);
-            listClasses(projectDir, id_app);
+            for (int counter = 0; counter < arrlist.size(); counter++) {
+                String id_app = arrlist.get(counter);
+                String AppDir = AppsDir+id_app+"/";
+                File projectDir = new File(AppDir);
+                listClasses(projectDir, id_app);
+            }
         }
+
+
+
+
+
+
+
 
     }
 }
