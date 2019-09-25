@@ -1,0 +1,14 @@
+APP ID: com.joom
+/sources/com/joom/p005ui/main/MainActivity.java
+===============================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.joom
+/sources/com/joom/odnoklassniki/OkAuthActivity.java
+===================================================
+Optional[buE.loadUrl(format);]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
