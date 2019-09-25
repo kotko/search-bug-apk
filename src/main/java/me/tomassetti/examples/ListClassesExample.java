@@ -32,7 +32,7 @@ public class ListClassesExample {
 
 
         ArrayList ActivityList = ReadManifest.main(ManifestApp);
-        System.out.println(ActivityList);
+//        System.out.println(ActivityList);
 
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
 
@@ -74,7 +74,7 @@ public class ListClassesExample {
                                 public void visit(MethodCallExpr nn, Object arg) {
                                     super.visit(nn, arg);
 
-                                    if(nn.getName().toString().equals("getData") || nn.getName().toString().equals("getDataString") || nn.getName().toString().equals("loadUrl")){
+                                    if(nn.getName().toString().equals("getData") || nn.getName().toString().equals("getDataString") || nn.getName().toString().equals("loadUrl") || nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")){
                                             String[] bits = path.split("/");
                                             String CurrentActivityss = bits[bits.length-1];
                                             String CurrentActivitys = CurrentActivityss.replace(".java", "");
@@ -174,7 +174,7 @@ public class ListClassesExample {
 //                                        }
 
 
-                                    }else if(nn.getName().toString().equals("getStringExtra") || nn.getName().toString().equals("getQueryParameter")){
+                                    }else if(nn.getName().toString().equals("getString") || nn.getName().toString().equals("getStringExtra") || nn.getName().toString().equals("getQueryParameter")){
                                         String field = nn.getArguments().get(0).toString();
                                         if(field.matches(".*(?i)(webview|web|browser|link|deeplink|url).*")){
                                             String[] bits = path.split("/");
@@ -274,67 +274,6 @@ public class ListClassesExample {
                                                 }
                                             }
                                         }
-                                    }else if(nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")){
-                                        String field = nn.getArguments().get(0).toString();
-//                                        if(field.matches(".*getStringExtra.*")) {
-//                                            System.out.println(nn);
-//                                        }
-
-
-
-
-
-
-                                        String[] bits = path.split("/");
-                                        String ActivityNameString = bits[bits.length-1];
-                                        String ActivityName = ActivityNameString.replace(".java", "");
-
-
-                                        final String files = "out1.txt";
-                                        String line = null;
-                                        ArrayList<String> fileContents = new ArrayList<>();
-                                        try {
-                                            FileReader fReader = new FileReader(files);
-                                            BufferedReader fileBuff = new BufferedReader(fReader);
-                                            while ((line = fileBuff.readLine()) != null) {
-                                                fileContents.add(line);
-                                            }
-                                            fileBuff.close();
-                                        } catch (Exception e) {
-                                            System.out.println(e.getMessage());
-                                        }
-
-                                        if(!fileContents.contains(path)) {
-                                            if (ActivityList.contains(ActivityName)) {
-                                                try {
-                                                    writeFile2("APP ID: " + id_app);
-                                                    writeFile2(path);
-                                                    writeFile2(Strings.repeat("=", path.length()));
-                                                } catch (IOException e) {
-                                                    e.printStackTrace();
-                                                }
-
-
-                                                try {
-                                                    writeFile2(nn.getParentNode().toString());
-//                                                if (ActivityList.contains(ActivityName)) {
-                                                    System.out.println("Found potential vulnalabrity (Activity exported)");
-                                                    writeFile2("Found potential vulnalabrity (Activity exported)");
-//                                                }
-                                                } catch (IOException e) {
-                                                    e.printStackTrace();
-                                                }
-
-
-                                                try {
-                                                    writeFile2("");
-                                                } catch (IOException e) {
-                                                    e.printStackTrace();
-                                                }
-                                            }
-                                        }
-
-
                                     }else{
 
                                     }
@@ -393,7 +332,7 @@ public class ListClassesExample {
         String AppsDir = "/Users/kot0x1/Documents/hackerone/sources/";
 //        listClasses(projectDir);
 
-        String runs = "1";
+        String runs = "12";
 
 
         if(runs.equals("1")){
