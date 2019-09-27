@@ -1,210 +1,3224 @@
-APP ID: com.ijinshan.kbatterydoctor_en
-/sources/com/cleanmaster/p019ui/app/market/activity/VideoWebViewActivity.java
-=============================================================================
-Found potential vulnalabrity (loadUrl)
 
-APP ID: com.imdb.mobile
-/sources/com/amazon/device/ads/InAppBrowser.java
-================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.ismaker.android.simsimi
-/sources/com/mintegral/msdk/activity/MTGCommonActivity.java
-===========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.jb.gosms
-/sources/com/jiubang/commerce/p142ad/p143h5/H5AdActivity.java
-=============================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.jb.gosms
-/sources/com/p012cs/p013bd/infoflow/sdk/core/view/news/NewsDetailInnerActivity.java
-===================================================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.jb.gosms
-/sources/com/gomo/gomopay/thirdpay/GomoPayWebview.java
-======================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.jb.gosms
-/sources/com/p041jb/gosms/webapp/GoSmsWebPlusActivity.java
-==========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.jb.gosms
-/sources/com/p041jb/gosms/themeinfo/ThemeSettingTabActivity.java
-================================================================
-intent.getDataString()
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.jb.gosms
-/sources/com/p041jb/gosms/p128ui/ComposeMessageActivity.java
-============================================================
-intent.getDataString()
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.jio.jioplay.tv
-/sources/com/madme/mobile/sdk/activity/BrowserActivity.java
-===========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.jio.jioplay.tv
-/sources/com/madme/mobile/sdk/activity/WebViewActivity.java
-===========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.jio.jioplay.tv
-/sources/com/madme/mobile/sdk/activity/TermsActivity.java
-=========================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.jio.jioplay.tv
-/sources/com/jio/jioplay/p018tv/activities/HomeActivity.java
-============================================================
-intent.getDataString()
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.jio.myjio
-/sources/com/jio/jioml/hellojio/hellojiolibrary/jiotalk/HJCentral/JioTalkActivity.java
-======================================================================================
-this.intentLaunchActivity.getStringExtra("url_recharge_specific_url")
-Found potential vulnalabrity (Activity exported)
-
-APP ID: com.jio.myjio
-/sources/com/jio/jioml/hellojio/hellojiolibrary/jiotalk/JioTalkWebActivity.java
+APP ID: com.lookout
+/sources/com/lookout/plugin/security/internal/intersticial/ScanApkActivity.java
 ===============================================================================
-Found potential vulnalabrity (loadUrl)
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lookout
+/sources/com/lookout/plugin/p276ui/kddi/billing/webview/C11408a.java
+====================================================================
+Optional[C11408a.this.loadUrl(C11408a.this.f33497c.toString());]
+Parent activity: KddiBillingWebViewActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lookout
+/sources/com/lookout/plugin/p276ui/kddi/billing/webview/KddiBillingWebViewActivity.java
+=======================================================================================
+Optional[this.f33492a.mo29858a(str, this, getString(C11441m.C11443b.webview_loading))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.tomlovesangelafree
+/sources/com/outfit7/tomlovesangelafree/Main.java
+=================================================
+Optional[onActivityResultHandlers(activityResult.getRequestCode(), activityResult.getResultCode(), activityResult.getData())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.tomlovesangelafree
+/sources/com/outfit7/funnetworks/FunNetworks.java
+=================================================
+Optional[return context.getSharedPreferences("prefs", 0).getString(GridManager.JSON_APPBASE_URL_OVERRIDE_PREF, getBaseUrl(context));]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.tomlovesangelafree
+/sources/com/outfit7/funnetworks/util/Util.java
+===============================================
+Optional[data = intent.getData()]
+Parent activity: AnimationPlayer
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.tomlovesangelafree
+/sources/com/outfit7/funnetworks/push/PushHandler.java
+======================================================
+Optional[string3 = extras.getString("url")]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.tomlovesangelafree
+/sources/com/outfit7/funnetworks/p043ui/EulaDialog.java
+=======================================================
+Optional[webView.loadUrl(String.format(EulaDialog.EULA_URL, new Object[] { Values.LANGUAGE }));]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.tomlovesangelafree
+/sources/com/outfit7/funnetworks/p043ui/dialog/O7ParentalGateDialogView.java
+============================================================================
+Optional[Util.loadCustomFont(getContext().getString(C5803R.string.info_web_screen_semi_bold_typeface), getContext().getAssets())]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.tomlovesangelafree
+/sources/com/outfit7/funnetworks/grid/GridSoftViewHelper.java
+=============================================================
+Optional[webView.loadUrl("javascript:Init();");]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.tomlovesangelafree
+/sources/com/outfit7/funnetworks/grid/GridManager.java
+======================================================
+Optional[edit22.putString(JSON_ADDON_DLBASEURL, jSONObject13.getString(JSON_ADDON_DLBASEURL))]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingben
+/sources/p182io/presage/mraid/browser/EcirdelAubrac.java
+========================================================
+Optional[webView.loadUrl(affideliceauChablis.mo55896a());]
+Parent activity: ShortcutActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.nordcurrent.canteenhd
+/sources/com/nordcurrent/canteenhd/Twitter.java
+===============================================
+Optional[webView.loadUrl((String) intent.getExtras().get("URL"));]
+Parent activity: MainActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.nordcurrent.canteenhd
+/sources/com/unity3d/ads/metadata/InAppPurchaseMetaData.java
+============================================================
+Optional[getData() == null]
+Parent activity: MainActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lbe.parallel.intl
+/sources/android/support/p010v4/app/Fragment.java
+=================================================
+Optional[parcelable = bundle.getParcelable("android:support:fragments")]
+Parent activity: HomeActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lbe.parallel.intl
+/sources/com/lbe/parallel/skin/C0900c.java
+==========================================
+Optional[(SkinPackage) intent.getParcelableExtra("skin_package")]
+Parent activity: HomeActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lbe.parallel.intl
+/sources/com/lbe/parallel/p001ui/browser/BrowserActivity.java
+=============================================================
+Optional[((C1095g) viewHolder).f2470a.loadUrl(((C1118e) mo1427b(i)).mo3477b());]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lbe.parallel.intl
+/sources/com/lbe/parallel/p001ui/browser/bookmarks/C1107c.java
+==============================================================
+Optional[bookmarkDataModel.url = cursor.getString(cursor.getColumnIndex("url"))]
+Parent activity: BrowserActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lbe.parallel.intl
+/sources/com/lbe/parallel/p001ui/tour/SplashActivity.java
+=========================================================
+Optional[(ResultReceiver) getIntent().getParcelableExtra("start_callback")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lbe.parallel.intl
+/sources/com/lbe/parallel/p001ui/permission/PermissionActivity.java
+===================================================================
+Optional[(Intent) this.f3615d.getParcelableExtra("delegateIntent")]
+Parent activity: LaunchDelegateActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lbe.parallel.intl
+/sources/com/lbe/parallel/p001ui/HomeActivity.java
+==================================================
+Optional[(ResultReceiver) kwVar.getActivity().getIntent().getParcelableExtra("start_callback")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lbe.parallel.intl
+/sources/com/lbe/parallel/psbrowser/core/PsWebView.java
+=======================================================
+Optional[loadUrl(this.mSearchEngine.mo1336a(str));]
+Parent activity: BrowserActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lbe.parallel.intl
+/sources/com/lbe/parallel/psbrowser/p000ui/widget/C0805c.java
+=============================================================
+Optional[uri = intent.getData()]
+Parent activity: BrowserActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lbe.parallel.intl
+/sources/com/lbe/parallel/model/UpdateInfo.java
+===============================================
+Optional[string2 = jSONObject.getString(UpdateInfo.JK_DOWNLOAD_URL)]
+Parent activity: SplashActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lbe.parallel.intl
+/sources/com/lbe/parallel/widgets/BrowserContextMenu.java
+=========================================================
+Optional[data = message.getData()]
+Parent activity: BrowserActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mediocre.smashhit
+/sources/com/mediocre/smashhit/util/IabHelper.java
+==================================================
+Optional[(PendingIntent) buyIntent.getParcelable(RESPONSE_BUY_INTENT)]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/android/support/p019v4/app/FragmentActivity.java
+=========================================================
+Optional[parcelable = bundle.getParcelable("android:support:fragments")]
+Parent activity: MainActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/android/support/p019v4/app/Fragment.java
+=================================================
+Optional[parcelable = bundle.getParcelable("android:support:fragments")]
+Parent activity: UpiP2pTxnActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/lenovo/anyshare/entry/base/BaseEntryActivity.java
+==============================================================
+Optional[dataString = intent.getDataString()]
+Parent activity: CloneEntryActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/lenovo/anyshare/activity/ExternalShareActivity.java
+================================================================
+Optional[intent.getParcelableExtra("android.intent.extra.STREAM") == null]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/lenovo/anyshare/content/webshare/WebShareJIOStartActivity.java
+===========================================================================
+Optional[(NetworkInfo) intent.getParcelableExtra("networkInfo")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/lenovo/anyshare/C8123vm.java
+=========================================
+Optional[stringExtra = intent.getStringExtra("game_short_url")]
+Parent activity: MainActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/lenovo/anyshare/share/user/UserFragment.java
+=========================================================
+Optional[(NetworkInfo) intent.getParcelableExtra("networkInfo")]
+Parent activity: ShareActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/ushareit/pay/upi/utils/C0699g.java
+===============================================
+Optional[nVar.f1499m = parse.getQueryParameter(ImagesContract.URL)]
+Parent activity: PaymentRequestActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/ushareit/pay/payment/p001ui/request/PaymentRequestActivity.java
+============================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/ushareit/hybrid/p030ui/deprecated/WebMarketActivity.java
+=====================================================================
+Optional[this.f33403c = getIntent().getStringExtra(ImagesContract.URL)]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/ushareit/hybrid/p030ui/deprecated/BrowserActivity.java
+===================================================================
+Optional[Uri.parse(getIntent().getStringExtra(ImagesContract.URL))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/ushareit/hybrid/p030ui/deprecated/WebClientActivity.java
+=====================================================================
+Optional[WebClientActivity.this.f33341e.loadUrl(str);]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/ushareit/hybrid/C13451a.java
+=========================================
+Optional[(HybridConfig.ActivityConfig) aVar.getIntent().getParcelableExtra("INTENT_TAG_CONFIG")]
+Parent activity: HybridRemoteActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lenovo.anyshare.gps
+/sources/com/ushareit/router/UriProxyActivity.java
+==================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.playappking.busrush
+/sources/p081io/presage/StVincentauChablis.java
+===============================================
+Optional[webView.loadUrl(tommeCrayeuse.mo56431a());]
+Parent activity: ShortcutActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.fileman
+/sources/androidx/fragment/app/FragmentActivity.java
+====================================================
+Optional[this.mFragments.restoreSaveState(bundle.getParcelable(FRAGMENTS_TAG))]
+Parent activity: VideoPlayerActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.fileman
+/sources/p016c/p098l/p424X/C6888r.java
+======================================
+Optional[(Uri) bundle.getParcelable("current_video_uri")]
+Parent activity: VideoPlayerActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.fileman
+/sources/com/amazon/identity/auth/device/authorization/AuthorizationActivity.java
+=================================================================================
+Optional[WorkflowActivity.handleResponseUri(getIntent().getData(), this, LOG_TAG)]
+Parent activity: MsAmazonAuthActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.fileman
+/sources/com/mobisystems/amazon/MsAmazonAuthActivity.java
+=========================================================
+Optional[intent.getData().getScheme()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.fileman
+/sources/com/mobisystems/libfilemng/FileBrowserActivity.java
+============================================================
+Optional[intent.getData() == null]
+Parent activity: VideoPlayerActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.fileman
+/sources/com/mobisystems/libfilemng/fragment/imageviewer/ImageViewActivity.java
+===============================================================================
+Optional[UriOps.resolveUri(getIntent().getData(), false, false)]
+Parent activity: ImageViewerProxyActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.fileman
+/sources/com/mobisystems/video_player/VideoPlayerActivity.java
+==============================================================
+Optional[intent.putExtra(FileBrowserActivity.f10418k, getIntent().getStringExtra(FileBrowserActivity.f10418k))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.fileman
+/sources/com/mobisystems/monetization/MonetizationUtils.java
+============================================================
+Optional[data = intent.getData()]
+Parent activity: VideoPlayerActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.fileman
+/sources/com/mobisystems/zamzar_converter/ZamzarConverterActivity.java
+======================================================================
+Optional[this.f14108w = getIntent().getStringExtra(FileBrowserActivity.f10418k)]
+Parent activity: VideoPlayerActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.fileman
+/sources/com/dropbox/core/android/AuthActivity.java
+===================================================
+Optional[data = intent.getData()]
+Parent activity: MsDropboxAuthActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingangelafree
+/sources/com/outfit7/talkingfriends/addon/StoreInventory.java
+=============================================================
+Optional[this.dlBaseUrl != null ? this.dlBaseUrl : this.context.getSharedPreferences("prefs", 0).getString("assetsURLPrefix", TalkingFriendsApplication.assetsURLPrefixFallback)]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingangelafree
+/sources/com/outfit7/talkingangela/Main.java
+============================================
+Optional[onActivityResultHandlers(activityResult.getRequestCode(), activityResult.getResultCode(), activityResult.getData())]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/androidx/core/app/ActivityCompat.java
+==============================================
+Optional[(Uri) intent.getParcelableExtra(PAanalytics.EXTRA_REFERRER)]
+Parent activity: CameraActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/p768io/branch/referral/Branch.java
+===========================================
+Optional[Branch.this.linkCache_.put(((ServerRequestCreateUrl) this.thisReq_).getLinkPost(), serverResponse.getObject().getString("url"))]
+Parent activity: MainPagerActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/airbnb/lottie/LottieAnimationView.java
+===================================================
+Optional[string2 = obtainStyledAttributes.getString(R$styleable.LottieAnimationView_lottie_url)]
+Parent activity: CameraActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/amazon/device/ads/DTBActivity.java
+===============================================
+Optional[intent.getDataString() == null]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/google/android/fcm/NotificationUtils.java
+======================================================
+Optional[Uri.parse(analyticParams.getString(EventParam.DEEP_LINK.getName()))]
+Parent activity: HttpHookHandler
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/chooser/domain/ImageData.java
+=========================================================
+Optional[(ImageData) intent.getParcelableExtra("imageData")]
+Parent activity: CollageHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/youtube/YouTubeUploadActivity.java
+==============================================================
+Optional[getString(R$string.youtube_oauth2_deep_link) + ":/youtube_auth"]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/picsart/profile/util/ProfileUtils.java
+==================================================================
+Optional[TextUtils.isEmpty(bundle.getString(NativeProtocol.WEB_DIALOG_ACTION))]
+Parent activity: GrowthHookHandler
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/picsart/profile/activity/NearbyFriendsActivity.java
+===============================================================================
+Optional[(Location) getIntent().getParcelableExtra("intent.extra.CURRENT_LOCATION")]
+Parent activity: UserHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/picsart/profile/activity/TopTagsActivity.java
+=========================================================================
+Optional[this.f23424I.getCard().getData() == null]
+Parent activity: PhotoHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/picsart/profile/activity/WebViewActivity.java
+=========================================================================
+Optional[Uri.parse(intent.getDataString())]
+Parent activity: DefaultHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/challenge/ChallengesUtils.java
+==========================================================
+Optional[string = context.getString(com.picsart.studio.social.R$string.app_short_url_google)]
+Parent activity: ChallengeHandler
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/editor/video/VideoEditorActivity.java
+=================================================================
+Optional[stringExtra = getIntent().getStringExtra("video_url")]
+Parent activity: EditorHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/editor/tools/templates/TemplatesActivity.java
+=========================================================================
+Optional[a.fromJson(bundle.getString(NativeProtocol.WEB_DIALOG_ACTION), C12891p.class)]
+Parent activity: CollageHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/editor/activity/EditorActivity.java
+===============================================================
+Optional[getIntent().getParcelableExtra("intent.extra.CHALLENGE_FOLDER") != null]
+Parent activity: EditorHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/share/ShareDialogActivity.java
+==========================================================
+Optional[(ShareItem) getIntent().getParcelableExtra("share_item")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/share/Share2Activity.java
+=====================================================
+Optional[(ShareItem) extras.getParcelable("share_item")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/studio/share/ShareActivity.java
+====================================================
+Optional[(ShareItem) getIntent().getParcelableExtra("share_item")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/shopNew/activity/ShopItemPreviewDialogActivity.java
+========================================================================
+Optional[(ShopItem) intent.getParcelableExtra("extraShopItem")]
+Parent activity: ShopHandler
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/camera/fragments/ImagePreviewFragment.java
+===============================================================
+Optional[intent.putExtra("extra_history_data", getActivity().getIntent().getExtras().getParcelable("extra_history_data"))]
+Parent activity: CameraActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/camera/activity/CameraActivity.java
+========================================================
+Optional[(StickerModel) intent.getParcelableExtra("itemModel")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/camera/data/DownloadableCameraEffect.java
+==============================================================
+Optional[this.f16036j = jSONObject.getString("thumb_url")]
+Parent activity: CameraActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/camera/data/CameraEffect.java
+==================================================
+Optional[this.f16036j = jSONObject.getString("thumb_url")]
+Parent activity: CameraActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/camera/data/MaskEffect.java
+================================================
+Optional[this.f16036j = jSONObject.getString("thumb_url")]
+Parent activity: CameraActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/create/editor/EditorFlowActivity.java
+==========================================================
+Optional[(ShopItem) intent.getParcelableExtra("extraShopItem")]
+Parent activity: EditorHandler
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/picsart/analytics/PAanalytics.java
+===============================================
+Optional[intent.getData() != null]
+Parent activity: MainHookHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/socialin/android/photo/deeplinking/DefaultHandler.java
+===================================================================
+Optional[bundle.putParcelable("shopAnalyticsObject", intent.getParcelableExtra("shopAnalyticsObject"))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/socialin/android/photo/deeplinking/PhotoHandler.java
+=================================================================
+Optional[queryParameter4 = parse.getQueryParameter(EventParam.TARGET_URL.getName())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/socialin/android/photo/deeplinking/HttpHookHandler.java
+====================================================================
+Optional[new EventsFactory.PushClickedEvent(SocialinV3.instance.getUser().f22759id, extras.getString(EventParam.DEEP_LINK.getName()), null, extras.getString(EventParam.VARIANT.getName()), extras.getString(EventParam.CAMPAIGN.getName()), extras.getInt(EventParam.BUTTON_INDEX.getName(), -1))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/socialin/android/photo/draw/DrawingDraftsListActivity.java
+=======================================================================
+Optional[string2 = getString(z ? R$string.deep_link_get_drawing_tools : R$string.draw_bring_inner_awesome)]
+Parent activity: DrawHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/com/socialin/android/photo/picsinphoto/MainPagerActivity.java
+======================================================================
+Optional[instance.initSession((Branch.BranchReferralInitListener) new C13276f(instance, this, d), getIntent().getData(), (Activity) this)]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/myobfuscated/p714jk/C14173r.java
+=========================================
+Optional[(ShareItem) bundle2.getParcelable("share.item")]
+Parent activity: ShareActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/myobfuscated/p434Ze/C8266t.java
+========================================
+Optional[item.setText(this.f19483k.getString(C9151R.string.deep_link_install_color))]
+Parent activity: DefaultHandler
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/myobfuscated/p926em/C17901t.java
+=========================================
+Optional[new AuthInfo(context, context.getString(R$string.weibo_app_key), context.getString(R$string.weibo_redirect_url), "all")]
+Parent activity: ShareDialogActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/myobfuscated/p825Ll/C16476c.java
+=========================================
+Optional[intent.getParcelableExtra("item") != null]
+Parent activity: ShareActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/myobfuscated/p890Yl/C17637c.java
+=========================================
+Optional[string = context.getString(C6207H.m14296c(context, "market_url_" + SocialinV3.PROVIDER_GOOGLE))]
+Parent activity: HttpHookHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/myobfuscated/p553Vg/C10986P.java
+=========================================
+Optional[this.f28268u.getPromotions().getFullScreenForTouchPoint("default").getData() == null]
+Parent activity: TemplateHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/myobfuscated/p812In/C16083q.java
+=========================================
+Optional[((ReplyPublicResponse) obj).getData().deeplink]
+Parent activity: DefaultHandler
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/myobfuscated/p845Pl/C16729ha.java
+==========================================
+Optional[(Intent) bundle.getParcelable("intentToStartAfterAd")]
+Parent activity: ShareActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/myobfuscated/p845Pl/C16663Ea.java
+==========================================
+Optional[(ShareItem) this.mArguments.getParcelable("share_item")]
+Parent activity: ShareDialogActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/myobfuscated/p845Pl/C16722eb.java
+==========================================
+Optional[parcelable = bundle2.getParcelable("video_share_item")]
+Parent activity: Share2Activity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.picsart.studio
+/sources/myobfuscated/p845Pl/C16757ta.java
+==========================================
+Optional[(PicsArtLocation) intent.getParcelableExtra("intent.extra.SELECTED_PLACE")]
+Parent activity: Share2Activity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.playgendary.kickthebuddy
+/sources/android/support/p001v4/app/ActivityCompat.java
+=======================================================
+Optional[(Uri) intent.getParcelableExtra("android.intent.extra.REFERRER")]
+Parent activity: LLActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingtom
+/sources/com/outfit7/talkingfriends/gui/view/consent/ConsentDialog.java
+=======================================================================
+Optional[arrayList.isEmpty() ? null : getData(arrayList)]
+Parent activity: Preferences
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingtom
+/sources/com/outfit7/talkingtom/Main.java
+=========================================
+Optional[notifyMessage.setCustomFont(getString(C5363R.string.info_web_screen_extra_bold_typeface), getString(C5363R.string.info_web_screen_semi_bold_typeface))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingtom
+/sources/com/outfit7/talkingtom/food/FoodPurchaseHelper.java
+============================================================
+Optional[notifyMessage.setCustomFont(this.main.getString(C5363R.string.info_web_screen_extra_bold_typeface), this.main.getString(C5363R.string.info_web_screen_semi_bold_typeface))]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.gingersbirthdayfree
+/sources/p234io/presage/mraid/browser/EcirdelAubrac.java
+========================================================
+Optional[webView.loadUrl(affideliceauChablis.mo60361a());]
+Parent activity: ShortcutActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.gingersbirthdayfree
+/sources/com/outfit7/talkingfriends/MainProxy.java
+==================================================
+Optional[onActivityResultHandlers(activityResult.getRequestCode(), activityResult.getResultCode(), activityResult.getData())]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.gingersbirthdayfree
+/sources/com/outfit7/gingersbirthday/Main.java
+==============================================
+Optional[queryParameter = Uri.parse(str).getQueryParameter("redirectUrl")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.office
+/sources/p016c/p100l/p107L/C6657fa.java
+=======================================
+Optional[data = intent.getData()]
+Parent activity: FBNotificationActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.office
+/sources/p016c/p100l/p107L/C6525Ha.java
+=======================================
+Optional[data = intent2.getData()]
+Parent activity: EditorLauncher
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.office
+/sources/com/mobisystems/libfilemng/FcOfficeFiles.java
+======================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.office
+/sources/com/mobisystems/office/EditorLauncher.java
+===================================================
+Optional[stringExtra != null ? Uri.parse(stringExtra) : intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.office
+/sources/com/mobisystems/web/WebViewActivity.java
+=================================================
+Optional[intent.getData() != null]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.office
+/sources/com/mobisystems/eula/EulaActivity.java
+===============================================
+Optional[intent.getData() == null]
+Parent activity: EditorLauncher
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobisystems.office
+/sources/com/mobisystems/android/p153ui/modaltaskservice/FBNotificationActivity.java
+====================================================================================
+Optional[parcelableExtra3 = intent7.getParcelableExtra("com.mobisystems.ACTION_CUSTOM_NOTIFICATION.INTENT")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/android/support/p013v4/app/Fragment.java
+=================================================
+Optional[parcelable = bundle.getParcelable("android:support:fragments")]
+Parent activity: LazDeliveryDetailActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/android/support/p013v4/app/ActivityCompat.java
+=======================================================
+Optional[(Uri) intent.getParcelableExtra("android.intent.extra.REFERRER")]
+Parent activity: LazUserFeedbackActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/android/taobao/windvane/extra/p080uc/WVUCWebViewClient.java
+====================================================================
+Optional[webView.loadUrl("javascript:(function(f){try{if(f.__windvane__.nativeCall){var h=f.__windvane__||(f.__windvane__={});var c=\"wvapi:\"+(Math.floor(Math.random()*(1<<16))),a=0,b={},g=function(j){if(j&&typeof j==\"string\"){try{return JSON.parse(j)}catch(i){return{ret:\"HY_RESULT_PARSE_ERROR\"}}}else{return j||{}}};h.call=function(i,m,l,e,k){if(typeof l!=\"function\"){l=null}if(typeof e!=\"function\"){e=null}var j=c+(a++);b[j]={s:l,f:e,};if(k>0){b[j].t=setTimeout(function(){h.onFailure(j,{ret:\"HY_TIMEOUT\"})},k)}if(!m){m={}}if(typeof m!=\"string\"){m=JSON.stringify(m)}f.__windvane__.nativeCall(i,m,j,location.href)};h.find=function(i,j){var e=b[i]||{};if(e.t){clearTimeout(e.t);delete e.t}if(!j){delete b[i]}return e};h.onSuccess=function(j,e,k){var i=h.find(j,k).s;if(i){i(g(e))}};h.onFailure=function(j,e){var i=h.find(j,false).f;if(i){i(g(e))}}}}catch(d){}})(window);");]
+Parent activity: CheckCodeValidateActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/android/taobao/windvane/extra/p080uc/WVUCWebView.java
+==============================================================
+Optional[sStaticUCWebView.loadUrl(STATIC_WEBVIEW_URL);]
+Parent activity: FEISScanMoneyActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/p076uc/webview/export/WebView.java
+===============================================
+Optional[this.mWebView.loadUrl(str);]
+Parent activity: CheckCodeValidateActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/alibaba/poplayerconsole/PopLayerDebugActivity.java
+===============================================================
+Optional[getIntent().getData().getQueryParameter("windvane")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/p078ut/mini/UTPageHitHelper.java
+=============================================
+Optional[queryParameter2 = uri.getQueryParameter("spm_url")]
+Parent activity: LazDetailActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/settings/util/LazDownUrlProvider.java
+=========================================================
+Optional[downBean.url = jSONObject.getString("url")]
+Parent activity: SettingActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/settings/SettingActivity.java
+=================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/msg/category/presenter/MsgCategoryCenterPresenter.java
+==========================================================================
+Optional[data = intent.getData()]
+Parent activity: MsgCategoryCenterActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/msg/category/MsgCategoryCenterActivity.java
+===============================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/msg/activity/MessageListActivity.java
+=========================================================
+Optional[JSON.parseObject(account.getData())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/msg/module/push/PushDelegateActivity.java
+=============================================================
+Optional[stringExtra = getIntent().getStringExtra(NavConstants.PUSH_TARGET_URL)]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/msg/component/combinepanel/tools/SendItemHandler.java
+=========================================================================
+Optional[SendMessageGenerator.m797a(next2.getString("title"), next2.getString("price"), next2.getString("originalPrice"), next2.getString("discountText"), next2.getString(LazHPOrangeConfig.PARAMS_ICON_URL), next2.getString("itemId"), next2.getString("skuId"), next2.getString("actionUrl"), null, null)]
+Parent activity: MessageListActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/msg/utils/DeepLinkDataParser.java
+=====================================================
+Optional[intent == null ? null : intent.getData()]
+Parent activity: MessageListActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/msg/mtop/datasource/impl/SmartCardDataSource.java
+=====================================================================
+Optional[((SmartCardResponse) baseOutDo).getData().result]
+Parent activity: MessageListActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/msg/mtop/datasource/impl/OrderSmartCardDataSource.java
+==========================================================================
+Optional[callback.onLoaded(((OrderSmartCardResponse) baseOutDo).getData())]
+Parent activity: MessageListActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/msg/p010ui/component/quickreplypanel/QuickReplyPanel.java
+=============================================================================
+Optional[getData();]
+Parent activity: MessageListActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/msg/orange/MessageOrangeConfig.java
+=======================================================
+Optional[string2 = jSONObject.getString("linkUrl")]
+Parent activity: MsgCategoryCenterActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/shop/SearchInShopActivity.java
+==================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/shop/fragments/LazShopDetailFragment.java
+=============================================================
+Optional[this.sellerKey = arguments.getString("laz_shop_url_key")]
+Parent activity: LazShopDetailActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/shop/fragments/CategoryFragment.java
+========================================================
+Optional[(ShopStoreInfo) arguments.getParcelable("store_header_info")]
+Parent activity: ShopCategoryActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/shop/ShopCategoryActivity.java
 ==================================================
-data.getQueryParameter("__original_url__")
+Optional[data = intent.getData()]
 Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/shop/LazShopDetailActivity.java
 ===================================================
-data.getQueryParameter("__original_url__")
+Optional[data = getIntent().getData()]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/relationship/activity/LazCommentListActivity.java
 =====================================================================
-data.getQueryParameter("__original_url__")
+Optional[data = intent.getData()]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/relationship/activity/LazCommentItemActivity.java
 =====================================================================
-data.getQueryParameter("__original_url__")
+Optional[data = intent.getData()]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/feed/weex/LazWeexFragment.java
+==================================================
+Optional[this.url = bundle.getString("weexUrl")]
+Parent activity: ShopCollectionActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/feed/FeedsLandingPageActivty.java
 =====================================================
-data.getQueryParameter("__original_url__")
+Optional[data = intent.getData()]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/feed/fragments/MyFollowedStoreFragment.java
+===============================================================
+Optional[(MyFollowedTab) arguments.getParcelable(Constants.PARAM_FEED_TAB_INFO)]
+Parent activity: ShopCollectionActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/feed/fragments/FeedsLandingfragmentV2.java
+==============================================================
+Optional[(FeedItem) arguments.getParcelable(Constants.PARAM_FEED_CONTENT)]
+Parent activity: FeedsLandingPageActivty
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/feed/CampainFeedsActivity.java
 ==================================================
-data.getQueryParameter("__original_url__")
+Optional[data = intent.getData()]
 Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/feed/KolPostActivity.java
 =============================================
-data.getQueryParameter("__original_url__")
+Optional[data = intent.getData()]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/recommendation/utils/UriDataUtils.java
+==================================================================
+Optional[intent == null ? null : intent.getData()]
+Parent activity: LazRecommendationActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/android/video/activity/ShortVideoActivity.java
 ==================================================================
-data.getQueryParameter("__original_url__")
+Optional[data = intent.getData()]
 Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/video/utils/DeepLinkUtils.java
+==========================================================
+Optional[queryParameter2 = uri.getQueryParameter("spm-url")]
+Parent activity: VideoMainActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/myaccount/LazUserFeedbackActivity.java
+==================================================================
+Optional[intent == null ? null : intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/android/myaccount/LazMyAccountPolicyActivity.java
 =====================================================================
-data.getQueryParameter("__original_url__")
+Optional[data = getIntent().getData()]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/compat/navigation/LazToolbarDefaultListener.java
+============================================================================
+Optional[stringExtra = intent.getStringExtra("link")]
+Parent activity: ShopCollectionActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/homepage/main/LazHomPageActivity.java
+=================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/utils/NavUtils.java
+===============================================
+Optional[queryParameter = uri.getQueryParameter(NavConstant.UNIVERSAL_URL_KEY)]
+Parent activity: LazDeliveryDetailActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/search/sap/LasSapModule.java
+========================================================
+Optional[this.mShopUrlKey = parseObject.getString("url_key")]
+Parent activity: SearchInShopActivePageActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/android/search/sap/SearchActivePageActivity.java
 ====================================================================
-data.getQueryParameter("__original_url__")
+Optional[string = bundle.getString(ConstantsIntentExtra.ORIGIN_URL)]
 Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/search/redmart/RedmartSearchActivePageActivity.java
+===============================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/android/search/redmart/RedmartSearchResultPageActivity.java
 ===============================================================================
-data.getQueryParameter("__original_url__")
+Optional[data = getIntent().getData()]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/android/search/inshop/SearchInShopResultPageActivity.java
 =============================================================================
-data.getQueryParameter("__original_url__")
+Optional[data = getIntent().getData()]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/search/inshop/SearchInShopActivePageActivity.java
+=============================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/android/search/srp/SearchResultActivity.java
 ================================================================
-data.getQueryParameter("__original_url__")
+Optional[Uri.parse(LasConstant.SRP_BASE).buildUpon().appendQueryParameter("q", lazLink.getData())]
 Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/search/srp/SearchResultController.java
+==================================================================
+Optional[this.mOriginUrl = bundle.getString(ConstantsIntentExtra.ORIGIN_URL)]
+Parent activity: SearchResultActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/p000dg/widget/PhoneNumberInputBox.java
+==================================================================
+Optional[getPhoneContacts(intent.getData())]
+Parent activity: DGHomepageActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/p000dg/activity/DGHomepageActivity.java
+===================================================================
+Optional[getIntent().getData().toString()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/videoproduction/biz/player/VideoPlayerActivity.java
+===============================================================================
+Optional[this.coverUrl = getIntent().getStringExtra(Key.COVER_URL)]
+Parent activity: KolPostActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/pdp/module/video/VideoPlayerActivity.java
+=====================================================================
+Optional[this.videoUrl = getIntent().getStringExtra(EXTRA_URL)]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/pdp/module/productdesc/ProductDescActivity.java
+===========================================================================
+Optional[this.productUrl = getIntent().getStringExtra(PRODUCT_DESC_URL)]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/pdp/module/bundle/BaseShowSkuActivity.java
+======================================================================
+Optional[new SpmProviderDelegate(getIntent().getStringExtra(KEY_PRE_URL))]
+Parent activity: ProductDescActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/pdp/module/detail/LazDetailActivity.java
+====================================================================
+Optional[getIntent() == null ? null : getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/pdp/module/detail/deeplink/DeepLinkDataParser.java
+==============================================================================
+Optional[intent == null ? null : intent.getData()]
+Parent activity: LazDetailActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/pdp/module/detail/bottombar/PdpBottomBarPresenter.java
+==================================================================================
+Optional[component.getData().getObject("share", ShareModel.class)]
+Parent activity: LazDetailActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/pdp/module/sku/model/SkuModel.java
+==============================================================
+Optional[next.getData().getString("actionUrl")]
+Parent activity: LazDetailActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/pdp/p049ui/bottombar/AbsMainBottomBar.java
+======================================================================
+Optional[sectionModel.getData().getString("actionUrl")]
+Parent activity: LazDetailActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/logistics/LazDeliveryProofActivity.java
+===================================================================
+Optional[intent == null ? null : intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/android/logistics/LazDeliveryDetailActivity.java
 ====================================================================
-(intent == null ? null : intent.getData()).getQueryParameter("__original_url__")
+Optional[intent == null ? null : intent.getData()]
 Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/android/logistics/LazLogisticsActivity.java
 ===============================================================
-(intent == null ? null : intent.getData()).getQueryParameter("__original_url__")
+Optional[intent == null ? null : intent.getData()]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
-/sources/com/lazada/android/p010dg/activity/DGHomepageActivity.java
+/sources/com/lazada/android/login/widget/LazWalletSwitchCompat.java
 ===================================================================
-data.getQueryParameter("__original_url__")
+Optional[string2 = getContext().getString(C2625R.string.laz_member_active_wallet_part_2_link_url)]
+Parent activity: MobileSignUpCompleteActivity
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/login/utils/RedmartMigrationSwitch.java
+===================================================================
+Optional[string2 = parseObject.getString("loginUrl")]
+Parent activity: LoginActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/login/user/presenter/restore/FindPasswordPresenter.java
+===================================================================================
+Optional[((LoginRouter) FindPasswordPresenter.this.router).forwardVerifyEmail(jSONObject.getString("token"), jSONObject.getString("verifyUrl"), 1001)]
+Parent activity: ForgetPasswordActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/login/user/LoginActivity.java
+=========================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/android/login/user/MobileSignUpActivity.java
+================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/lazada/live/anchor/fragment/live/LiveControllerFragment.java
+=========================================================================
+Optional[(LiveItem) arguments.getParcelable(Constants.KEY_LIVE_ITEM)]
+Parent activity: AnchorLiveActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/live/anchor/AnchorLiveActivity.java
 =======================================================
-data.getQueryParameter("__original_url__")
+Optional[getIntent().getData().toString()]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/live/fans/FansLiveActivity.java
 ===================================================
-uri.getQueryParameter("__original_url__")
+Optional[queryParameter = uri.getQueryParameter("__original_url__")]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 APP ID: com.lazada.android
 /sources/com/lazada/FeedCommentReplyPromptActivity.java
 =======================================================
-data.getQueryParameter("__original_url__")
+Optional[data = intent.getData()]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-APP ID: com.intsig.camscanner
-/sources/com/intsig/webview/WebViewFragment.java
-================================================
-Found potential vulnalabrity (loadUrl)
-
-APP ID: com.intsig.camscanner
-/sources/com/intsig/camscanner/MainMenuActivity.java
-====================================================
-intent.getDataString()
+APP ID: com.lazada.android
+/sources/com/linecorp/linesdk/auth/internal/LineAuthenticationCallbackActivity.java
+===================================================================================
+Optional[intent.setData(getIntent().getData())]
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-APP ID: com.intsig.camscanner
-/sources/com/intsig/camscanner/UriRedirectActivity.java
+APP ID: com.lazada.android
+/sources/com/taobao/message/opensdk/media/image/imp/SystemPictureChooser.java
+=============================================================================
+Optional[getFilePathFromUri(Env.getApplication(), intent.getData(), null, null, null, null)]
+Parent activity: MessageListActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/result/IrpPresenter.java
+========================================================
+Optional[this.mView.loadUrl(str, a, a2, DebugSwitch.FORCE_h5_IRP || this.mPageConfig.degrade);]
+Parent activity: IrpActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/FEISFittingRoomWebActivity.java
+===============================================================
+Optional[this.mController.onCreate(bundle, getIntent().getData())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/util/UriUtil.java
+=================================================
+Optional[stringExtra = intent.getDataString()]
+Parent activity: ScanOperateActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/config/ConfigModel.java
 =======================================================
-intent.getStringExtra("back_url")
+Optional[string3 = jSONObject.getString("url")]
+Parent activity: ISSYSCaptureActivity
 Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/FEISARMakeupActivity.java
+=========================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/cip/fittingroom/GuideJSBridge.java
+==================================================================
+Optional[m1090c().onSave(jSONObject.getString(CompaignIconConst.KEY_IMAGE_URL))]
+Parent activity: FEISFittingRoomWebActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/cip/fittingroom/WebViewController.java
+======================================================================
+Optional[NavUtils.utf8Decode(uri.getQueryParameter("__original_url__"))]
+Parent activity: FEISFittingRoomWebActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/cip/fittingroom/ShareWxModule.java
+==================================================================
+Optional[m1091c().onSave(jSONObject.getString(CompaignIconConst.KEY_IMAGE_URL))]
+Parent activity: FEISFittingRoomWebActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/scan/ScanOperateActivity.java
+=============================================================
+Optional[MediaUtil.getBitmapFromAlbum(this, intent.getData(), IrpParamModel.getMaxSize(this))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/FEISScanMoneyActivity.java
+==========================================================
+Optional[this.mController.onCreate(bundle, getIntent().getData())]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/FEISFittingRoomMainActivity.java
+================================================================
+Optional[this.mController.onCreate(bundle, getIntent().getData())]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/model/IrpParamModel.java
+========================================================
+Optional[data = intent.getData()]
+Parent activity: IrpActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/model/CipParamModel.java
+========================================================
+Optional[data = intent.getData()]
+Parent activity: ISSYSCaptureActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/com/etao/feimagesearch/FEISJSBridgeEnterActivity.java
+==============================================================
+Optional[uri = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lazada.android
+/sources/mtopsdk/extra/antiattack/CheckCodeValidateActivity.java
+================================================================
+Optional[this.webView.loadUrl(dealWithLocationUrl);]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobilityware.solitaire
+/sources/com/mobilityware/sflnativeandroidutils/SFLLaunchActivity.java
+======================================================================
+Optional[data = SFLUtils.GetCurrActivity().getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.mytalkingtomfree
+/sources/p073io/presage/mraid/browser/EcirdelAubrac.java
+========================================================
+Optional[webView.loadUrl(affideliceauChablis.mo42243a());]
+Parent activity: ShortcutActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.ogqcorp.bgh
+/sources/androidx/core/app/ShareCompat.java
+===========================================
+Optional[(Uri) this.mIntent.getParcelableExtra("android.intent.extra.STREAM")]
+Parent activity: TextActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.ogqcorp.bgh
+/sources/com/ogqcorp/bgh/spirit/preference/PreferencesManager.java
+==================================================================
+Optional[return m15989Ba(context).getString("KEY_WATCHFACE_SET_AS_WALLPAPER_LIVEWATCH_BACKGROUND_URL", null);]
+Parent activity: AttachActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.ogqcorp.bgh
+/sources/com/ogqcorp/bgh/toss/TossReceiveActivity.java
+======================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.ogqcorp.bgh
+/sources/com/ogqcorp/bgh/activity/UploadActivity.java
+=====================================================
+Optional[(Background) getIntent().getParcelableExtra("KEY_BACKGROUND")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.ogqcorp.bgh
+/sources/com/ogqcorp/bgh/activity/AttachActivity.java
+=====================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.ogqcorp.bgh
+/sources/com/ogqcorp/bgh/activity/SettingsActivity.java
+=======================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.ogqcorp.bgh
+/sources/com/ogqcorp/bgh/fragment/SimpleUploadWriteFragment.java
+================================================================
+Optional[this.f18012d = intent.getData()]
+Parent activity: UploadActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.ogqcorp.bgh
+/sources/com/ogqcorp/bgh/fragment/SimpleUploadPreviewFragment.java
+==================================================================
+Optional[(Uri) getArguments().getParcelable("KEY_URI")]
+Parent activity: UploadActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.ogqcorp.bgh
+/sources/com/ogqcorp/bgh/fragment/SimpleUploadVideoWriteFragment.java
+=====================================================================
+Optional[(Uri) getArguments().getParcelable("KEY_URI")]
+Parent activity: UploadActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingnewsfree
+/sources/p195io/presage/mraid/browser/EcirdelAubrac.java
+========================================================
+Optional[webView.loadUrl(affideliceauChablis.mo54513a());]
+Parent activity: ShortcutActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingnewsfree
+/sources/com/outfit7/talkingnews/activity/CameraVideoActivity.java
+==================================================================
+Optional[Uri.parse(intent.getDataString())]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingnewsfree
+/sources/com/outfit7/talkingnews/activity/EditVideoActivity.java
+================================================================
+Optional[intent.setData(EditVideoActivity.this.getIntent().getData())]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingnewsfree
+/sources/com/tonyodev/fetch/FetchService.java
+=============================================
+Optional[FetchService.this.enqueue(bundle.getString(FetchService.EXTRA_URL), bundle.getString(FetchService.EXTRA_FILE_PATH), bundle.getParcelableArrayList(FetchService.EXTRA_HEADERS), bundle.getInt(FetchService.EXTRA_PRIORITY, 600))]
+Parent activity: O7CamcorderActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.nexstreaming.app.kinemasterfree
+/sources/com/nexstreaming/kinemaster/p191ui/SplashActivity.java
+===============================================================
+Optional[intent2.putExtra("weblink", intent2.getStringExtra("weblink"))]
+Parent activity: ShareIntentActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.nexstreaming.app.kinemasterfree
+/sources/com/nexstreaming/kinemaster/p191ui/share/ShareIntentActivity.java
+==========================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.nexstreaming.app.kinemasterfree
+/sources/com/tencent/p262mm/sdk/modelmsg/SendAuth.java
+======================================================
+Optional[this.url = bundle.getString("_wxapi_sendauth_resp_url")]
+Parent activity: WXEntryActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingtom2free
+/sources/p232io/presage/mraid/browser/EcirdelAubrac.java
+========================================================
+Optional[webView.loadUrl(affideliceauChablis.mo54816a());]
+Parent activity: ShortcutActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingtom2free
+/sources/com/outfit7/talkingtom2/Main.java
+==========================================
+Optional[queryParameter = Uri.parse(str).getQueryParameter("redirectUrl")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkingtom2free
+/sources/com/outfit7/funnetworks/o7interstitial/O7InterstitialViewHelper.java
+=============================================================================
+Optional[C71191.this.loadUrl("javascript:Init();");]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.miniclip.eightballpool
+/sources/com/miniclip/eightballpool/EightBallPoolActivity.java
+==============================================================
+Optional[MCAdjustWrapper.trackDeepLink(intent.getData())]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.miniclip.eightballpool
+/sources/com/miniclip/applinks/AppLinksHandler.java
+===================================================
+Optional[data = intent.getData()]
+Parent activity: EightBallPoolActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lyrebirdstudio.montagenscolagem
+/sources/com/lyrebirdstudio/instasquare/lib/SquareActivity.java
+===============================================================
+Optional[data = decorateView.getData()]
+Parent activity: SelectPhotoActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.lyrebirdstudio.montagenscolagem
+/sources/com/lyrebirdstudio/mirrorlib/MirrorActivity.java
+=========================================================
+Optional[intent2.putExtra("urlFacebookLike", MirrorActivity.this.getString(C9858o.facebook_like_url))]
+Parent activity: SelectPhotoActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobilemotion.dubsmash
+/sources/com/instabug/library/invocation/invocationdialog/InstabugDialogActivity.java
+=====================================================================================
+Optional[(Uri) getIntent().getParcelableExtra(KEY_SCREENSHOT_URI)]
+Parent activity: BugReportingActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobilemotion.dubsmash
+/sources/com/instabug/library/model/Attachment.java
+===================================================
+Optional[setUrl(jSONObject.getString("url"))]
+Parent activity: BugReportingActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobilemotion.dubsmash
+/sources/com/instabug/bug/view/C10679a.java
+===========================================
+Optional[(Uri) getArguments().getParcelable("image_uri")]
+Parent activity: BugReportingActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mobilemotion.dubsmash
+/sources/com/instabug/bug/view/BugReportingActivity.java
+========================================================
+Optional[getIntent().getParcelableExtra(InstabugDialogActivity.KEY_SCREENSHOT_URI) != null]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.pinterest
+/sources/com/pinterest/framework/p951e/C17686a.java
+===================================================
+Optional[parcelable = screenDescription.mo26650a().getParcelable("NAVIGATION_MODEL_BUNDLE_KEY")]
+Parent activity: MainActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.pinterest
+/sources/com/pinterest/framework/screens/ScreenManager.java
+===========================================================
+Optional[(ScreenModel) a.getParcelable("SCREEN_BUNDLE_EXTRA_KEY")]
+Parent activity: MainActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.pinterest
+/sources/com/pinterest/activity/task/activity/MainActivity.java
+===============================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.pinterest
+/sources/com/pinterest/activity/task/model/Navigation.java
+==========================================================
+Optional[return this.f34769c.getParcelable(str);]
+Parent activity: MainActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.pinterest
+/sources/com/pinterest/activity/task/p439c/C8900b.java
+======================================================
+Optional[parcelable = bundle.getParcelable("view_pager_adapter")]
+Parent activity: MainActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.pinterest
+/sources/com/pinterest/activity/create/PinItActivity.java
+=========================================================
+Optional[string = extras.getString("com.pinterest.EXTRA_URL")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.pinterest
+/sources/com/pinterest/education/view/EducationNewContainerView.java
+====================================================================
+Optional[new Navigation(Location.BROWSER, EducationNewContainerView.this.getResources().getString(R.string.url_help_profile_updates))]
+Parent activity: MainActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.pinterest
+/sources/com/pinterest/navigation/C18362e.java
+==============================================
+Optional[(Navigation) a.getParcelable("NAVIGATION_MODEL_BUNDLE_KEY")]
+Parent activity: MainActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkinggingerfree
+/sources/p180io/presage/mraid/browser/EcirdelAubrac.java
+========================================================
+Optional[webView.loadUrl(affideliceauChablis.mo59278a());]
+Parent activity: ShortcutActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.outfit7.talkinggingerfree
+/sources/com/outfit7/talkingginger/toilet/grid/ToiletPaperTextureManager.java
+=============================================================================
+Optional[string = this.main.getSharedPreferences("prefs", 0).getString(GridManager.JSON_TOILET_PAPER_TEXTURE_LINK, null)]
+Parent activity: Main
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.miniclip.bowmasters
+/sources/p202io/presage/mraid/browser/EcirdelAubrac.java
+========================================================
+Optional[webView.loadUrl(affideliceauChablis.mo39240a());]
+Parent activity: ShortcutActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/android/support/p031v4/app/Fragment.java
+=================================================
+Optional[parcelable = bundle.getParcelable("android:support:fragments")]
+Parent activity: SplashActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/android/support/p031v4/app/C0612i.java
+===============================================
+Optional[parcelable = bundle.getParcelable(FRAGMENTS_TAG)]
+Parent activity: ListingsActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/android/support/p031v4/content/C0714f.java
+===================================================
+Optional[data = intent.getData()]
+Parent activity: SellCongratsActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/google/android/gms/p139a/C3823a.java
+=================================================
+Optional[(Bundle) this.f11884a.getParcelable("object")]
+Parent activity: VIPActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadopago/activitiesdetail/activities/ShippingActivity.java
+==========================================================================
+Optional[parcelableExtra = getIntent().getParcelableExtra("data_shipping")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadopago/activitiesdetail/activities/UserDetailActivity.java
+============================================================================
+Optional[(UserDataParcelable) getIntent().getExtras().getParcelable("user_detail")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadopago/activitiesdetail/activities/NewOperationDetailActivity.java
+====================================================================================
+Optional[getIntent().getData().getQueryParameter("activity_id")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadopago/android/google/connect/core/webview/WebviewActivity.java
+=================================================================================
+Optional[webView.loadUrl(str, hashMap);]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadopago/android/google/connect/core/p1178b/C17873a.java
+========================================================================
+Optional[new Uri.Builder().scheme(getResources().getString(C17869b.C17872c.google_connect_core_scheme_mp)).authority(getResources().getString(C17869b.C17872c.google_connect_core_host_webview))]
+Parent activity: GoogleStoreInterceptorActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadopago/android/moneyin/presenters/p1445b/C20424c.java
+=======================================================================
+Optional[data = intent.getData()]
+Parent activity: CvuMainActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadopago/android/moneyin/p1449v2/features/ted/view/TedActivity.java
+===================================================================================
+Optional[((C20567a) getPresenter()).mo67053a(intent.getData())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadopago/android/moneyin/p1449v2/features/calculator/view/CalculatorActivity.java
+=================================================================================================
+Optional[((C20477a) getPresenter()).mo66793a(intent.getData())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadopago/android/moneyin/p1449v2/features/ftuted/view/FtuTedActivity.java
+=========================================================================================
+Optional[extras != null ? extras.getString("remedy-deeplink") : null]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/facebook/applinks/C2510a.java
+==========================================
+Optional[Uri.parse(aVar.f8174d.getString("target_url"))]
+Parent activity: SplashActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/facebook/login/C3204k.java
+=======================================
+Optional[(LoginClient.Result) intent2.getParcelableExtra("com.facebook.LoginFragment:Result")]
+Parent activity: FBRegisterActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/home/home/history/NavigationHistoryActivity.java
+==========================================================================
+Optional[getIntent().getData() != null]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/home/home/categories/CategoryListingActivity.java
+===========================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/home/activities/HomeActivity.java
+===========================================================
+Optional[stringExtra = intent.getStringExtra("GO_TO_DEEPLINK")]
+Parent activity: SplashActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/util/C20081b.java
+===========================================
+Optional[intent.getData().getQueryParameter("order_id")]
+Parent activity: ClaimWebViewActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/components/p1379c/C19546a.java
+========================================================
+Optional[this.f45654b.loadUrl("about:blank");]
+Parent activity: ClaimWebViewActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/quotation/QuotationActivity.java
+==================================================================
+Optional[getIntent().getData().getLastPathSegment()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/quotation/congrats/CongratsActivity.java
+==========================================================================
+Optional[getResources().getString(C15828c.C15835g.quotation_realestate_deeplink) + this.itemId]
+Parent activity: QuotationActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melidata/behaviour/MelidataBehaviour.java
+===========================================================================
+Optional[C14457a.m61601a(a.getData())]
+Parent activity: GenericLandingWebkit
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/order/delivered/view/flowselector/FlowSelectorScreen.java
+===========================================================================================
+Optional[new C15460b(getIntent().getData())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/order/delivered/view/productdelivered/ProductDeliveredScreen.java
+===================================================================================================
+Optional[(C15472a) bundle.getParcelable("feedback_analytics_delegate")]
+Parent activity: FlowSelectorScreen
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/supermarket/p1199ui/SupermarketHomeActivity.java
+==================================================================================
+Optional[(HomeDTO) bundle.getParcelable("HOME_DATA")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/sell/presentation/presenterview/util/SellWebViewActivity.java
+===============================================================================================
+Optional[this.webView.loadUrl(str);]
+Parent activity: SellZipCodeInputActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/sell/presentation/presenterview/suggested_value/SellSuggestedValueActivity.java
+=================================================================================================================
+Optional[this.resourceUrl = extras.getString("OPTION_RESOURCE_URL")]
+Parent activity: SellRegistrationActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/sell/presentation/flowinit/upgrade/SellUpgradeLoaderActivity.java
+===================================================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/sell/presentation/flowinit/modify/SellModifyLoaderActivity.java
+=================================================================================================
+Optional[getIntent().getData().getPathSegments()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/sell/presentation/flowinit/list/SellListLoaderActivity.java
+=============================================================================================
+Optional[mo55327a(getIntent().getData())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/sell/presentation/flowinit/base/SellFlowLoaderActivity.java
+=============================================================================================
+Optional[data = getIntent().getData()]
+Parent activity: SellListLoaderActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/registration/core/view/enter/EnterSelectorActivity.java
+=========================================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/registration/core/view/RegistrationScreen.java
+================================================================================
+Optional[getIntent() == null ? null : getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/vip/model/reviews/p1225a/p1226a/C18325a.java
+==============================================================================
+Optional[intent.getData().getQueryParameterNames()]
+Parent activity: ReviewsActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/vip/presentation/util/p1256d/C18587a.java
+===========================================================================
+Optional["Can't resolve intent from VIP: " + intent.getDataString()]
+Parent activity: VIPActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/vip/presentation/components/activities/sections/ReviewsActivity.java
+======================================================================================================
+Optional[intent.getData().getQueryParameterNames()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/vip/presentation/components/activities/VIPActivity.java
+=========================================================================================
+Optional["Can't redirect to pdp for intent: " + aVar.getDataString()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/vip/presentation/components/activities/AbstractVIPActivity.java
+=================================================================================================
+Optional[C18639a.m79725a(getIntent().getData())]
+Parent activity: VIPActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/mgm/mgm/activities/MGMActivity.java
+=====================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/mgm/mgm/activities/MGMReceiverActivity.java
+=============================================================================
+Optional[getIntent().getData().getQueryParameter("booster_id")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/myml/messages/core/presenterview/messagelist/MessageListActivity.java
+=======================================================================================================
+Optional[SendAttachmentActivity.m64120a(getApplicationContext(), intent.getData(), this.f36634s.getText().toString(), this.f36616a, this.f36621f, getPresenter().mo47522d())]
+Parent activity: MessagesDeeplinkHandlerActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/myml/messages/core/deeplink/MessagesDeeplinkHandlerActivity.java
+==================================================================================================
+Optional[getIntent().getData().toString()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/myml/listings/filters/FiltersActivity.java
+============================================================================
+Optional[(Filters) extras.getParcelable("com.mercadolibre.android.myml.listings.ARG_SCREEN_DATA")]
+Parent activity: ListingsActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/myml/listings/list/ListingsActivity.java
+==========================================================================
+Optional[(Filters) bundle.getParcelable("filters_key")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/myml/listings/cards_carousel/C14987e.java
+===========================================================================
+Optional[(Action) bundle.getParcelable("argument_action")]
+Parent activity: ListingsActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/myml/listings/onboarding/ListingsOnBoardingActivity.java
+==========================================================================================
+Optional[(OnBoarding) getIntent().getParcelableExtra("ONBOARDING_EXTRA")]
+Parent activity: ListingsActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/myml/bookmarks/core/activities/BookmarksActivity.java
+=======================================================================================
+Optional[this.f36417i = bundle.getParcelable("layoutManagerKey")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/myml/orders/core/purchases/presenterview/purchasemap/PurchaseMapActivity.java
+===============================================================================================================
+Optional[this.mapView.onRestoreInstanceState(bundle.getParcelable("mapData"))]
+Parent activity: PurchasesDeepLinkHandlerActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/myml/orders/core/purchases/intents/PurchasesDeepLinkHandlerActivity.java
+==========================================================================================================
+Optional[getIntent().getData().toString()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/myml/orders/core/commons/intents/DeepLinkHandlerActivity.java
+===============================================================================================
+Optional[data = getIntent().getData()]
+Parent activity: PurchasesDeepLinkHandlerActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedy/core/activities/C16227a.java
+=====================================================================
+Optional[Uri.parse(getString(C16190a.C16197g.remedy_deep_link_home))]
+Parent activity: ChallengeActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedy/core/p1085b/C16229a.java
+=================================================================
+Optional[(PopUp) getArguments().getParcelable("popup")]
+Parent activity: ChallengeActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedy/challenges/activities/ChallengeActivity.java
+=====================================================================================
+Optional[str.equals(getString(C16190a.C16197g.remedy_deep_link_home))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/qadb/view/activities/QuestionActivity.java
+============================================================================
+Optional[data = intent3.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/quote/QuoteInitialConfigurationActivity.java
+==============================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/assetmanagement/core/activities/C9043a.java
+=============================================================================
+Optional[m40055a(getString(C9001a.C9009h.am_deep_link_home), true, false)]
+Parent activity: OnBoardingActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/assetmanagement/core/p329b/C9045a.java
+========================================================================
+Optional[(PopUp) getArguments().getParcelable("popup")]
+Parent activity: InvestmentDetailActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/assetmanagement/p327c/C9040b.java
+===================================================================
+Optional[getArguments().getParcelable("more_info") == null]
+Parent activity: OperationsActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/assetmanagement/p327c/C9041c.java
+===================================================================
+Optional[getArguments().getParcelable("summary_info") == null]
+Parent activity: InvestmentDetailActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/assetmanagement/p336d/C9081b.java
+===================================================================
+Optional[getArguments().getParcelable("KEY_OPERATION_DETAIL") == null]
+Parent activity: OperationsActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/assetmanagement/activities/CongratsActivity.java
+==================================================================================
+Optional[getIntent().getParcelableExtra("EXTRA_PARAM_CONGRATS") != null]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/marketplace/map/view/AgenciesMapScreen.java
+=============================================================================
+Optional[parcelableExtra = getIntent().getParcelableExtra("agency_data_source")]
+Parent activity: MapActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/mydata/p957ui/webview/RegistrationWebViewActivity.java
+========================================================================================
+Optional[new C14877b(this, getString(C14692a.C14701i.mydata_registration_company_webview_title), this.f36318b, this.f36317a)]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/mydata/p957ui/activities/inferred/ModifyInferredDataActivity.java
+===================================================================================================
+Optional[getIntent().getData().getBooleanQueryParameter("has_infered_data", true)]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/mydata/p957ui/activities/profile/MyDataActivity.java
+======================================================================================
+Optional[getIntent().getData() != null]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/mydata/profile/picture/mvp/ChangeProfilePicturePresenter.java
+===============================================================================================
+Optional[intent.getData() == null]
+Parent activity: ChangeProfilePictureActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/mydata/profile/picture/mvp/ChangeProfilePictureActivity.java
+==============================================================================================
+Optional[((ChangeProfilePicturePresenter) getPresenter()).mo46356a(bundle.getString("take_photo_url_file"))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/mydata/profile/picture/C7012b.java
+====================================================================
+Optional[stringExtra2 = intent.getStringExtra("url")]
+Parent activity: ChangeProfilePictureActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/mydata/profile/picture/ProfilePictureEditionActivity.java
+===========================================================================================
+Optional[(Uri) getIntent().getParcelableExtra("file")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/discovery/activities/StoresMapActivity.java
+=============================================================================
+Optional[Uri.parse(getResources().getString(C12459a.C12466g.discovery_home_from_deeplink))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/mlwallet/wallet/feature/home/WalletHomeActivity.java
+======================================================================================
+Optional[Uri.parse(WalletHomeActivity.this.getString(C14635a.C14641f.ml_wallet_settings_deeplink))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/loyalty/webview/LoyaltyWebviewActivity.java
+=============================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/loyalty/presentation/components/activities/RewardsLevelActivity.java
+======================================================================================================
+Optional[(Data) getIntent().getParcelableExtra("ALL_MILESTONES_EXTRA")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/loyalty/presentation/components/activities/LoyaltyMilestonesActivity.java
+===========================================================================================================
+Optional[(Data) getIntent().getParcelableExtra("ALL_MILESTONES_EXTRA")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/loyalty/presentation/components/activities/LoyaltyFreeTrialsActivity.java
+===========================================================================================================
+Optional[getIntent().getData().getQueryParameter("itemId")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/loyalty/presentation/components/activities/LoyaltyActivityDetailActivity.java
+===============================================================================================================
+Optional[(UserActivityResponse) this.f33607l.getParcelable("LOYALTY_INFO")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/loyalty/presentation/components/activities/LoyaltyScoreActivity.java
+======================================================================================================
+Optional[(LoyaltyInfo) this.f33647l.getParcelable("LOYALTY_INFO")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/loyalty/presentation/components/activities/LoyaltyBenefitAndMilestoneDetailActivity.java
+==========================================================================================================================
+Optional[(Contents) getIntent().getParcelableExtra("BENEFIT_EXTRA")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/loyalty/presentation/components/activities/LoyaltyBuyLevelActivity.java
+=========================================================================================================
+Optional[getIntent().getData().getQueryParameter("itemId")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/shipping/component/pdfviewer/PDFViewerViewActivity.java
+=========================================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/pms/activities/LegacyPmsDeeplinkHandlerActivity.java
+======================================================================================
+Optional["PMSDeeplinkHandlerActivity failed to resolve this intent: " + intent.getDataString()]
+Parent activity: PmsWrapperActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/coupon/activities/CouponActivity.java
+=======================================================================
+Optional[Uri.parse(getResources().getString(C12346a.C12353g.coupon_login_deeplink))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/matt/core/activities/pms/PmsWrapperActivity.java
+==================================================================================
+Optional[intent.setData(getIntent().getData())]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/checkout/loading/OptionsLoadingActivity.java
+==============================================================================
+Optional[getIntent().getData().getPath()]
+Parent activity: CheckoutEntryPointActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/checkout/subscription/SubscriptionEntryPointActivity.java
+===========================================================================================
+Optional[new C11985a(getIntent().getData(), booleanExtra)]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/checkout/common/components/map/C10201e.java
+=============================================================================
+Optional[getIntent().getData() != null]
+Parent activity: PayPointStoreMapActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/checkout/common/C9898a.java
+=============================================================
+Optional[intent.getData().toString()]
+Parent activity: CheckoutEntryPointActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/checkout/CheckoutEntryPointActivity.java
+==========================================================================
+Optional[new C11772b(getIntent().getData(), booleanExtra)]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/checkout/cart/components/loading/CartOptionsLoadingActivity.java
+==================================================================================================
+Optional[getIntent().getData().getHost()]
+Parent activity: CartEntryPointActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/checkout/cart/CartDeeplinkUrlParserActivity.java
+==================================================================================
+Optional[C11615e.m51335a(getString(C9626b.C9633g.cho_cart_deeplink_path))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/checkout/cart/CartEntryPointActivity.java
+===========================================================================
+Optional[return getString(C9626b.C9633g.cho_cart_deeplink_path);]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/checkout/paymentonly/PaymentOnlyEntryPointActivity.java
+=========================================================================================
+Optional[new C11827a(getIntent().getData())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/feedback/common/view/congrats/CongratsScreen.java
+===================================================================================
+Optional[(Congrats) getIntent().getParcelableExtra("feedback_congrats_key")]
+Parent activity: FlowSelectorScreen
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/feedback/view/review/error/ErrorScreenFragment.java
+=====================================================================================
+Optional[(WriteFeedbackError) getArguments().getParcelable("MODEL_ARGUMENT")]
+Parent activity: ReviewScreen
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/feedback/view/review/ReviewScreen.java
+========================================================================
+Optional[new C12704a(getIntent().getData())]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/search/activities/WrapperActivity.java
+========================================================================
+Optional[intent2.setData(intent.getData())]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/uicomponents/webkit/landing/WebkitLandingActivity.java
+========================================================================================
+Optional[queryParameter = uri.getQueryParameter("url")]
+Parent activity: SiteSecurityWebViewActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/uicomponents/webkitcomponent/WebViewComponent.java
+====================================================================================
+Optional[this.f42854c.loadUrl("javascript:" + replace);]
+Parent activity: SiteSecurityWebViewActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/payersgrowth/shakeit/activities/ShakeItHowToActivity.java
+===========================================================================================
+Optional[Uri.parse(getResources().getString(C15487a.C15494g.payergrowth_home_deeplink))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/payersgrowth/shakeit/activities/ShakeItResultActivity.java
+============================================================================================
+Optional[Uri.parse(getResources().getString(C15487a.C15494g.payergrowth_home_deeplink))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/payersgrowth/shakeit/activities/ShakeItOnboardingActivity.java
+================================================================================================
+Optional[Uri.parse(shakeItOnboardingActivity.getResources().getString(C15487a.C15494g.payergrowth_home_deeplink))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/payersgrowth/shakeit/activities/ShakeItRouterActivity.java
+============================================================================================
+Optional[this.f37527g = this.f37526f.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/payersgrowth/shakeit/activities/ShakeItRejectedActivity.java
+==============================================================================================
+Optional[Uri.parse(getResources().getString(C15487a.C15494g.payergrowth_home_deeplink))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/payersgrowth/shakeit/activities/ShakeItPendingActivity.java
+=============================================================================================
+Optional[Uri.parse(shakeItPendingActivity.getResources().getString(C15487a.C15494g.payergrowth_home_deeplink))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/payersgrowth/shakeit/activities/ShakeItCouchmarkActivity.java
+===============================================================================================
+Optional[Uri.parse(getResources().getString(C15487a.C15494g.payergrowth_home_deeplink))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/payersgrowth/shakeit/activities/ShakeItStartActivity.java
+===========================================================================================
+Optional[getIntent().getData() == null]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/instore/landing/p792ui/LandingActivity.java
+=============================================================================
+Optional[getIntent().getData().getQueryParameter("additional_info")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/instore/sniffer/SnifferActivity.java
+======================================================================
+Optional[getIntent().getData().toString()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/instore/amount_selection/p752ui/manual/ManualAmountActivity.java
+==================================================================================================
+Optional[Uri.parse(getString(C12916a.C12925i.instore_tip_deepLink))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/instore/amount_selection/p752ui/list/AmountListActivity.java
+==============================================================================================
+Optional[Uri.parse(getString(C12916a.C12925i.instore_tip_deepLink))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/instore/required_actions/input_data/p796ui/InputDataRequiredActivity.java
+===========================================================================================================
+Optional[getIntent().getData().getQueryParameter("store_response")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/instore/required_actions/bluetooth/p793ui/BluetoothActivity.java
+==================================================================================================
+Optional[getIntent().getData().getQueryParameter("store_response")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/instore/waiting/p219ui/OnWaitingScreenActivity.java
+=====================================================================================
+Optional[getIntent().getData().getQueryParameter("screens_info")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/instore/scanner/p218ui/ScannerActivity.java
+=============================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/commons/webview/WebviewActivity.java
+========================================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/acquisition/mla/review/MLAReviewAcquisitionActivity.java
+============================================================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/acquisition/congrats/MLBCongratsAcquisitionActivity.java
+============================================================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/acquisition/onBoarding/OnBoardingAcquisitionActivity.java
+=============================================================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/acquisition/mlb/noComplies/MLBNoCompliesAcquisitionActivity.java
+====================================================================================================================
+Optional[string = this.f34964a.getString(C14014a.C14024j.melicards_deeplink_host)]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/faq/detail/DetailFaqActivity.java
+=====================================================================================
+Optional[parcelableExtra = getIntent().getParcelableExtra("clickedFaqIntentExtra")]
+Parent activity: RootFaqActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/faq/root/RootFaqActivity.java
+=================================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/setup/pin/changePin/C14400a.java
+====================================================================================
+Optional[parcelable = arguments.getParcelable("paramChangePinScreen")]
+Parent activity: PinActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/setup/detail/PrepaidDetailActivity.java
+===========================================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/setup/reissue/reissue/ReissueCardActivity.java
+==================================================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/setup/reissue/reissue/p916a/C14425a.java
+============================================================================================
+Optional[parcelable = arguments.getParcelable("paramPhoneInfoScreen")]
+Parent activity: ReissueCardActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/prepaid/setup/reissue/reissue/blockCard/C14440a.java
+================================================================================================
+Optional[parcelable = arguments.getParcelable("paramBlockCardScreen")]
+Parent activity: ReissueCardActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/cardlist/presentation/cardlistscreen/activities/CardListActivity.java
+=================================================================================================================
+Optional[parcelableExtra = intent.getParcelableExtra(LinkAction.CARD_KEY)]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/melicards/cardlist/presentation/carddetailscreen/activities/CardDetailActivity.java
+=====================================================================================================================
+Optional[parcelableExtra = getIntent().getParcelableExtra(LinkAction.CARD_KEY)]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/uinavigationcp/AddressHUBActivity.java
+========================================================================
+Optional["meli://" + context.getString(C18207c.C18209b.address_hub_deeplink)]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/sdk/registration/RegistrationChooserActivity.java
+===================================================================================
+Optional[getIntent().getData() != null]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/sdk/AbstractMeLiActivity.java
+===============================================================
+Optional[(Uri) bundle.getParcelable("REGISTRATION_URI")]
+Parent activity: MyAccountFragmentContainerActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedies/presenters/C16168b.java
+==================================================================
+Optional[intent.getData().getQueryParameter(next)]
+Parent activity: CheckStepActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedies/components/p1077ui/C16145b.java
+==========================================================================
+Optional[(ErrorModal) arguments.getParcelable("errorModal")]
+Parent activity: PhoneLandingActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedies/activities/CheckStepActivity.java
+============================================================================
+Optional[extras.getString("exit_deeplink") != null]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedies/activities/CustomCameraActivity.java
+===============================================================================
+Optional[((C16170d) getPresenter()).mo51668a(intent.getData())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedies/activities/ImageUploadActivity.java
+==============================================================================
+Optional[(Uri) intent.getParcelableExtra("fileLocation")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedies/activities/PhoneLandingActivity.java
+===============================================================================
+Optional[(TextListElement) bundle.getParcelable("IV_SELECTED_ITEM")]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedies/activities/PictureConfirmationActivity.java
+======================================================================================
+Optional[(Uri) bundle.getParcelable("fileLocation")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedies/activities/DocumentationNumberActivity.java
+======================================================================================
+Optional[(ComboListElement) bundle.getParcelable("IV_FIRST_COMBO_MODAL")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/remedies/services/UploadService.java
+======================================================================
+Optional[(ImageUploadModel) intent.getParcelableExtra("model_id")]
+Parent activity: ImageUploadActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/classifieds/cancellation/view/activity/loader/BaseLoadScreenActivity.java
+===========================================================================================================
+Optional[new C12001a(getIntent().getData())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/classifieds/homes/view/activities/ClassifiedHomesActivity.java
+================================================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/classifieds/homes/helpers/C12131b.java
+========================================================================
+Optional["Can't resolve intent from VIP: " + intent.getDataString()]
+Parent activity: ClassifiedHomesActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/classifieds/listing/ListingInitialConfigurationActivity.java
+==============================================================================================
+Optional[data = intent.getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/wallet/home/sections/modal/p1355ui/ModalActivity.java
+=======================================================================================
+Optional[new Action(getResources().getString(C19335a.C19342g.wallet_home_sections_modal_button_text), getResources().getString(C19335a.C19342g.wallet_home_sections_modal_store_link), getResources().getString(C19335a.C19342g.wallet_home_sections_modal_button_type))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/wallet/home/p1363ui/HomeActivity.java
+=======================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/cart/scp/congrats/view/CongratsActivity.java
+==============================================================================
+Optional[getIntent().getData() != null]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/cart/scp/cart/CartActivity.java
+=================================================================
+Optional[getIntent().getData() != null]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/returns/core/ReturnsFlowMainActivity.java
+===========================================================================
+Optional[return getIntent().getData();]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/vpp/core/view/fragments/C19160d.java
+======================================================================
+Optional[uri = intent.getData()]
+Parent activity: VppActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/vpp/core/view/fragments/C19170f.java
+======================================================================
+Optional[(Uri) bundle.getParcelable("DEEPLINK")]
+Parent activity: VppActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/vpp/core/view/activities/MapActivity.java
+===========================================================================
+Optional[m81499a(intent.getData(), (TrackDTO) getIntent().getParcelableExtra("DEEP_LINK_EXTRA"))]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/vpp/core/view/activities/VppActivity.java
+===========================================================================
+Optional[aVar.mo62608a(intent.getData())]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/credits/activities/CreditsMainScreen.java
+===========================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/login/LoginDeepLinkActivity.java
+==================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/login/GenericWebViewActivity.java
+===================================================================
+Optional[this.f33479d.loadUrl(h);]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/singleplayer/cellphonerecharge/recommendedamount/RecommendedAmountActivity.java
+=================================================================================================================
+Optional[(Cellphone) extras.getParcelable("cellPhone")]
+Parent activity: SuggestedNumbersActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/singleplayer/cellphonerecharge/p1164e/C17774c.java
+====================================================================================
+Optional[(SuggestedPhoneResponse) bundle.getParcelable("state-response")]
+Parent activity: SuggestedNumbersActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/questions/p233ui/seller/activities/SellerDeepLinkHandlerActivity.java
+=======================================================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/questions/p233ui/buyer/activities/BuyerDeepLinkHandlerActivity.java
+=====================================================================================================
+Optional[getIntent().getData().getPath()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/android/reviews/activities/ReviewsLandingActivity.java
+================================================================================
+Optional[getIntent().getData().getQueryParameterNames()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/settings/C8803a.java
+=========================================================
+Optional[this.f26828g.loadUrl(m39274a(getActivity().getApplicationContext()));]
+Parent activity: SettingsActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/myaccount/C8694c.java
+==========================================================
+Optional[this.f26585c.loadUrl(this.f26583a);]
+Parent activity: ReputationActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/myaccount/FBRegisterActivity.java
+======================================================================
+Optional[intent.getData() != null]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/myaccount/ReputationActivity.java
+======================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/vip/subsections/UserReputationDetailActivity.java
+======================================================================================
+Optional[this.reputation.loadUrl(m39559e());]
+Parent activity: ReputationActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/p304cx/CXPortalWebViewActivity.java
+========================================================================
+Optional[m38401b(intent.getStringExtra("urlPortal"))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/ClaimWebViewActivity.java
+==============================================================
+Optional[this.webview.loadUrl(a);]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/security/SiteSecurityWebViewActivity.java
+==============================================================================
+Optional[getIntent().getData() != null]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/AbstractActivity.java
+==========================================================
+Optional[intent.getData() == null]
+Parent activity: BrowseCampaignActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/checkout/CheckoutWrapperActivity.java
+==========================================================================
+Optional[getIntent().getData().getQueryParameterNames()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/SplashActivity.java
+========================================================
+Optional[splashActivity.goToDeepLink = splashActivity.getIntent().getStringExtra("GO_TO_DEEPLINK")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/mylistings/detail/MyListingDetailActivity.java
+===================================================================================
+Optional[intent.getData().getPathSegments()]
+Parent activity: MyListingsRoutingActivity
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/mylistings/list/MyListingsRoutingActivity.java
+===================================================================================
+Optional[getIntent().getData() == null]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/mytransactions/wrapper/MyMLWrapperActivity.java
+====================================================================================
+Optional[C8784c.m39237h(getIntent().getData())]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/mytransactions/ShippingTrackingLandingActivity.java
+========================================================================================
+Optional[data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/PayPaymentPreferenceActivity.java
+======================================================================
+Optional[this.listingPaymentPreferenceUrl = getIntent().getStringExtra("EXTRA_PAYMENT_PREFERENCE_URL")]
+Parent activity: MyListingsRoutingActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/marketing/BrowseCampaignActivity.java
+==========================================================================
+Optional[this.data = getIntent().getData()]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/AbstractFragment.java
+==========================================================
+Optional[C14457a.m61601a(getActivity().getIntent().getData())]
+Parent activity: VIPSubsectionActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/mercadolibre/activities/notifications/GenericLandingWebkit.java
+============================================================================
+Optional[TextUtils.isEmpty(uri.getQueryParameter("url"))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mercadolibre
+/sources/com/theartofdev/edmodo/cropper/CropImageView.java
+==========================================================
+Optional[(Uri) bundle.getParcelable("LOADED_IMAGE_URI")]
+Parent activity: ProfilePictureEditionActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.miniclip.agar.io
+/sources/com/miniclip/mcuseracquisition/MCAdjustWrapper.java
+============================================================
+Optional[queryParameter = uri.getQueryParameter(ADJUST_DEEP_LINK_TAG)]
+Parent activity: AgarioActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mxtech.videoplayer.ad
+/sources/android/support/p001v4/app/Fragment.java
+=================================================
+Optional[parcelable = bundle.getParcelable("android:support:fragments")]
+Parent activity: ActivityMediaList
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mxtech.videoplayer.ad
+/sources/com/google/android/gms/tagmanager/TagManagerPreviewActivity.java
+=========================================================================
+Optional[getIntent().getData() == null]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mxtech.videoplayer.ad
+/sources/com/mxtech/app/Apps.java
+=================================
+Optional[sb.append(intent.getData())]
+Parent activity: ActivityMediaList
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++
+
+APP ID: com.mxtech.videoplayer.ad
+/sources/com/mxtech/videoplayer/ActivityMessenger.java
+======================================================
+Optional[stringExtra = intent.getStringExtra("readmore_url")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mxtech.videoplayer.ad
+/sources/com/mxtech/videoplayer/ActivityWebBrowser.java
+=======================================================
+Optional[dataString = getIntent().getDataString()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mxtech.videoplayer.ad
+/sources/com/mxtech/videoplayer/p012ad/online/mxexo/WebLinksRouterActivity.java
+===============================================================================
+Optional[uri = intent.getData()]
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mxtech.videoplayer.ad
+/sources/com/mxtech/videoplayer/p012ad/online/model/bean/Feed.java
+==================================================================
+Optional[azo.m24695d(cursor.getString(cursor.getColumnIndex("imageUrl")))]
+Parent activity: DownloadManagerActivity
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mxtech.videoplayer.ad
+/sources/com/mxtech/videoplayer/App.java
+========================================
+Optional[string = C2442L.f15948a.f252a.getString("upgrade_url", null)]
+Parent activity: ActivityWelcomeMX
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.mxtech.videoplayer.ad
+/sources/com/mxtech/videoplayer/ActivityAbout.java
+==================================================
+Optional[Uri.parse(this.f15583a.getString(C3467R.string.open_source_license_url))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++
 
