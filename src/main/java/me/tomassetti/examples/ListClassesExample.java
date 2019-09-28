@@ -174,9 +174,9 @@ public class ListClassesExample {
 //                                        }
 
 
-                                    }else if(nn.getName().toString().equals("get") || nn.getName().toString().equals("getString") || nn.getName().toString().equals("getStringExtra") || nn.getName().toString().equals("getQueryParameter")){
+                                    }else if(nn.getName().toString().equals("uploadFile") || nn.getName().toString().equals("get") || nn.getName().toString().equals("getString") || nn.getName().toString().equals("getStringExtra") || nn.getName().toString().equals("getQueryParameter")){
                                         String field = nn.getArguments().get(0).toString();
-                                        if(field.matches(".*(?i)(webview|web|browser|link|deeplink|url).*")){
+                                        if(field.matches(".*(?i)(webview|web|browser|link|deeplink|url|path|file|image|src).*")){
                                             String[] bits = path.split("/");
                                             String CurrentActivityss = bits[bits.length-1];
                                             String CurrentActivitys = CurrentActivityss.replace(".java", "");
