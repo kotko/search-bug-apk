@@ -1,0 +1,141 @@
+APP ID: com.roidapp.photogrid
+/sources/android/support/p009v4/app/NotificationCompat.java
+===========================================================
+Optional[(PendingIntent) bundle2.getParcelable(KEY_ON_READ)]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/GoogleInviteActivity.java
+========================================================
+Optional[str = getIntent().getStringExtra("com.roidapp.photogrid.EXTRA_GOOGLE_INVITE_CUSTOM_IMAGE_URI")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/liveme/p490h5/LiveMeH5Activity.java
+==================================================================
+Optional[this.f31590g.loadUrl("javascript:" + m46036s() + "('" + jSONObject.toString() + "')");]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/resources/p535bg/C12455c.java
+============================================================
+Optional[(BeiJingResourcesInfo) intent.getParcelableExtra("extra_res_info")]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/MainPage.java
+============================================
+Optional["Explore_Popularnow_Page".equals(intent.getStringExtra("extra_string_from_page"))]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/release/NewPremiumDlgFragment.java
+=================================================================
+Optional[webView.loadUrl(this.f34255q.mo48792a());]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/release/promocenter/PromoCenterActivity.java
+===========================================================================
+Optional[intent != null ? intent.getStringExtra("page_name") : null]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/release/CameraPreviewActivity.java
+=================================================================
+Optional[(FaceStickerInfo) intent.getParcelableExtra("camera_facesticker_info")]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/release/C11976cm.java
+====================================================
+Optional[string = cursor2.getString(cursor2.getColumnIndex("_data"))]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/release/ShareEntryFilter.java
+============================================================
+Optional[(Uri) extras.getParcelable("android.intent.extra.STREAM")]
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/dialog/SocialChallengeDialog.java
+================================================================
+Optional[C2061e.m7477a(getActivity()).mo12117a(jSONObject.getString("image"))]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/common/UpdateDialogFragment.java
+===============================================================
+Optional[return jSONObject.getString(ImagesContract.URL);]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/homefeed/HomeFeedFragment.java
+=============================================================
+Optional[string2 = getString(R.string.pg_blockchain_invite_dialog_content_1)]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/p472g/C10510a.java
+=================================================
+Optional[stringExtra = intent.getStringExtra("extra_string_from_page")]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/cloud/TemplateSelectorActivity.java
+==================================================================
+Optional[this.f28889n.getString("PATH") != null]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/points/activity/PGCosEcoRewardActivity.java
+==========================================================================
+Optional[str10 = extras.getString("param_description_content_3")]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/points/activity/MyPGPointActivity.java
+=====================================================================
+Optional[(StickerInfo) intent.getParcelableExtra("key_resource_data")]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+APP ID: com.roidapp.photogrid
+/sources/com/roidapp/photogrid/points/activity/PGBlockchainSocialGroupActivity.java
+===================================================================================
+Optional[C7504ad.m31294a((Context) pGBlockchainSocialGroupActivity, pGBlockchainSocialGroupActivity.getString(R.string.pg_blockchain_page_toast))]
+Parent activity: MainPage
+Found potential vulnalabrity (Activity exported)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
