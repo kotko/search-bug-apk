@@ -67,11 +67,57 @@ public class ReadManifest {
                                 if (current.getNodeType() == Node.ELEMENT_NODE) {
                                     Element element = (Element) current;
                                     if (element.getTagName().equals("intent-filter")) {
+//                                        System.out.println(exported.equals(""));
                                         if(!arrlist.contains(ActivityName)){ // && !exported.equals("false")
-                                            ActivityName = ActivityName.replace(".", "/");
-                                            ActivityName = "/sources/"+ActivityName+".java";
-                                            arrlist.add(ActivityName);
+
+                                            if(!exported.equals("") && exported.equals("true")){
+
+                                                ActivityName = ActivityName.replace(".", "/");
+                                                ActivityName = "/sources/"+ActivityName+".java";
+                                                arrlist.add(ActivityName);
+                                            }else if(!enabled.equals("") && enabled.equals("true")){
+                                                ActivityName = ActivityName.replace(".", "/");
+                                                ActivityName = "/sources/"+ActivityName+".java";
+                                                arrlist.add(ActivityName);
+                                            }else{
+                                                ActivityName = ActivityName.replace(".", "/");
+                                                ActivityName = "/sources/"+ActivityName+".java";
+                                                arrlist.add(ActivityName);
+                                            }
+
                                         }
+                                    }else{
+                                        if(!arrlist.contains(ActivityName)) {
+
+                                            if(!exported.equals("") && exported.equals("true")){
+                                                ActivityName = ActivityName.replace(".", "/");
+                                                ActivityName = "/sources/"+ActivityName+".java";
+                                                arrlist.add(ActivityName);
+                                            }else if(!enabled.equals("") && enabled.equals("true")){
+                                                ActivityName = ActivityName.replace(".", "/");
+                                                ActivityName = "/sources/"+ActivityName+".java";
+                                                arrlist.add(ActivityName);
+                                            }else if(!permission.equals("")) {
+                                                ActivityName = ActivityName.replace(".", "/");
+                                                ActivityName = "/sources/" + ActivityName + ".java";
+                                                arrlist.add(ActivityName);
+                                            }else{
+    //                                            ActivityName = ActivityName.replace(".", "/");
+    //                                            ActivityName = "/sources/"+ActivityName+".java";
+    //                                            arrlist.add(ActivityName);
+                                            }
+
+    //
+    //                                            if (!permission.toString().equals("") && !permission.toString().matches(".*permission.*")) {
+    //                                                ActivityName = ActivityName.replace(".", "/");
+    //                                                ActivityName = "/sources/" + ActivityName + ".java";
+    //                                                arrlist.add(ActivityName);
+    //                                            }
+                                        }
+
+
+
+
                                     }
                                 }
                             }
@@ -101,18 +147,25 @@ public class ReadManifest {
 
 //                        System.out.println("1"+ActivityName);
 //                    }
-                    if(exported.equals("true")){
-                        if(!permission.toString().matches(".*permission.*")){
-                            if(!enabled.equals("false")){
-                                if(!arrlist.contains(ActivityName)){
-                                    arrlist.add(ActivityName);
-                                }
-                            }
-                        }
-
-                    }else{
-//                        System.out.println("3" +ActivityName);
-                    }
+//                    if(exported.equals("true")){
+//                        if(!permission.toString().matches(".*permission.*")){
+//                            if(!enabled.equals("false")){
+//                                if(!arrlist.contains(ActivityName)){
+//                                    arrlist.add(ActivityName);
+//                                }
+//                            }
+//                        }
+//
+//                    }else{
+////                        System.out.println("3" +ActivityName);
+//                    }
+//                    if(!arrlist.contains(ActivityName)) {
+//                        if (!permission.toString().equals("") && !permission.toString().matches(".*permission.*")) {
+//                            ActivityName = ActivityName.replace(".", "/");
+//                            ActivityName = "/sources/" + ActivityName + ".java";
+//                            arrlist.add(ActivityName);
+//                        }
+//                    }
                 }
             }
 
