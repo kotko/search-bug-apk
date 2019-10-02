@@ -38,7 +38,7 @@ public class ListClassesExample {
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
 
 
-            if(!path.matches(".*(/sources/android/support/).*") || !path.matches(".*(/sources/com/facebook/).*")) {
+            if(!path.matches(".*(/sources/android/support/).*") || !path.matches(".*(/sources/com/google/android/).*") || !path.matches(".*(/sources/com/facebook/).*")) {
 
 
                 try {
