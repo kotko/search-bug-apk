@@ -54,9 +54,9 @@ public class ListClassesExample {
                                     public void visit(MethodCallExpr nn, Object arg) {
                                         super.visit(nn, arg);
 
-                                        if (nn.getName().toString().equals("getString") || nn.getName().toString().equals("getStringExtra") || nn.getName().toString().equals("getQueryParameter")) {
+                                        if (nn.getName().toString().equals("getString") || nn.getName().toString().equals("getStringExtra") || nn.getName().toString().equals("getQueryParameter") || nn.getName().toString().equals("get")) {
                                             String field = nn.getArguments().get(0).toString();
-                                            if (field.matches(".*(?i)(data|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src).*")) {
+                                            if (!field.matches("android.intent.extra.REFERRER") && field.matches(".*(?i)(data|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src).*")) {
                                                 String[] bits = path.split("/");
                                                 String CurrentActivityss = bits[bits.length - 1];
                                                 String CurrentActivitys = CurrentActivityss.replace(".java", "");
