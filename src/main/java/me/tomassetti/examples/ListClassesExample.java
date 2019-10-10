@@ -158,7 +158,8 @@ public class ListClassesExample {
                                                 }
                                             }
 //
-                                        } else if (nn.getName().toString().equals("setAction") || nn.getName().toString().equals("launchUrl") || nn.getName().toString().equals("openURL") || nn.getName().toString().equals("uploadFile") || nn.getName().toString().equals("getData") || nn.getName().toString().equals("getDataString") || nn.getName().toString().equals("loadUrl") || nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")) {
+                                        }
+                                        if (nn.getName().toString().equals("registerReceiver") || nn.getName().toString().equals("setAction") || nn.getName().toString().equals("launchUrl") || nn.getName().toString().equals("openURL") || nn.getName().toString().equals("uploadFile") || nn.getName().toString().equals("getData") || nn.getName().toString().equals("getDataString") || nn.getName().toString().equals("loadUrl") || nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")) {
 
                                             String field = nn.getArguments().get(0).toString();
                                             if (!field.matches(".*(com.google.).*") && !field.matches(".*(.class).*") && !field.matches(".*(android.intent.extra.REFERRER).*") && !field.matches(".*(android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ).*")) {
