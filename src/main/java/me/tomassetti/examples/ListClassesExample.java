@@ -56,7 +56,7 @@ public class ListClassesExample {
 
                                         if (nn.getName().toString().equals("getString") || nn.getName().toString().equals("getStringExtra") || nn.getName().toString().equals("getQueryParameter") || nn.getName().toString().equals("get")) {
                                             String field = nn.getArguments().get(0).toString();
-                                            if (!field.matches("android.intent.extra.REFERRER") && field.matches(".*(?i)(data|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src).*")) {
+                                            if (!field.matches("android.intent.extra.REFERRER") && field.matches(".*(?i)(data|host|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src).*")) {
                                                 String[] bits = path.split("/");
                                                 String CurrentActivityss = bits[bits.length - 1];
                                                 String CurrentActivitys = CurrentActivityss.replace(".java", "");
@@ -158,7 +158,7 @@ public class ListClassesExample {
                                         } else if (nn.getName().toString().equals("launchUrl") || nn.getName().toString().equals("openURL") || nn.getName().toString().equals("uploadFile") || nn.getName().toString().equals("getData") || nn.getName().toString().equals("getDataString") || nn.getName().toString().equals("loadUrl") || nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")) {
 
                                             String field = nn.getArguments().get(0).toString();
-                                            if (!field.matches(".*(android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ).*")) {
+                                            if (!field.matches(".*(android.intent.extra.REFERRER).*") && !field.matches(".*(android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ).*")) {
 
                                                 String[] bits = path.split("/");
                                                 String CurrentActivityss = bits[bits.length - 1];
@@ -272,7 +272,7 @@ public class ListClassesExample {
                         }
                     }.visit(StaticJavaParser.parse(file), null);
 //                System.out.println(); // empty line
-                } catch (IndexOutOfBoundsException | ParseProblemException | IOException e) {
+                } catch (IndexOutOfBoundsException | ParseProblemException | IOException | StackOverflowError e) {
                     new RuntimeException(e);
                 }
             }
