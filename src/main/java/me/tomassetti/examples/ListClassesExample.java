@@ -320,14 +320,20 @@ public class ListClassesExample {
         String AppsDir = "/Users/kot0x1/Documents/hackerone/sources/";
 //        listClasses(projectDir);
 
-        String runs = "12";
+        String runs = "1";
 
 
         if(runs.equals("1")){
             ArrayList<String> arrlist = new ArrayList<String>();
-//
-            arrlist.add("com.mercadolibre");
 
+            arrlist.add("com.amanotes.beathopper");
+            arrlist.add("club.fromfactory");
+            arrlist.add("com.ehawk.antivirus.applock.wifi");
+            arrlist.add("com.vectorunit.purple.googleplay");
+            arrlist.add("com.rarlab.rar");
+            arrlist.add("com.mgc.runnergame");
+            arrlist.add("com.motorola.cameraone");
+            arrlist.add("com.ufotosoft.justshot");
 
 
             for (int counter = 0; counter < arrlist.size(); counter++) {
