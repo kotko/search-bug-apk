@@ -326,14 +326,10 @@ public class ListClassesExample {
         if(runs.equals("1")){
             ArrayList<String> arrlist = new ArrayList<String>();
 
-            arrlist.add("com.amanotes.beathopper");
-            arrlist.add("club.fromfactory");
-            arrlist.add("com.ehawk.antivirus.applock.wifi");
-            arrlist.add("com.vectorunit.purple.googleplay");
-            arrlist.add("com.rarlab.rar");
-            arrlist.add("com.mgc.runnergame");
-            arrlist.add("com.motorola.cameraone");
-            arrlist.add("com.ufotosoft.justshot");
+            arrlist.add("com.goodrx.doctors");
+            arrlist.add("com.remitano.remitano");
+            arrlist.add("com.mokinetworks.bamboohr");
+            arrlist.add("com.cornershopapp.android");
 
 
             for (int counter = 0; counter < arrlist.size(); counter++) {
