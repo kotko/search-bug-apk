@@ -41,7 +41,7 @@ public class ListClassesExample {
 
 
 
-            if(!path.matches(".*(/sources/android/support/).*") || !path.matches(".*(/sources/com/google/android/).*") || !path.matches(".*(/sources/com/facebook/).*")) {
+            if(!path.matches(".*(/sources/android/support/).*") || !path.matches(".*(/sources/com/google/android/).*") || !path.matches(".*(\\/sources\\/com\\/facebook\\/).*")) {
 
 
                 try {
@@ -59,7 +59,7 @@ public class ListClassesExample {
 
                                         if (nn.getName().toString().equals("getString") || nn.getName().toString().equals("getStringExtra") || nn.getName().toString().equals("getQueryParameter") || nn.getName().toString().equals("get")) {
                                             String field = nn.getArguments().get(0).toString();
-                                            if (!field.matches("android.intent.extra.REFERRER") && field.matches(".*(?i)(data|host|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src).*")) {
+                                            if (!field.matches(".*android\\.intent\\.extra\\.REFERRER.*") && field.matches(".*(?i)(data|host|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src).*")) {
                                                 String[] bits = path.split("/");
                                                 String CurrentActivityss = bits[bits.length - 1];
                                                 String CurrentActivitys = CurrentActivityss.replace(".java", "");
@@ -108,7 +108,7 @@ public class ListClassesExample {
                                                                     System.out.println(e.getMessage());
                                                                 }
 
-                                                                if (!fileContents.contains(paths)) {
+                                                                if (!fileContents.contains(nn.getParentNode().toString())) {
                                                                     if (ActivityList.contains(paths) || act.equals(ActivityNamess)) {
 
                                                                         try {
@@ -159,10 +159,10 @@ public class ListClassesExample {
                                             }
 //
                                         }
-                                        if (nn.getName().toString().equals("launchUrl") || nn.getName().toString().equals("openURL") || nn.getName().toString().equals("uploadFile") || nn.getName().toString().equals("getData") || nn.getName().toString().equals("getDataString") || nn.getName().toString().equals("loadUrl") || nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")) {
+                                        if (nn.getName().toString().equals("fromJsonObject") || nn.getName().toString().equals("fromJson") || nn.getName().toString().equals("launchUrl") || nn.getName().toString().equals("openURL") || nn.getName().toString().equals("uploadFile") || nn.getName().toString().equals("getData") || nn.getName().toString().equals("getDataString") || nn.getName().toString().equals("loadUrl") || nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")) {
 
                                             String field = nn.getArguments().get(0).toString();
-                                            if (!field.matches(".*(android.intent.extra.REFERRER).*") && !field.matches(".*(android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ).*")) {
+                                            if (!field.matches(".*(android\\.intent\\.extra\\.REFERRER).*") && !field.matches(".*(android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ).*")) {
 
                                                 String[] bits = path.split("/");
                                                 String CurrentActivityss = bits[bits.length - 1];
@@ -211,7 +211,7 @@ public class ListClassesExample {
                                                                     System.out.println(e.getMessage());
                                                                 }
 
-                                                                if (!fileContents.contains(paths)) {
+                                                                if (!fileContents.contains(nn.getParentNode().toString())) {
 
                                                                     if (ActivityList.contains(paths) || act.equals(ActivityNamess)) {
 
@@ -323,7 +323,7 @@ public class ListClassesExample {
         String runs = "1";
 
 
-        if(runs.equals("1")){
+        if(runs.equals("12")){
             ArrayList<String> arrlist = new ArrayList<String>();
 
             arrlist.add("com.goodrx.doctors");
