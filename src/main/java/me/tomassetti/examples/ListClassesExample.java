@@ -159,7 +159,8 @@ public class ListClassesExample {
                                             }
 //
                                         }
-                                        if (nn.getName().toString().equals("fromJsonObject") || nn.getName().toString().equals("fromJson") || nn.getName().toString().equals("launchUrl") || nn.getName().toString().equals("openURL") || nn.getName().toString().equals("uploadFile") || nn.getName().toString().equals("getData") || nn.getName().toString().equals("getDataString") || nn.getName().toString().equals("loadUrl") || nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")) {
+//                                        nn.getName().toString().equals("fromJsonObject") || nn.getName().toString().equals("fromJson") ||
+                                        if (nn.getName().toString().equals("launchUrl") || nn.getName().toString().equals("openURL") || nn.getName().toString().equals("uploadFile") || nn.getName().toString().equals("getData") || nn.getName().toString().equals("getDataString") || nn.getName().toString().equals("loadUrl") || nn.getName().toString().equals("getParcelableExtra") || nn.getName().toString().equals("getParcelable")) {
 
                                             String field = nn.getArguments().get(0).toString();
                                             if (!field.matches(".*(android\\.intent\\.extra\\.REFERRER).*") && !field.matches(".*(android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ).*")) {
