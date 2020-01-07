@@ -321,16 +321,13 @@ public class ListClassesExample {
         String AppsDir = "/Users/kot0x1/Documents/hackerone/sources/";
 //        listClasses(projectDir);
 
-        String runs = "1";
+        String runs = "12";
 
 
         if(runs.equals("12")){
             ArrayList<String> arrlist = new ArrayList<String>();
 
-            arrlist.add("com.goodrx.doctors");
-            arrlist.add("com.remitano.remitano");
-            arrlist.add("com.mokinetworks.bamboohr");
-            arrlist.add("com.cornershopapp.android");
+            arrlist.add("com.civic.wallet");
 
 
             for (int counter = 0; counter < arrlist.size(); counter++) {
