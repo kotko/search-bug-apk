@@ -121,14 +121,15 @@ public class ListClassesExample {
                                                                                 writeFile2("Parent activity: " + currentacti);
                                                                             }
                                                                             writeFile2("Found potential vulnalabrity (Activity exported)");
-                                                                            writeFile2(Strings.repeat("+", path.length()));
+                                                                            writeFile2(Strings.repeat("#", path.length()));
+                                                                            writeFile2(Strings.repeat("#", path.length()));
                                                                             System.out.println(nn);
                                                                             if (act.equals(ActivityNamess)) {
                                                                                 System.out.println("Parent activity: " + currentacti);
                                                                             }
                                                                             System.out.println("Found potential vulnalabrity (Activity exported)");
-                                                                            System.out.println(Strings.repeat("+", path.length()));
-
+                                                                            System.out.println(Strings.repeat("#", path.length()));
+                                                                            System.out.println(Strings.repeat("#", path.length()));
                                                                         } catch (IOException e) {
                                                                             e.printStackTrace();
                                                                         }
@@ -226,13 +227,15 @@ public class ListClassesExample {
                                                                                 writeFile2("Parent activity: " + currentacti);
                                                                             }
                                                                             writeFile2("Found potential vulnalabrity (Activity exported)");
-                                                                            writeFile2(Strings.repeat("+", path.length()));
+                                                                            writeFile2(Strings.repeat("#", path.length()));
+                                                                            writeFile2(Strings.repeat("#", path.length()));
                                                                             System.out.println(nn);
                                                                             if (act.equals(ActivityNamess)) {
                                                                                 System.out.println("Parent activity: " + currentacti);
                                                                             }
                                                                             System.out.println("Found potential vulnalabrity (Activity exported)");
-                                                                            System.out.println(Strings.repeat("+", path.length()));
+                                                                            System.out.println(Strings.repeat("#", path.length()));
+                                                                            System.out.println(Strings.repeat("#", path.length()));
 
                                                                         } catch (IOException e) {
                                                                             e.printStackTrace();

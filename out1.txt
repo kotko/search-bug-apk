@@ -2,13 +2,31 @@ APP ID: app-release
 /sources/com/kot0x1/vulnApp/TestWebview2.java
 =============================================
 Optional[Uri.parse(getIntent().getStringExtra("url"))]
-Found potential vulnalabrity (Activity exported)
-+++++++++++++++++++++++++++++++++++++++++++++
+Found potential vulnalabrity (Activity exported) >> com.kot0x1.vulnApp.TestWebview2
+#############################################
+#############################################
+
+APP ID: app-release
+/sources/com/kot0x1/vulnApp/TestWebview2.java
+=============================================
+Optional[webView.loadUrl(parse.toString());]
+Found potential vulnalabrity (Activity exported) >> com.kot0x1.vulnApp.TestWebview2
+#############################################
+#############################################
 
 APP ID: app-release
 /sources/com/kot0x1/vulnApp/TestWebview.java
 ============================================
 Optional[((WebView) findViewById(R.id.webview)).loadUrl(getIntent().getStringExtra("url"))]
-Found potential vulnalabrity (Activity exported)
-++++++++++++++++++++++++++++++++++++++++++++
+Found potential vulnalabrity (Activity exported) >> com.kot0x1.vulnApp.TestWebview
+############################################
+############################################
+
+APP ID: app-release
+/sources/com/kot0x1/vulnApp/TestWebview.java
+============================================
+Optional[((WebView) findViewById(R.id.webview)).loadUrl(getIntent().getStringExtra("url"));]
+Found potential vulnalabrity (Activity exported) >> com.kot0x1.vulnApp.TestWebview
+############################################
+############################################
 
