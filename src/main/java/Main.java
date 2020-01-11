@@ -1,5 +1,5 @@
 public class Main {
-    public static String packagename = "com.kakao.talk";
+//    public static String packagename = "com.kakao.talk";
 
     public static void main(String[] args) throws Exception {
         System.out.println("Hello world");

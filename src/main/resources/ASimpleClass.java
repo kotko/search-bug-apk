@@ -1,4 +1,4 @@
-package me.tomassetti.examples;
+package me.kotko.examples;
 
 public class ASimpleClass {
 

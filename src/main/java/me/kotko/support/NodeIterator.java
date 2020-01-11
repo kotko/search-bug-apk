@@ -1,4 +1,4 @@
-package me.tomassetti.support;
+package me.kotko.support;
 
 import com.github.javaparser.ast.Node;
 

@@ -1,7 +1,6 @@
-package me.tomassetti.support;
+package me.kotko.support;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 
 public class DirExplorer {
     public interface FileHandler {

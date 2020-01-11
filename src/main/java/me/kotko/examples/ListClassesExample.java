@@ -1,18 +1,13 @@
-package me.tomassetti.examples;
+package me.kotko.examples;
 
-import com.github.javaparser.JavaParser;
 import com.github.javaparser.ParseProblemException;
 import com.github.javaparser.StaticJavaParser;
-import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.ImportDeclaration;
-import com.github.javaparser.ast.PackageDeclaration;
 import com.github.javaparser.ast.body.*;
 import com.github.javaparser.ast.expr.*;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
-import com.github.javaparser.metamodel.ImportDeclarationMetaModel;
 import com.google.common.base.Strings;
-import me.tomassetti.support.DirExplorer;
-import org.w3c.dom.Node;
+import me.kotko.support.DirExplorer;
 //import sun.tools.java.ClassDeclaration;
 
 import java.io.*;
