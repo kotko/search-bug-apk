@@ -252,56 +252,43 @@ public class ListClassesExample {
     }
 
     public static void main(String[] args) {
-//        File projectDir = new File("/Users/kot0x1/Documents/hackerone/sources/com.zhiliaoapp.musically");
-//        File projectDir = new File("/Users/kot0x1/Documents/hackerone/sources/com.leo.appmaster/sources/com/leo/appmaster/sdk/push/p271ui/");
-//        File projectDir = new File("/Users/kot0x1/Documents/hackerone/sources/com.cleanmaster.security/sources/com/smgame/");
         String AppsDir = "/Users/kot0x1/Documents/hackerone/sources/";
 //        listClasses(projectDir);
 
+        String runs = "12";
 
-//        ArrayList<String> arrlist = new ArrayList<String>();
-//        arrlist.add("org.telegram.messenger");
-//
-//
-//        for (int counter = 0; counter < arrlist.size(); counter++) {
-//            String id_app = arrlist.get(counter);
-//            String AppDir = AppsDir+id_app+"/";
-//            File projectDir = new File(AppDir);
-//            listClasses(projectDir, id_app);
-//        }
-        File file = new File(AppsDir);
-        String[] directories = file.list(new FilenameFilter(){
 
-            @Override
-            public boolean accept(File current, String name) {
-                return new File(current, name).isDirectory();
+        if(runs.equals("12")){
+            ArrayList<String> arrlist = new ArrayList<String>();
+
+            arrlist.add("app-release");
+
+
+            for (int counter = 0; counter < arrlist.size(); counter++) {
+                String id_app = arrlist.get(counter);
+                String AppDir = AppsDir+id_app+"/";
+                File projectDir = new File(AppDir);
+
+                listClasses(projectDir, id_app);
             }
-        });
-        ArrayList<String> arrlist =  new ArrayList<String>(Arrays.asList(directories));
-//        System.out.println(arrlist);
+        }else{
+            File file = new File(AppsDir);
+            String[] directories = file.list(new FilenameFilter(){
 
+                @Override
+                public boolean accept(File current, String name) {
+                    return new File(current, name).isDirectory();
+                }
+            });
+            ArrayList<String> arrlist =  new ArrayList<String>(Arrays.asList(directories));
 
-        int totalLines = 0;
-        int lineNumber = 1;
-        double x = 0;
-        for (int counter = 0; counter < arrlist.size(); counter++) {
-
-            String id_app = arrlist.get(counter);
-            String AppDir = AppsDir+id_app+"/";
-            File projectDir = new File(AppDir);
-            listClasses(projectDir, id_app);
-
-            float percent = lineNumber * 100f / arrlist.size();
-            if (Math.round(percent) != x) {
-                System.out.println(x + "% read.");
-                x = Math.round(percent);
-//                System.out.println(x + "% read.");
+            for (int counter = 0; counter < arrlist.size(); counter++) {
+                String id_app = arrlist.get(counter);
+                String AppDir = AppsDir+id_app+"/";
+                File projectDir = new File(AppDir);
+                listClasses(projectDir, id_app);
             }
-            lineNumber++;
-
-
         }
-
     }
 }
 

@@ -1,0 +1,14 @@
+APP ID: app-release
+/sources/android/support/v7/widget/SearchView.java
+==================================================
+new Intent("android.speech.action.RECOGNIZE_SPEECH")
+++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+APP ID: app-release
+/sources/com/kot0x1/vulnApp/MainActivity.java
+=============================================
+new Intent("test intent search script")
++++++++++++++++++++++++++++++++++++++++++++++
+
+
