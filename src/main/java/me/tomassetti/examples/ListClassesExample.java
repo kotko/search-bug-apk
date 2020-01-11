@@ -327,7 +327,7 @@ public class ListClassesExample {
         if(runs.equals("12")){
             ArrayList<String> arrlist = new ArrayList<String>();
 
-            arrlist.add("com.civic.wallet");
+            arrlist.add("app-release");
 
 
             for (int counter = 0; counter < arrlist.size(); counter++) {
