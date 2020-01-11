@@ -86,7 +86,7 @@ public class ListClassesExample {
 
                         if(!fileContents.contains(path)) {
 //                            if(ActivityList.contains(ActivityName)) {
-                                if(n.toString().matches(".*new Intent\\(\".*")){
+                                if(n.toString().matches(".*new Intent\\(\".*") || n.toString().matches(".*new android.content.Intent\\(\".*")){
 
                                     String Action = n.getArguments().get(0).toString();
                                     Action = Action.replace("\"", "");
