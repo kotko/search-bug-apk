@@ -27,9 +27,6 @@ public class ListClassesExample {
 
 
         ArrayList ActivityList = ReadManifest.main(ManifestApp);
-//        System.out.println(ActivityList);
-//        System.out.println(ActivityList.size());
-//        System.exit(0);
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
 
 
