@@ -17,7 +17,7 @@ public class ReadManifest {
 
 
 
-    public static ArrayList main(String path, File projectDir) {
+    public static ArrayList main(String path, String id_app) {
         ArrayList<String> arrlist = new ArrayList<String>();
 
         try {
@@ -78,7 +78,7 @@ public class ReadManifest {
 
                                             if(ActivityName.startsWith(".")){
                                                 ActivityName = ActivityName.substring(1);
-//                                                ActivityName = projectDir+ActivityName;
+                                                ActivityName = id_app+"."+ActivityName;
                                             }
 
                                             ActivityName = ActivityName.replace(".", "/");
@@ -90,7 +90,7 @@ public class ReadManifest {
                                         }else if((!enabled.equals("") && enabled.equals("true")) || (!enabled1.equals("") && enabled1.equals("true"))){
                                             if(ActivityName.startsWith(".")){
                                                 ActivityName = ActivityName.substring(1);
-//                                                ActivityName = projectDir+ActivityName;
+                                                ActivityName = id_app+"."+ActivityName;
                                             }
 
                                             ActivityName = ActivityName.replace(".", "/");
@@ -99,7 +99,7 @@ public class ReadManifest {
                                         }else if(!permission.equals("") || !permission1.equals("")) {
                                             if(ActivityName.startsWith(".")){
                                                 ActivityName = ActivityName.substring(1);
-//                                                ActivityName = projectDir+ActivityName;
+                                                ActivityName = id_app+"."+ActivityName;
                                             }
 
                                             ActivityName = ActivityName.replace(".", "/");
@@ -110,7 +110,7 @@ public class ReadManifest {
                                         }else{
                                             if(ActivityName.startsWith(".")){
                                                 ActivityName = ActivityName.substring(1);
-//                                                ActivityName = projectDir+ActivityName;
+                                                ActivityName = id_app+"."+ActivityName;
                                             }
 
                                             ActivityName = ActivityName.replace(".", "/");
@@ -163,8 +163,7 @@ public class ReadManifest {
 //                            System.out.println(ActivityName + exported);
                             if(ActivityName.startsWith(".")){
                                 ActivityName = ActivityName.substring(1);
-
-//                                ActivityName = projectDir+ActivityName;
+                                ActivityName = id_app+"."+ActivityName;
                             }
 
                             ActivityName = ActivityName.replace(".", "/");
@@ -175,7 +174,7 @@ public class ReadManifest {
                         }else if((!enabled.equals("") && enabled.equals("true")) || (!enabled1.equals("") && enabled1.equals("true"))){
                             if(ActivityName.startsWith(".")){
                                 ActivityName = ActivityName.substring(1);
-//                                ActivityName = projectDir+ActivityName;
+                                ActivityName = id_app+"."+ActivityName;
                             }
 
                             ActivityName = ActivityName.replace(".", "/");
@@ -184,7 +183,7 @@ public class ReadManifest {
                         }else if(!permission.equals("") || !permission1.equals("")) {
                             if(ActivityName.startsWith(".")){
                                 ActivityName = ActivityName.substring(1);
-//                                ActivityName = projectDir+ActivityName;
+                                ActivityName = id_app+"."+ActivityName;
                             }
 
                             ActivityName = ActivityName.replace(".", "/");

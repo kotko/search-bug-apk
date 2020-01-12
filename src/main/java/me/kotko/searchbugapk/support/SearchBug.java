@@ -66,7 +66,7 @@ public class SearchBug {
     public static void Search(File projectDir, String id_app) {
 
         String ManifestFile = projectDir+"/resources/AndroidManifest.xml";
-        ArrayList ActivityList = ReadManifest.main(ManifestFile, projectDir);
+        ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app);
         Log(ActivityList.toString());
 
         SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
