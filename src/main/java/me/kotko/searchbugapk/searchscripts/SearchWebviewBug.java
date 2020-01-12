@@ -1,27 +1,15 @@
-package me.kotko.searchscripts;
+package me.kotko.searchbugapk.searchscripts;
 
-import com.github.javaparser.JavaParser;
-import com.github.javaparser.ParseException;
 import com.github.javaparser.ParseProblemException;
 import com.github.javaparser.StaticJavaParser;
-import com.github.javaparser.ast.ImportDeclaration;
-import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
-import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
-import com.google.common.base.Strings;
-import com.sun.tools.javac.comp.Check;
-import me.kotko.support.DirExplorer;
-import me.kotko.support.SaveReportBug;
-import me.kotko.support.WorkActivity;
+import me.kotko.searchbugapk.support.DirExplorer;
+import me.kotko.searchbugapk.support.SaveReportBug;
+import me.kotko.searchbugapk.support.WorkActivity;
 
 import java.io.*;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-
-import static me.kotko.examples.ListClassesExample.writeFile2;
 
 public class SearchWebviewBug {
 

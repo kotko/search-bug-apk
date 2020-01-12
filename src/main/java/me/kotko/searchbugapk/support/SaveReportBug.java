@@ -1,4 +1,4 @@
-package me.kotko.support;
+package me.kotko.searchbugapk.support;
 
 import com.google.common.base.Strings;
 

@@ -1,4 +1,4 @@
-package me.kotko.examples;
+package me.kotko.searchbugapk.examples;
 
 import com.github.javaparser.ParseProblemException;
 import com.github.javaparser.StaticJavaParser;
@@ -7,7 +7,7 @@ import com.github.javaparser.ast.body.*;
 import com.github.javaparser.ast.expr.*;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
 import com.google.common.base.Strings;
-import me.kotko.support.DirExplorer;
+import me.kotko.searchbugapk.support.DirExplorer;
 //import sun.tools.java.ClassDeclaration;
 
 import java.io.*;

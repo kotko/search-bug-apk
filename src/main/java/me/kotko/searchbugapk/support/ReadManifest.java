@@ -1,4 +1,4 @@
-package me.kotko.examples;
+package me.kotko.searchbugapk.support;
 
 
 import org.w3c.dom.Document;
@@ -59,47 +59,47 @@ public class ReadManifest {
                     try {
 
 //                            NodeList children = eElement.getChildNodes();
-                            Node current = null;
-                            int count = children.getLength();
-                            for (int i = 0; i < count; i++) {
-                                current = children.item(i);
-                                if (current.getNodeType() == Node.ELEMENT_NODE) {
-                                    Element element = (Element) current;
-                                    if (element.getTagName().equals("intent-filter")) {
+                        Node current = null;
+                        int count = children.getLength();
+                        for (int i = 0; i < count; i++) {
+                            current = children.item(i);
+                            if (current.getNodeType() == Node.ELEMENT_NODE) {
+                                Element element = (Element) current;
+                                if (element.getTagName().equals("intent-filter")) {
 //                                        System.out.println(exported.equals(""));
-                                        if(!arrlist.contains(ActivityName)){ // && !exported.equals("false")
+                                    if(!arrlist.contains(ActivityName)){ // && !exported.equals("false")
 
-                                            if(!exported.equals("") && exported.equals("true")){
+                                        if(!exported.equals("") && exported.equals("true")){
 
-                                                ActivityName = ActivityName.replace(".", "/");
-                                                ActivityName = "/sources/"+ActivityName+".java";
-                                                arrlist.add(ActivityName);
-                                            }else if(!enabled.equals("") && enabled.equals("true")){
-                                                ActivityName = ActivityName.replace(".", "/");
-                                                ActivityName = "/sources/"+ActivityName+".java";
-                                                arrlist.add(ActivityName);
-                                            }else if(!permission.equals("")) {
-                                                ActivityName = ActivityName.replace(".", "/");
-                                                ActivityName = "/sources/" + ActivityName + ".java";
-                                                arrlist.add(ActivityName);
-                                            }else if(!exported.equals("") && exported.equals("false")){
+                                            ActivityName = ActivityName.replace(".", "/");
+                                            ActivityName = "/sources/"+ActivityName+".java";
+                                            arrlist.add(ActivityName);
+                                        }else if(!enabled.equals("") && enabled.equals("true")){
+                                            ActivityName = ActivityName.replace(".", "/");
+                                            ActivityName = "/sources/"+ActivityName+".java";
+                                            arrlist.add(ActivityName);
+                                        }else if(!permission.equals("")) {
+                                            ActivityName = ActivityName.replace(".", "/");
+                                            ActivityName = "/sources/" + ActivityName + ".java";
+                                            arrlist.add(ActivityName);
+                                        }else if(!exported.equals("") && exported.equals("false")){
 
-                                            }else{
-                                                ActivityName = ActivityName.replace(".", "/");
-                                                ActivityName = "/sources/"+ActivityName+".java";
-                                                arrlist.add(ActivityName);
-                                            }
-
+                                        }else{
+                                            ActivityName = ActivityName.replace(".", "/");
+                                            ActivityName = "/sources/"+ActivityName+".java";
+                                            arrlist.add(ActivityName);
                                         }
-                                    }else{
-
-
-
-
 
                                     }
+                                }else{
+
+
+
+
+
                                 }
                             }
+                        }
 
 
 //                              Node childrens = children.item(0);
@@ -119,9 +119,9 @@ public class ReadManifest {
 //                            }
 
 
-                        }catch (Exception e) {
+                    }catch (Exception e) {
 
-                        }
+                    }
 //                    if (children.item(0) != null) {
 
 //                        System.out.println("1"+ActivityName);

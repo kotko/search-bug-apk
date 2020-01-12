@@ -1,14 +1,7 @@
-package me.kotko.support;
+package me.kotko.searchbugapk.support;
 
-import com.github.javaparser.ParseProblemException;
-import com.github.javaparser.StaticJavaParser;
-import com.github.javaparser.ast.ImportDeclaration;
-import com.github.javaparser.ast.body.MethodDeclaration;
-import com.github.javaparser.ast.expr.MethodCallExpr;
-import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
-import com.google.common.base.Strings;
-import me.kotko.examples.ReadManifest;
-import me.kotko.searchscripts.SearchWebviewBug;
+import me.kotko.searchbugapk.examples.ReadManifest;
+import me.kotko.searchbugapk.searchscripts.SearchWebviewBug;
 
 import java.io.*;
 import java.util.ArrayList;

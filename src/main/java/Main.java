@@ -1,4 +1,4 @@
-import me.kotko.support.SearchBug;
+import me.kotko.searchbugapk.support.SearchBug;
 
 import java.util.HashMap;
 
