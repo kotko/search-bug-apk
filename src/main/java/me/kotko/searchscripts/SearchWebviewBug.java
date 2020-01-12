@@ -12,6 +12,7 @@ import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
 import com.google.common.base.Strings;
 import com.sun.tools.javac.comp.Check;
 import me.kotko.support.DirExplorer;
+import me.kotko.support.SaveReportBug;
 import me.kotko.support.WorkActivity;
 
 import java.io.*;
@@ -50,17 +51,17 @@ public class SearchWebviewBug {
                         if(CallMethods.contains(n.getNameAsString())){
                             String field = n.getArguments().get(0).toString();
                             if(field.matches(".*(?i)("+AcceptFields+").*")){
-                                WorkActivity WorkActivity = new WorkActivity(ActivityList, path);
-                                if (WorkActivity.Check()) {
-                                    System.out.println(n);
+                                WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+                                String CurrentActivity = WorkActivity.GetCurrentActivity();
 
+                                if (WorkActivity.CheckExported()) {
+                                    try {
+                                        new SaveReportBug(n.toString(), CurrentActivity, path, id_app);
+                                    } catch (IOException e) {
+                                        e.printStackTrace();
+                                    }
                                 }
 
-                                ////                                System.out.println(field);
-//                                System.out.println(n);
-//                                System.out.println(path);
-//                                System.out.println(n.getName());
-//                                System.out.println(); // empty line
                             }
                         }
                     }
