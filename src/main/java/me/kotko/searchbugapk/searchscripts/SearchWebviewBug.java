@@ -30,37 +30,37 @@ public class SearchWebviewBug {
         SetOptionsSearch();
 
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
+            if(ActivityList.contains(path)) {
+                try {
+                    new VoidVisitorAdapter<Object>() {
+                        @Override
+                        public void visit(MethodCallExpr n, Object arg) {
+                            super.visit(n, arg);
+                            if(CallMethods.contains(n.getNameAsString())){
+                                String field = n.getArguments().get(0).toString();
+                                if(field.matches(".*(?i)("+AcceptFields+").*")){
+                                    WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+                                    String CurrentActivity = WorkActivity.GetCurrentActivity();
+                                    String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
-            try {
-                new VoidVisitorAdapter<Object>() {
-                    @Override
-                    public void visit(MethodCallExpr n, Object arg) {
-                        super.visit(n, arg);
-                        if(CallMethods.contains(n.getNameAsString())){
-                            String field = n.getArguments().get(0).toString();
-                            if(field.matches(".*(?i)("+AcceptFields+").*")){
-                                WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
-                                String CurrentActivity = WorkActivity.GetCurrentActivity();
-                                String CurrentActivityName = WorkActivity.GetCurrentActivityName();
-
-                                if (WorkActivity.CheckExported()) {
-                                    try {
-                                        new SaveReportBug(n.toString(), CurrentActivity, path, id_app, CurrentActivityName);
-                                    } catch (IOException e) {
-                                        e.printStackTrace();
+                                    if (WorkActivity.CheckExported()) {
+                                        try {
+                                            new SaveReportBug(n.toString(), CurrentActivity, path, id_app, CurrentActivityName);
+                                        } catch (IOException e) {
+                                            e.printStackTrace();
+                                        }
                                     }
-                                }
 
+                                }
                             }
                         }
-                    }
-                }.visit(StaticJavaParser.parse(file), null);
+                    }.visit(StaticJavaParser.parse(file), null);
 
-            } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException | IOException e) {
-                new RuntimeException(e);
+                } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException | IOException e) {
+                    new RuntimeException(e);
 
+                }
             }
-
         }).explore(projectDir);
     }
 }

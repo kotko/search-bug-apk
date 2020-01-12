@@ -22,7 +22,7 @@ public class SearchBug {
         String runs = "1";
 
 
-        if(runs.equals("1")){
+        if(runs.equals("12")){
             arrlist.add("com.airbnb.android");
 //            arrlist.add("app-release");
         }else{
@@ -67,7 +67,7 @@ public class SearchBug {
 
         String ManifestFile = projectDir+"/resources/AndroidManifest.xml";
         ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app);
-        Log(ActivityList.toString());
+//        Log(ActivityList.toString());
 
         SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
 //
