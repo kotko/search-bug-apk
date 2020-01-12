@@ -22,8 +22,8 @@ public class SearchBug {
         String runs = "1";
 
 
-        if(runs.equals("1")){
-            arrlist.add("com.airbnb.android");
+        if(runs.equals("12")){
+//            arrlist.add("com.airbnb.android");
 //            arrlist.add("app-release");
         }else{
             File file = new File(Sources);

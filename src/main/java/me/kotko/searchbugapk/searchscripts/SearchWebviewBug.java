@@ -51,10 +51,10 @@ public class SearchWebviewBug {
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
                                         String ParentActivity = "";
-
-                                        if (WorkActivity.CheckExported() || NextLevelList.contains(path)) {
+                                        String text = path+" >>> "+n.toString();
+                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text)) {
                                             try {
-                                                new SaveReportBug(n.toString(), CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                new SaveReportBug(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
                                                 e.printStackTrace();
                                             }
@@ -97,11 +97,15 @@ public class SearchWebviewBug {
                                                             String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
                                                             String ParentActivity = CurrentFilepath;
-                                                            try {
-                                                                new SaveReportBug(n.toString(), CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
-                                                            } catch (IOException e) {
-                                                                e.printStackTrace();
+                                                            String text = CurrentActivityFile+" >>> "+n.toString();
+                                                            if(!SaveReportBug.existInFile(text)){
+                                                                try {
+                                                                    new SaveReportBug(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
+                                                                } catch (IOException e) {
+                                                                    e.printStackTrace();
+                                                                }
                                                             }
+
 
 
                                                         }

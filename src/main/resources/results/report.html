@@ -1,1456 +1,390 @@
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
+APP ID: com.ksmobile.launcher
+===========================================================
+/sources/com/ksmobile/launcher/webview/WebViewActivity.java >>> getIntent().getStringExtra(BoostDataManager.THEME_TYPE)
+Found potential vulnalabrity (Activity exported) >> com.ksmobile.launcher.webview.WebViewActivity
+###########################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
+APP ID: com.ksmobile.launcher
+===========================================================
+/sources/com/ksmobile/launcher/webview/WebViewActivity.java >>> getIntent().getStringExtra("back_url")
+Found potential vulnalabrity (Activity exported) >> com.ksmobile.launcher.webview.WebViewActivity
+###########################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
+APP ID: com.ksmobile.launcher
+===========================================================
+/sources/com/ksmobile/launcher/webview/WebViewActivity.java >>> getIntent().getStringExtra("button_url")
+Found potential vulnalabrity (Activity exported) >> com.ksmobile.launcher.webview.WebViewActivity
+###########################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
+APP ID: com.ksmobile.launcher
+================================================================
+/sources/com/cleanmaster/boost/onetap/data/BoostDataManager.java >>> datas.get(eq % datas.size())
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/webview/WebViewActivity.java
+################################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
+APP ID: com.ksmobile.launcher
+=========================================
+/sources/com/ksmobile/launcher/g/a/k.java >>> parse.getQueryParameter(next)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/webview/WebViewActivity.java
+#########################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
+APP ID: com.ksmobile.launcher
 =============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
+/sources/com/ksmobile/launcher/theme/ThemeSubmitActivity.java >>> this.d.getString("wallpaper_uri")
+Found potential vulnalabrity (Activity exported) >> com.ksmobile.launcher.theme.ThemeSubmitActivity
 #############################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
+APP ID: com.ksmobile.launcher
 =============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
+/sources/com/ksmobile/launcher/theme/ThemeSubmitActivity.java >>> ThemeSubmitActivity.this.d.getString("wallpaper_uri")
+Found potential vulnalabrity (Activity exported) >> com.ksmobile.launcher.theme.ThemeSubmitActivity
 #############################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
+APP ID: com.ksmobile.launcher
 =============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
+/sources/com/ksmobile/launcher/theme/ThemeSubmitActivity.java >>> getIntent().getStringExtra("upload_wallpaper_data")
+Found potential vulnalabrity (Activity exported) >> com.ksmobile.launcher.theme.ThemeSubmitActivity
 #############################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("urlurl")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("landing")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-=============================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#############################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-===============================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###############################################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/wxapi/WXEntryActivity.java
-======================================================
-intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.airbnb.android.wxapi.WXEntryActivity
-######################################################
-
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/deferredlink/BranchDeferredLinkHelper.java
+APP ID: com.ksmobile.launcher
 ===========================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
+/sources/com/ksmobile/launcher/wallpaper/upload/UploadWallpaperService.java >>> this.k.get(next)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/ThemeSubmitActivity.java
 ###########################################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/deferredlink/BranchDeferredLinkHelper.java
-===========================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-###########################################################################
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java >>> getIntent().getStringExtra("upload_wallpaper_data")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/diy/ThemeDIYActivity.java
+####################################################################
 
-APP ID: com.airbnb.android
-/sources/com/tencent/mm/opensdk/modelmsg/SendAuth.java
-======================================================
-bundle.getString("_wxapi_sendauth_resp_url")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
-######################################################
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java >>> intent.getStringExtra("launch_host")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/diy/ThemeDIYActivity.java
+####################################################################
 
-APP ID: com.airbnb.android
-/sources/com/tencent/mm/opensdk/modelmsg/ShowMessageFromWX.java
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java >>> query2.getString(query2.getColumnIndexOrThrow("filename"))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/diy/ThemeDIYActivity.java
+####################################################################
+
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java >>> ThemeCmClubActivity.this.p.getString("wallpaper_uri")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/diy/ThemeDIYActivity.java
+####################################################################
+
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java >>> query.getString(query.getColumnIndexOrThrow("theme_path"))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/diy/ThemeDIYActivity.java
+####################################################################
+
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java >>> A().getString("main_screenshot_path", "")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/diy/ThemeDIYActivity.java
+####################################################################
+
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java >>> A().getString("big_screenshot_path", "")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/diy/ThemeDIYActivity.java
+####################################################################
+
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java >>> A().getString("cmt_path", "")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/diy/ThemeDIYActivity.java
+####################################################################
+
+APP ID: com.ksmobile.launcher
+===========================================
+/sources/com/ksmobile/launcher/theme/q.java >>> h2.get("DATA_RELATIVE_" + j)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/diy/ThemeDIYActivity.java
+###########################################
+
+APP ID: com.ksmobile.launcher
+=====================================================================
+/sources/com/ksmobile/launcher/wallpaper/WallpaperOnLineActivity.java >>> getIntent().getStringExtra("DIY_PAGE_FROM")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/diy/ThemeDIYActivity.java
+#####################################################################
+
+APP ID: com.ksmobile.launcher
+===========================================
+/sources/com/ksmobile/launcher/theme/j.java >>> jSONObject.getJSONObject("data").getString("share_url")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java
+###########################################
+
+APP ID: com.ksmobile.launcher
+===========================================
+/sources/com/ksmobile/launcher/theme/k.java >>> cursor2.getString(cursor2.getColumnIndex("url"))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java
+###########################################
+
+APP ID: com.ksmobile.launcher
+===========================================
+/sources/com/ksmobile/launcher/theme/k.java >>> cursor2.getString(cursor2.getColumnIndex("image_url"))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java
+###########################################
+
+APP ID: com.ksmobile.launcher
+===========================================
+/sources/com/ksmobile/launcher/theme/k.java >>> cursor2.getString(cursor2.getColumnIndex("cover_url"))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java
+###########################################
+
+APP ID: com.ksmobile.launcher
+===========================================
+/sources/com/ksmobile/launcher/theme/k.java >>> cursor2.getString(cursor2.getColumnIndex("preview_urls"))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java
+###########################################
+
+APP ID: com.ksmobile.launcher
+===========================================
+/sources/com/ksmobile/launcher/theme/k.java >>> cursor2.getString(cursor2.getColumnIndex("extend_data"))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/theme/cmclub/ThemeCmClubActivity.java
+###########################################
+
+APP ID: com.ksmobile.launcher
+=========================================================
+/sources/com/ksmobile/launcher/h5game/H5GameActivity.java >>> getIntent().getStringExtra(HttpRequestHeader.From)
+Found potential vulnalabrity (Activity exported) >> com.ksmobile.launcher.h5game.H5GameActivity
+#########################################################
+
+APP ID: com.ksmobile.launcher
+===========================================================
+/sources/com/ksmobile/launcher/game/GameCenterActivity.java >>> getIntent().getStringExtra(HttpRequestHeader.From)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/h5game/H5GameActivity.java
+###########################################################
+
+APP ID: com.ksmobile.launcher
 ===============================================================
-intent.getStringExtra("landing")
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/wxapi/WXEntryActivity.java
+/sources/com/ksmobile/launcher/theme/pull/ThemePullService.java >>> jSONObject2.getString("bigIconUrl")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/wallpaper/PersonalizationActivity.java
 ###############################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/authentication/AirbnbAccountManager.java
-=========================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#########################################################################
+APP ID: com.ksmobile.launcher
+===============================================================
+/sources/com/ksmobile/launcher/theme/pull/ThemePullService.java >>> jSONObject2.getString("smallIconUrl")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/wallpaper/PersonalizationActivity.java
+###############################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/authentication/AirbnbAccountManager.java
-=========================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#########################################################################
+APP ID: com.ksmobile.launcher
+==============================
+/sources/com/my/target/aa.java >>> jSONObject.getString("url")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/wallpaper/PersonalizationActivity.java
+##############################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/authentication/AirbnbAccountManager.java
-=========================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-#########################################################################
+APP ID: com.ksmobile.launcher
+======================================================================
+/sources/com/ksmobile/launcher/customitem/view/AllAppsWebActivity.java >>> getIntent().getStringExtra("url")
+Found potential vulnalabrity (Activity exported) >> com.ksmobile.launcher.customitem.view.AllAppsWebActivity
+######################################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/deferredlink/BranchDeferredLinkHelper.java
-===========================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-###########################################################################
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/cleanmaster/ui/app/market/Ad.java >>> cursor.getString(cursor.getColumnIndex("html"))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/deferredlink/BranchDeferredLinkHelper.java
-===========================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-###########################################################################
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/cleanmaster/ui/app/market/Ad.java >>> cursor.getString(cursor.getColumnIndex("deeplink"))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/n2/utils/a11y/A11yUtilsKt.java
-==================================================
-f193023.get((int) (Math.abs(f193024.nextLong()) % ((long) f193023.size())))
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/feat/homescreen/HomeActivity.java
-##################################################
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/cleanmaster/ui/app/market/Ad.java >>> cursor.getString(cursor.getColumnIndex(Colums.CLICK_TRACKING_URL))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/authentication/AirbnbAccountManager.java
-=========================================================================
-this.f6573.getString("saved_picture_url", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-#########################################################################
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/cleanmaster/ui/app/market/Ad.java >>> cursor.getString(cursor.getColumnIndex(Colums.THIRD_IMP_URL))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/authentication/AirbnbAccountManager.java
-=========================================================================
-this.f6573.getString("saved_picture_url_large", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-#########################################################################
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/cleanmaster/ui/app/market/Ad.java >>> jSONObject.getString(Colums.PIC_URL)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/authentication/AirbnbAccountManager.java
-=========================================================================
-this.f6573.getString("saved_host_enforcement_status", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-#########################################################################
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/cleanmaster/ui/app/market/Ad.java >>> jSONObject.getString(Colums.PKG_URL)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/deferredlink/BranchDeferredLinkHelper.java
-===========================================================================
-f7225.getString("deeplink_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###########################################################################
+APP ID: com.ksmobile.launcher
+=====================================================
+/sources/com/cmcm/gl/view/GLViewPropertyAnimator.java >>> this.mAnimatorMap.get(next)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+#####################################################
 
-APP ID: com.airbnb.android
-/sources/com/airbnb/android/base/deferredlink/BranchDeferredLinkHelper.java
-===========================================================================
-f7225.getString("web_link_path", (String) null)
-Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/airbnb/android/lib/deeplinks/activities/DeepLinkEntryActivity.java
-###########################################################################
+APP ID: com.ksmobile.launcher
+=====================================
+/sources/com/cmcm/launcher/app/a.java >>> f4586a.get(next)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+#####################################
+
+APP ID: com.ksmobile.launcher
+=====================================================================
+/sources/com/ksmobile/business/sdk/search/views/SearchController.java >>> list.get(new Random().nextInt(list.size()))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+#####################################################################
+
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/ksmobile/launcher/CellLayout.java >>> this.i.get(next)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
+
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/ksmobile/launcher/CellLayout.java >>> this.f12744a.get(next)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
+
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/ksmobile/launcher/CellLayout.java >>> this.f12753b.f12744a.get(it.next())
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
+
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/ksmobile/launcher/CellLayout.java >>> cVar.f12744a.get(next)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
+
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/ksmobile/launcher/CellLayout.java >>> cVar2.f12744a.get(it.next())
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
+
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/ksmobile/launcher/CellLayout.java >>> cVar2.f12744a.get(next)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
+
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/ksmobile/launcher/CellLayout.java >>> cVar2.f12744a.get(it3.next())
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
+
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/ksmobile/launcher/CellLayout.java >>> cVar2.f12744a.get(it2.next())
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
+
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/ksmobile/launcher/CellLayout.java >>> cVar2.f12744a.get(it4.next())
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
+
+APP ID: com.ksmobile.launcher
+==============================================
+/sources/com/ksmobile/launcher/CellLayout.java >>> cVar2.f12744a.get(it5.next())
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##############################################
+
+APP ID: com.ksmobile.launcher
+====================================================
+/sources/com/ksmobile/launcher/LauncherProvider.java >>> a6.get(next3)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+####################################################
+
+APP ID: com.ksmobile.launcher
+====================================================
+/sources/com/ksmobile/launcher/LauncherProvider.java >>> a5.get(next2)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+####################################################
+
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/ksmobile/launcher/customitem/FolderAppShortcutInfo.java >>> intent.getStringExtra("url")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+####################################################################
+
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/ksmobile/launcher/customitem/FolderAppShortcutInfo.java >>> intent.getStringExtra("thumb_url")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+####################################################################
+
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/ksmobile/launcher/customitem/FolderAppShortcutInfo.java >>> intent.getStringExtra("intent_action")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+####################################################################
+
+APP ID: com.ksmobile.launcher
+===============================================================
+/sources/com/ksmobile/launcher/customitem/view/AllAppsView.java >>> this.v.get(next)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+###############################################################
+
+APP ID: com.ksmobile.launcher
+=====================================================================
+/sources/com/ksmobile/launcher/customitem/view/CommonWebActivity.java >>> getIntent().getStringExtra("url")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+#####################################################################
+
+APP ID: com.ksmobile.launcher
+===================================================================
+/sources/com/ksmobile/launcher/theme/diy/ThemeDIYShareActivity.java >>> getIntent().getStringExtra("cml.intent.extra.APPLY_DATA")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+###################################################################
+
+APP ID: com.ksmobile.launcher
+===================================================================
+/sources/com/ksmobile/launcher/theme/diy/ThemeDIYShareActivity.java >>> getIntent().getStringExtra("launch_host")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+###################################################################
+
+APP ID: com.ksmobile.launcher
+===================================================================
+/sources/com/ksmobile/launcher/theme/diy/ThemeDIYShareActivity.java >>> ThemeDIYShareActivity.this.g.getString("wallpaper_uri")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+###################################################################
+
+APP ID: com.ksmobile.launcher
+===================================================================
+/sources/com/ksmobile/launcher/theme/diy/ThemeDIYShareActivity.java >>> jSONObject.getJSONObject("data").getString("share_url")
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+###################################################################
+
+APP ID: com.ksmobile.launcher
+=====================================
+/sources/com/ksmobile/launcher/x.java >>> e2.get(next)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+#####################################
+
+APP ID: com.ksmobile.launcher
+==================================
+/sources/com/ksmobile/theme/g.java >>> this.ab.get(new Random().nextInt(this.ab.size()))
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/ksmobile/launcher/Launcher.java
+##################################
+
+APP ID: com.ksmobile.launcher
+====================================================================
+/sources/com/smgame/sdk/h5platform/client/SMGameWebViewActivity.java >>> getIntent().getStringExtra(CrashReportService.EXTRA_URL)
+Found potential vulnalabrity (Activity exported) >> com.smgame.sdk.h5platform.client.SMGameWebViewActivity
+####################################################################
+
+APP ID: com.ksmobile.launcher
+===========================================================
+/sources/com/cleanmaster/base/crash/CrashReportService.java >>> intent.getStringExtra(EXTRA_URL)
+Found potential vulnalabrity (Activity exported) >> Parent  /sources/com/smgame/sdk/h5platform/client/SMGameWebViewActivity.java
+###########################################################
 

@@ -1,3 +1,4 @@
+import me.kotko.searchbugapk.support.SaveReportBug;
 import me.kotko.searchbugapk.support.SearchBug;
 
 import java.util.HashMap;
@@ -20,7 +21,7 @@ public class Main {
         params.put("test", sources);
 
 //        this.run(SearchTypeSearchFile);
-
+        SaveReportBug.cleanFile();
         SearchBug SearchBug = new SearchBug(params);
 
     }

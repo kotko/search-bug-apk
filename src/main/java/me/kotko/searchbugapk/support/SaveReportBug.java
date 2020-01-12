@@ -2,11 +2,11 @@ package me.kotko.searchbugapk.support;
 
 import com.google.common.base.Strings;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
+import java.util.ArrayList;
 
 public class SaveReportBug {
+
 
     public SaveReportBug(String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
         saveHeaderLog(path, id_app);
@@ -49,17 +49,43 @@ public class SaveReportBug {
 
     public void saveHeaderLog(String path, String id_app){
         System.out.println("APP ID: " + id_app);
-        System.out.println(path);
+//        System.out.println(path);
         System.out.println(Strings.repeat("=", path.length()));
     }
     public void saveHeaderFile(String path, String id_app) throws IOException {
         writeFile("APP ID: " + id_app);
-        writeFile(path);
+//        writeFile(path);
         writeFile(Strings.repeat("=", path.length()));
+    }
+    public static void cleanFile() throws IOException {
+        BufferedWriter writer = new BufferedWriter(new FileWriter("src/main/resources/results/report.html", false));
+        writer.append("");
+        writer.close();
     }
     public void writeFile(String text) throws IOException {
         BufferedWriter writer = new BufferedWriter(new FileWriter("src/main/resources/results/report.html", true));
         writer.append(text+"\n");
         writer.close();
+    }
+    public static Boolean existInFile(String text){
+        final String files = "src/main/resources/results/report.html";
+        String line = null;
+        ArrayList<String> fileContents = new ArrayList<>();
+        try {
+            FileReader fReader = new FileReader(files);
+            BufferedReader fileBuff = new BufferedReader(fReader);
+            while ((line = fileBuff.readLine()) != null) {
+                fileContents.add(line);
+            }
+            fileBuff.close();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        if (fileContents.contains(text)) {
+            return true;
+        }else{
+            return false;
+        }
     }
 }
