@@ -6,7 +6,7 @@ import java.io.*;
 import java.util.ArrayList;
 
 public class SaveReportBug {
-
+    static String FileReport = "/Users/kot0x1/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/report.html";
 
     public SaveReportBug(String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
         saveHeaderLog(path, id_app);
@@ -58,17 +58,17 @@ public class SaveReportBug {
         writeFile(Strings.repeat("=", path.length()));
     }
     public static void cleanFile() throws IOException {
-        BufferedWriter writer = new BufferedWriter(new FileWriter("src/main/resources/results/report.html", false));
+        BufferedWriter writer = new BufferedWriter(new FileWriter(FileReport, false));
         writer.append("");
         writer.close();
     }
     public void writeFile(String text) throws IOException {
-        BufferedWriter writer = new BufferedWriter(new FileWriter("src/main/resources/results/report.html", true));
+        BufferedWriter writer = new BufferedWriter(new FileWriter(FileReport, true));
         writer.append(text+"\n");
         writer.close();
     }
     public static Boolean existInFile(String text){
-        final String files = "src/main/resources/results/report.html";
+        final String files = FileReport;
         String line = null;
         ArrayList<String> fileContents = new ArrayList<>();
         try {
