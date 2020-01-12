@@ -17,7 +17,7 @@ public class ReadManifest {
 
 
 
-    public static ArrayList main(String path) {
+    public static ArrayList main(String path, File projectDir) {
         ArrayList<String> arrlist = new ArrayList<String>();
 
         try {

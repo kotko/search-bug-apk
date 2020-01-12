@@ -1,6 +1,6 @@
 package me.kotko.searchbugapk.support;
 
-import me.kotko.searchbugapk.examples.ReadManifest;
+import me.kotko.searchbugapk.support.ReadManifest;
 import me.kotko.searchbugapk.searchscripts.SearchWebviewBug;
 
 import java.io.*;
@@ -24,6 +24,7 @@ public class SearchBug {
 
         if(runs.equals("1")){
             arrlist.add("com.airbnb.android");
+//            arrlist.add("app-release");
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){
@@ -65,8 +66,8 @@ public class SearchBug {
     public static void Search(File projectDir, String id_app) {
 
         String ManifestFile = projectDir+"/resources/AndroidManifest.xml";
-        ArrayList ActivityList = ReadManifest.main(ManifestFile);
-//        Log(ActivityList.toString());
+        ArrayList ActivityList = ReadManifest.main(ManifestFile, projectDir);
+        Log(ActivityList.toString());
 
         SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
 //
