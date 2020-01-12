@@ -8,12 +8,12 @@ import java.io.IOException;
 
 public class SaveReportBug {
 
-    public SaveReportBug(String block, String CurrentActivity, String path, String id_app) throws IOException {
+    public SaveReportBug(String block, String CurrentActivity, String path, String id_app, String CurrentActivityName) throws IOException {
         saveHeaderLog(path, id_app);
         saveHeaderFile(path, id_app);
 
-        saveBodyLog(block, CurrentActivity, path);
-        saveBodyFile(block, CurrentActivity, path);
+        saveBodyLog(block, CurrentActivity, path, CurrentActivityName);
+        saveBodyFile(block, CurrentActivity, path, CurrentActivityName);
 
         saveFooterLog(path);
         saveFooterFile(path);
@@ -28,13 +28,13 @@ public class SaveReportBug {
         System.out.println(Strings.repeat("#", path.length()));
         System.out.println();
     }
-    public void saveBodyLog(String block, String CurrentActivity, String path){
+    public void saveBodyLog(String block, String CurrentActivity, String path, String CurrentActivityName){
         System.out.println(block);
-        System.out.println("Found potential vulnalabrity (Activity exported)");
+        System.out.println("Found potential vulnalabrity (Activity exported) >> "+CurrentActivityName);
     }
-    public void saveBodyFile(String block, String CurrentActivity, String path) throws IOException {
+    public void saveBodyFile(String block, String CurrentActivity, String path, String CurrentActivityName) throws IOException {
         writeFile(block);
-        writeFile("Found potential vulnalabrity (Activity exported)");
+        writeFile("Found potential vulnalabrity (Activity exported) >> "+ CurrentActivityName);
     }
 
     public void saveHeaderLog(String path, String id_app){

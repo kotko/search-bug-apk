@@ -18,14 +18,10 @@ public class WorkActivity {
         return curfile;
     }
     public String GetCurrentActivityName(){
-        String curfile = (String) this.path;
-        curfile = projectDir + curfile;
-
-        String[] bitssss = curfile.split("/");
-        String handleActivityName = bitssss[bitssss.length - 1];
-        String handleActivityNamef = handleActivityName.replace(".java", "");
-        final String currentacti = handleActivityNamef;
-        return currentacti;
+        String Name = path.replace("/sources/", "");
+        Name = Name.replace("/", ".");
+        Name = Name.replace(".java", "");
+        return Name;
     }
     public boolean CheckExported (){
         if(ActivityList.contains(path)){

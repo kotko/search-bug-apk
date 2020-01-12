@@ -41,10 +41,11 @@ public class SearchWebviewBug {
                             if(field.matches(".*(?i)("+AcceptFields+").*")){
                                 WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                 String CurrentActivity = WorkActivity.GetCurrentActivity();
+                                String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
                                 if (WorkActivity.CheckExported()) {
                                     try {
-                                        new SaveReportBug(n.toString(), CurrentActivity, path, id_app);
+                                        new SaveReportBug(n.toString(), CurrentActivity, path, id_app, CurrentActivityName);
                                     } catch (IOException e) {
                                         e.printStackTrace();
                                     }
