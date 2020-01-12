@@ -27,7 +27,7 @@ public class DirExplorer {
 
     private void explore(int level, String path, File file) {
 
-        if(!path.matches("/sources/org/w3c/.*") && !path.matches("/resources/.*") && !path.matches("/sources/javatests/.*") && !path.matches("^/sources/org/python/.*") &&  !path.matches("/sources/retrofit2/.*") && !path.matches("/sources/javax/.*") &&  !path.matches("/sources/android.*") && !path.matches(".*/sources/kotlin.*") && !path.matches(".*/sources/okhttp.*") ) {
+        if(!path.matches("/sources/org/w3c/.*") && !path.matches("/resources/.*") && !path.matches("/sources/javatests/.*") && !path.matches("^/sources/org/python/.*") &&  !path.matches("/sources/retrofit2/.*") && !path.matches("/sources/javax/.*") &&  !path.matches("/sources/androidx/.*") &&  !path.matches("/sources/android/.*") && !path.matches(".*/sources/kotlin.*") && !path.matches(".*/sources/okhttp.*") ) {
 //            System.out.println(path);
             if (file.isDirectory()) {
                 for (File child : file.listFiles()) {

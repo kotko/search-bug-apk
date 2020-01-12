@@ -26,13 +26,13 @@ public class SearchBug {
     public SearchBug(HashMap<String, String> params){
         this.Sources = params.get("sources");
 
-        String runs = "12";
+        String runs = "1";
 
 
-        if(runs.equals("12")){
+        if(runs.equals("1")){
             arrlist.add("app-release");
         }else{
-            File file = new File(Sources+id_app+"/");
+            File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){
                 @Override
                 public boolean accept(File current, String name) {
@@ -40,9 +40,12 @@ public class SearchBug {
                 }
             });
             arrlist =  new ArrayList<String>(Arrays.asList(directories));
+
         }
+
         for (int counter = 0; counter < arrlist.size(); counter++) {
             String id_app = arrlist.get(counter);
+//            System.out.println(Sources+id_app+"/");
             File AppDir = new File(Sources+id_app+"/");
             Search(AppDir, id_app);
         }
@@ -70,7 +73,7 @@ public class SearchBug {
 
         String ManifestFile = projectDir+"/resources/AndroidManifest.xml";
         ArrayList ActivityList = ReadManifest.main(ManifestFile);
-        Log(ActivityList.toString());
+//        Log(ActivityList.toString());
 
         SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
 //
