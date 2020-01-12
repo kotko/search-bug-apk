@@ -22,7 +22,7 @@ public class SearchBug {
         String runs = "1";
 
 
-        if(runs.equals("12")){
+        if(runs.equals("1")){
             arrlist.add("com.airbnb.android");
 //            arrlist.add("app-release");
         }else{
