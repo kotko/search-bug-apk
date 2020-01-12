@@ -1,6 +1,7 @@
 package me.kotko.searchbugapk.searchscripts;
 
 import com.github.javaparser.ParseProblemException;
+import com.github.javaparser.SimpleCharStream;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
@@ -32,32 +33,10 @@ public class SearchWebviewBug {
         SetOptionsSearch();
 
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
-            if(ActivityList.contains(path)) {
-                SearchInNextLevel NextLevel = new SearchInNextLevel(projectDir, path, id_app, ActivityList);
-                ArrayList list = NextLevel.getFilesList();
 
-                if(!list.isEmpty()){
-
-                    for (int i = 0; i <= list.size(); i++){
-                        try {
-                            this.NextLevelList.add(list.get(i).toString());
-                        }catch (IndexOutOfBoundsException | NullPointerException e){
-
-                        }
-
-                    }
-                }
-            }
-        }).explore(projectDir);
-
-        System.out.println("^^^^^^^^^");
-        System.out.println(NextLevelList);
-        System.out.println("^^^^^^^^^");
-
-
-        new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
             try {
-                if(ActivityList.contains(path) || (!NextLevelList.isEmpty() && NextLevelList.contains(path))) {
+                if(ActivityList.contains(path)) {
+
                     try {
                         new VoidVisitorAdapter<Object>() {
                             @Override
@@ -71,9 +50,11 @@ public class SearchWebviewBug {
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
+                                        String ParentActivity = "";
+
                                         if (WorkActivity.CheckExported() || NextLevelList.contains(path)) {
                                             try {
-                                                new SaveReportBug(n.toString(), CurrentActivity, path, id_app, CurrentActivityName);
+                                                new SaveReportBug(n.toString(), CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
                                                 e.printStackTrace();
                                             }
@@ -88,8 +69,61 @@ public class SearchWebviewBug {
                         new RuntimeException(e);
 
                     }
-//                }
+                    if(ActivityList.contains(path)) {
+                        SearchInNextLevel NextLevel = new SearchInNextLevel(projectDir, path, id_app, ActivityList);
+                        ArrayList list = NextLevel.getFilesList();
 
+                        if (!list.isEmpty()) {
+                            String CurrentFilepath = path;
+
+
+                            for (int i = 0; i <= list.size(); i++) {
+                                try {
+                                    if (!list.get(i).toString().isEmpty()) {
+                                        String CurrentActivityFile = list.get(i).toString();
+                                        File currentFile = new File(projectDir + list.get(i).toString());
+                                        try {
+                                            new VoidVisitorAdapter<Object>() {
+                                                @Override
+                                                public void visit(MethodCallExpr n, Object arg) {
+                                                    super.visit(n, arg);
+
+                                                    if (CallMethods.contains(n.getNameAsString())) {
+                                                        String field = n.getArguments().get(0).toString();
+                                                        if (field.matches(".*(?i)(" + AcceptFields + ").*")) {
+
+                                                            WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+                                                            String CurrentActivity = WorkActivity.GetCurrentActivity();
+                                                            String CurrentActivityName = WorkActivity.GetCurrentActivityName();
+
+                                                            String ParentActivity = CurrentFilepath;
+                                                            try {
+                                                                new SaveReportBug(n.toString(), CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
+                                                            } catch (IOException e) {
+                                                                e.printStackTrace();
+                                                            }
+
+
+                                                        }
+                                                    }
+                                                }
+                                            }.visit(StaticJavaParser.parse(currentFile), null);
+
+                                        } catch (FileNotFoundException | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
+                                            new RuntimeException(e);
+
+                                        }
+                                    }
+
+                                } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
+                                    new RuntimeException(e);
+
+                                }
+
+                            }
+                        }
+
+                    }
                 }
             }catch (NullPointerException e){
 

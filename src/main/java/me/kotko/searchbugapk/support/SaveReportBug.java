@@ -8,12 +8,12 @@ import java.io.IOException;
 
 public class SaveReportBug {
 
-    public SaveReportBug(String block, String CurrentActivity, String path, String id_app, String CurrentActivityName) throws IOException {
+    public SaveReportBug(String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
         saveHeaderLog(path, id_app);
         saveHeaderFile(path, id_app);
 
-        saveBodyLog(block, CurrentActivity, path, CurrentActivityName);
-        saveBodyFile(block, CurrentActivity, path, CurrentActivityName);
+        saveBodyLog(block, CurrentActivity, path, CurrentActivityName, ParentActivity);
+        saveBodyFile(block, CurrentActivity, path, CurrentActivityName, ParentActivity);
 
         saveFooterLog(path);
         saveFooterFile(path);
@@ -28,13 +28,23 @@ public class SaveReportBug {
         System.out.println(Strings.repeat("#", path.length()));
         System.out.println();
     }
-    public void saveBodyLog(String block, String CurrentActivity, String path, String CurrentActivityName){
+    public void saveBodyLog(String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity){
         System.out.println(block);
-        System.out.println("Found potential vulnalabrity (Activity exported) >> "+CurrentActivityName);
+        if(!ParentActivity.isEmpty()){
+            System.out.println("Found potential vulnalabrity (Activity exported) >> Parent  "+ParentActivity);
+        }else{
+            System.out.println("Found potential vulnalabrity (Activity exported) >> "+CurrentActivityName);
+        }
+
     }
-    public void saveBodyFile(String block, String CurrentActivity, String path, String CurrentActivityName) throws IOException {
+    public void saveBodyFile(String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity) throws IOException {
         writeFile(block);
-        writeFile("Found potential vulnalabrity (Activity exported) >> "+ CurrentActivityName);
+        if(!ParentActivity.isEmpty()){
+            writeFile("Found potential vulnalabrity (Activity exported) >> Parent  "+ParentActivity);
+        }else{
+            writeFile("Found potential vulnalabrity (Activity exported) >> "+ CurrentActivityName);
+        }
+
     }
 
     public void saveHeaderLog(String path, String id_app){
