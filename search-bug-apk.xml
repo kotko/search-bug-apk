@@ -605,5 +605,63 @@
   
   <target name="build.modules" depends="init, clean, compile.module.analyze-java-code, compile.module.analyze-java-code.main, compile.module.search-bug-apk, compile.module.analyze-java-code.test" description="build all modules"/>
   
-  <target name="all" depends="build.modules" description="build all"/>
+  <target name="init.artifacts">
+    <property name="artifacts.temp.dir" value="${basedir}/__artifacts_temp"/>
+    <property name="artifact.output.search-bug-apk:jar" value="${basedir}/out/artifacts/search_bug_apk_jar"/>
+    <property name="artifact.output.unnamed" value="${basedir}/out/artifacts/unnamed"/>
+    <mkdir dir="${artifacts.temp.dir}"/>
+    <property name="temp.jar.path.search-bug-apk.jar" value="${artifacts.temp.dir}/search-bug-apk.jar"/>
+    <property name="temp.jar.path.unnamed.jar" value="${artifacts.temp.dir}/unnamed.jar"/>
+  </target>
+  
+  <target name="artifact.search-bug-apk:jar" depends="init.artifacts, compile.module.analyze-java-code.main" description="Build &#39;search-bug-apk:jar&#39; artifact">
+    <property name="artifact.temp.output.search-bug-apk:jar" value="${artifacts.temp.dir}/search_bug_apk_jar"/>
+    <mkdir dir="${artifact.temp.output.search-bug-apk:jar}"/>
+    <jar destfile="${temp.jar.path.search-bug-apk.jar}" duplicate="preserve" filesetmanifest="mergewithoutmain">
+      <zipfileset dir="${analyze-java-code.main.output.dir}"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.2.0/88e3c593e9b3586e1c6177f89267da6fc6986f0c/error_prone_annotations-2.2.0.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/com.github.javaparser/javaparser-core/3.14.12/f17842e733c022c9c0fbea9ff34eb532c242ea12/javaparser-core-3.14.12.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-core/1.3/42a25dc3219429f0e5d060061f71acb49bf010a0/hamcrest-core-1.3.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/com.github.javaparser/javaparser-symbol-solver-core/3.14.12/44d7a123a445dc5b97ca4442720290bb5c835e90/javaparser-symbol-solver-core-3.14.12.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/org.javassist/javassist/3.24.0-GA/d7466fc2e3af7c023e95c510f06448ad29b225b3/javassist-3.24.0-GA.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/2.5.2/cea74543d5904a30861a61b4643a5f2bb372efc4/checker-qual-2.5.2.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/junit/junit/4.11/4e031bb61df09069aeb2bffb4019e7a5034a4ee0/junit-4.11.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/com.github.javaparser/javaparser-symbol-solver-logic/3.14.12/9873121cde8ba169b995205f49f50a71946a2a0/javaparser-symbol-solver-logic-3.14.12.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/com.github.javaparser/javaparser-symbol-solver-model/3.14.12/c242cfbcdb770c7f5d44f82ce1c25887a8195a50/javaparser-symbol-solver-model-3.14.12.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/1.1/ed28ded51a8b1c6b112568def5f4b455e6809019/j2objc-annotations-1.1.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/com.google.guava/guava/27.0-jre/c6ad87d2575af8ac8ec38e28e75aefa882cc3a1f/guava-27.0-jre.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0/50bacb0bdbbeeda25142aff57e2214c402e1193c/failureaccess-1.0.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/org.codehaus.mojo/animal-sniffer-annotations/1.17/f97ce6decaea32b36101e37979f8b647f00681fb/animal-sniffer-annotations-1.17.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/com.github.javaparser/javaparser-core-serialization/3.14.12/24cf1452df5840c5b556bc25ae0c49c740de3494/javaparser-core-serialization-3.14.12.jar"/>
+      <zipfileset src="${basedir}/../../../../.gradle/caches/modules-2/files-2.1/javax.json/javax.json-api/1.1.4/c8efa3cfaeee2b05c2dfd54cba21548a081b1746/javax.json-api-1.1.4.jar"/>
+    </jar>
+    <copy file="${temp.jar.path.search-bug-apk.jar}" tofile="${artifact.temp.output.search-bug-apk:jar}/search-bug-apk.jar"/>
+  </target>
+  
+  <target name="artifact.unnamed" depends="init.artifacts, artifact.search-bug-apk:jar" description="Build &#39;unnamed&#39; artifact">
+    <property name="artifact.temp.output.unnamed" value="${artifacts.temp.dir}/unnamed"/>
+    <mkdir dir="${artifact.temp.output.unnamed}"/>
+    <jar destfile="${temp.jar.path.unnamed.jar}" duplicate="preserve" filesetmanifest="mergewithoutmain">
+      <zipfileset dir="${artifact.temp.output.search-bug-apk:jar}"/>
+    </jar>
+    <copy file="${temp.jar.path.unnamed.jar}" tofile="${artifact.temp.output.unnamed}/unnamed.jar"/>
+  </target>
+  
+  <target name="build.all.artifacts" depends="artifact.search-bug-apk:jar, artifact.unnamed" description="Build all artifacts">
+    <mkdir dir="${artifact.output.search-bug-apk:jar}"/>
+    <copy todir="${artifact.output.search-bug-apk:jar}">
+      <fileset dir="${artifact.temp.output.search-bug-apk:jar}"/>
+    </copy>
+    <mkdir dir="${artifact.output.unnamed}"/>
+    <copy todir="${artifact.output.unnamed}">
+      <fileset dir="${artifact.temp.output.unnamed}"/>
+    </copy>
+    
+    <!-- Delete temporary files -->
+    <delete dir="${artifacts.temp.dir}"/>
+  </target>
+  
+  <target name="all" depends="build.modules, build.all.artifacts" description="build all"/>
 </project>

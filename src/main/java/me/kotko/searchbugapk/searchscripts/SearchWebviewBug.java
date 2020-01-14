@@ -14,9 +14,10 @@ import java.io.*;
 import java.util.ArrayList;
 
 public class SearchWebviewBug {
-
+    Boolean parentSearch = false;
     ArrayList<String> CallMethods = new ArrayList<String>();
     String  AcceptFields;
+    String excludeFields;
 //    ArrayList  NextLevelList;
     ArrayList<String> NextLevelList = new ArrayList<String>();
 
@@ -26,7 +27,8 @@ public class SearchWebviewBug {
         this.CallMethods.add("get");
         this.CallMethods.add("getString");
 
-        this.AcceptFields = "data|host|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src";
+        this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
+        this.AcceptFields = "text|json|data|host|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src";
     }
 
     public SearchWebviewBug(File projectDir, String id_app, ArrayList ActivityList){
@@ -44,7 +46,7 @@ public class SearchWebviewBug {
                                 super.visit(n, arg);
                                 if(CallMethods.contains(n.getNameAsString())){
                                     String field = n.getArguments().get(0).toString();
-                                    if(field.matches(".*(?i)("+AcceptFields+").*")){
+                                    if(field.matches(".*(?i)("+AcceptFields+").*") && !field.matches(".*("+excludeFields+").*")){
 
                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
@@ -69,65 +71,71 @@ public class SearchWebviewBug {
                         new RuntimeException(e);
 
                     }
-                    if(ActivityList.contains(path)) {
-                        SearchInNextLevel NextLevel = new SearchInNextLevel(projectDir, path, id_app, ActivityList);
-                        ArrayList list = NextLevel.getFilesList();
+                    if(parentSearch){
+                        if(ActivityList.contains(path)) {
+                            SearchInNextLevel NextLevel = new SearchInNextLevel(projectDir, path, id_app, ActivityList);
+                            ArrayList list = NextLevel.getFilesList();
 
-                        if (!list.isEmpty()) {
-                            String CurrentFilepath = path;
+                            if (!list.isEmpty()) {
+                                String CurrentFilepath = path;
 
 
-                            for (int i = 0; i <= list.size(); i++) {
-                                try {
-                                    if (!list.get(i).toString().isEmpty()) {
-                                        String CurrentActivityFile = list.get(i).toString();
-                                        File currentFile = new File(projectDir + list.get(i).toString());
-                                        try {
-                                            new VoidVisitorAdapter<Object>() {
-                                                @Override
-                                                public void visit(MethodCallExpr n, Object arg) {
-                                                    super.visit(n, arg);
+                                for (int i = 0; i <= list.size(); i++) {
+                                    try {
+                                        if (!list.get(i).toString().isEmpty()) {
+                                            String CurrentActivityFile = list.get(i).toString();
+                                            File currentFile = new File(projectDir + list.get(i).toString());
+                                            try {
+                                                new VoidVisitorAdapter<Object>() {
+                                                    @Override
+                                                    public void visit(MethodCallExpr n, Object arg) {
+                                                        super.visit(n, arg);
 
-                                                    if (CallMethods.contains(n.getNameAsString())) {
-                                                        String field = n.getArguments().get(0).toString();
-                                                        if (field.matches(".*(?i)(" + AcceptFields + ").*")) {
+                                                        if (CallMethods.contains(n.getNameAsString())) {
+                                                            String field = n.getArguments().get(0).toString();
+                                                            if (field.matches(".*(?i)(" + AcceptFields + ").*")) {
 
-                                                            WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
-                                                            String CurrentActivity = WorkActivity.GetCurrentActivity();
-                                                            String CurrentActivityName = WorkActivity.GetCurrentActivityName();
+                                                                WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+                                                                String CurrentActivity = WorkActivity.GetCurrentActivity();
+                                                                String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
-                                                            String ParentActivity = CurrentFilepath;
-                                                            String text = CurrentActivityFile+" >>> "+n.toString();
-                                                            if(!SaveReportBug.existInFile(text)){
-                                                                try {
-                                                                    new SaveReportBug(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
-                                                                } catch (IOException e) {
-                                                                    e.printStackTrace();
+                                                                String ParentActivity = CurrentFilepath;
+                                                                String text = CurrentActivityFile+" >>> "+n.toString();
+                                                                if(!SaveReportBug.existInFile(text)){
+                                                                    try {
+                                                                        new SaveReportBug(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
+                                                                    } catch (IOException e) {
+                                                                        e.printStackTrace();
+                                                                    }
                                                                 }
+
+
+
                                                             }
-
-
-
                                                         }
                                                     }
-                                                }
-                                            }.visit(StaticJavaParser.parse(currentFile), null);
+                                                }.visit(StaticJavaParser.parse(currentFile), null);
 
-                                        } catch (FileNotFoundException | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
-                                            new RuntimeException(e);
+                                            } catch (FileNotFoundException | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
+                                                new RuntimeException(e);
 
+                                            }
                                         }
+
+                                    } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
+                                        new RuntimeException(e);
+
                                     }
 
-                                } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
-                                    new RuntimeException(e);
-
                                 }
-
                             }
-                        }
 
+                        }
                     }
+
+
+
+
                 }
             }catch (NullPointerException e){
 

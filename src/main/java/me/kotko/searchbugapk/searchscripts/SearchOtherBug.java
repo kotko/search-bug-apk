@@ -1,0 +1,152 @@
+package me.kotko.searchbugapk.searchscripts;
+
+import com.github.javaparser.ParseProblemException;
+import com.github.javaparser.StaticJavaParser;
+import com.github.javaparser.ast.expr.MethodCallExpr;
+import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
+import me.kotko.searchbugapk.support.DirExplorer;
+import me.kotko.searchbugapk.support.SaveReportBug;
+import me.kotko.searchbugapk.support.SearchInNextLevel;
+import me.kotko.searchbugapk.support.WorkActivity;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.ArrayList;
+
+public class SearchOtherBug {
+    Boolean parentSearch = false;
+    ArrayList<String> CallMethods = new ArrayList<String>();
+    String excludeFields;
+    ArrayList<String> NextLevelList = new ArrayList<String>();
+
+    public void SetOptionsSearch(){
+        this.CallMethods.add("launchUrl");
+        this.CallMethods.add("loadUrl");
+        this.CallMethods.add("getParcelableExtra");
+        this.CallMethods.add("getBundleExtra");
+        this.CallMethods.add("getParcelable");
+        this.CallMethods.add("openURL");
+        this.CallMethods.add("getData".toString());
+        this.CallMethods.add("getDataString");
+        this.CallMethods.add("uploadFile");
+
+        this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
+    }
+
+    public SearchOtherBug(File projectDir, String id_app, ArrayList ActivityList){
+        SetOptionsSearch();
+
+        new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
+            try {
+                if(ActivityList.contains(path)) {
+
+                    try {
+                        new VoidVisitorAdapter<Object>() {
+                            @Override
+                            public void visit(MethodCallExpr n, Object arg) {
+                                super.visit(n, arg);
+
+                                if(CallMethods.contains(n.getNameAsString())){
+                                    String field = "";
+                                    if(!n.getArguments().isEmpty()){
+                                        field = n.getArguments().get(0).toString();
+                                    }
+                                    if(field.isEmpty() || !field.matches(".*("+excludeFields+").*")){
+
+                                        WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+                                        String CurrentActivity = WorkActivity.GetCurrentActivity();
+                                        String CurrentActivityName = WorkActivity.GetCurrentActivityName();
+
+                                        String ParentActivity = "";
+                                        String text = path+" >>> "+n.toString();
+                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text)) {
+                                            try {
+                                                new SaveReportBug(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                            } catch (IOException e) {
+                                                e.printStackTrace();
+                                            }
+                                        }
+
+                                    }
+                                }
+                            }
+                        }.visit(StaticJavaParser.parse(file), null);
+
+                    } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException | IOException e) {
+                        new RuntimeException(e);
+
+                    }
+                    if(parentSearch){
+                        if(ActivityList.contains(path)) {
+                            SearchInNextLevel NextLevel = new SearchInNextLevel(projectDir, path, id_app, ActivityList);
+                            ArrayList list = NextLevel.getFilesList();
+
+                            if (!list.isEmpty()) {
+                                String CurrentFilepath = path;
+
+
+                                for (int i = 0; i <= list.size(); i++) {
+                                    try {
+                                        if (!list.get(i).toString().isEmpty()) {
+                                            String CurrentActivityFile = list.get(i).toString();
+                                            File currentFile = new File(projectDir + list.get(i).toString());
+                                            try {
+                                                new VoidVisitorAdapter<Object>() {
+                                                    @Override
+                                                    public void visit(MethodCallExpr n, Object arg) {
+                                                        super.visit(n, arg);
+
+                                                        if (CallMethods.contains(n.getNameAsString())) {
+                                                            String field = n.getArguments().get(0).toString();
+                                                            if (!field.matches(".*(" +excludeFields+ ").*")) {
+
+                                                                WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+                                                                String CurrentActivity = WorkActivity.GetCurrentActivity();
+                                                                String CurrentActivityName = WorkActivity.GetCurrentActivityName();
+
+                                                                String ParentActivity = CurrentFilepath;
+                                                                String text = CurrentActivityFile+" >>> "+n.toString();
+                                                                if(!SaveReportBug.existInFile(text)){
+                                                                    try {
+                                                                        new SaveReportBug(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
+                                                                    } catch (IOException e) {
+                                                                        e.printStackTrace();
+                                                                    }
+                                                                }
+
+
+
+                                                            }
+                                                        }
+                                                    }
+                                                }.visit(StaticJavaParser.parse(currentFile), null);
+
+                                            } catch (FileNotFoundException | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
+                                                new RuntimeException(e);
+
+                                            }
+                                        }
+
+                                    } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
+                                        new RuntimeException(e);
+
+                                    }
+
+                                }
+                            }
+
+                        }
+                    }
+
+
+
+
+                }
+            }catch (NullPointerException e){
+
+            }
+
+        }).explore(projectDir);
+    }
+}
