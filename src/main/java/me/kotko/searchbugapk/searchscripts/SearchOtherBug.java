@@ -26,8 +26,9 @@ public class SearchOtherBug {
         this.CallMethods.add("getParcelableExtra");
         this.CallMethods.add("getBundleExtra");
         this.CallMethods.add("getParcelable");
+        this.CallMethods.add("getExtras");
         this.CallMethods.add("openURL");
-        this.CallMethods.add("getData".toString());
+        this.CallMethods.add("getData");
         this.CallMethods.add("getDataString");
         this.CallMethods.add("uploadFile");
 

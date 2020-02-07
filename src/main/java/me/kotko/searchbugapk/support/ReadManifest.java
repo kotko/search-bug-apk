@@ -17,7 +17,7 @@ public class ReadManifest {
 
 
 
-    public static ArrayList main(String path, String id_app) {
+    public static ArrayList main(String path, String id_app, Boolean getAll) {
         ArrayList<String> arrlist = new ArrayList<String>();
 
         try {
@@ -52,177 +52,114 @@ public class ReadManifest {
                     Object permission1 = eElement.getAttribute("android:permission");
 
                     String ActivityName = eElement.getAttribute("android:name");
-//                    String[] bits = eElement.getAttribute("android:name").split("\\.");
-//                    String ActivityName = bits[bits.length-1];
-
-//                    String ActivityName = eElement.getAttribute("android:name");
-
-
 
                     try {
 
-//                            NodeList children = eElement.getChildNodes();
                         Node current = null;
                         int count = children.getLength();
                         for (int i = 0; i < count; i++) {
                             current = children.item(i);
                             if (current.getNodeType() == Node.ELEMENT_NODE) {
                                 Element element = (Element) current;
-                                if (element.getTagName().equals("intent-filter")) {
-//                                        System.out.println(exported.equals(""));
-                                    if(!arrlist.contains(ActivityName)){ // && !exported.equals("false")
-
-//                                        System.out.println(ActivityName);
-
-                                        if((!exported.equals("") && exported.equals("true")) || (!exported1.equals("") && exported1.equals("true"))) {
-
-                                            if(ActivityName.startsWith(".")){
-                                                ActivityName = ActivityName.substring(1);
-                                                ActivityName = id_app+"."+ActivityName;
-                                            }
-
-                                            ActivityName = ActivityName.replace(".", "/");
-                                            ActivityName = "/sources/"+ActivityName+".java";
-
-
-
-                                            arrlist.add(ActivityName);
-                                        }else if((!enabled.equals("") && enabled.equals("true")) || (!enabled1.equals("") && enabled1.equals("true"))){
-                                            if(ActivityName.startsWith(".")){
-                                                ActivityName = ActivityName.substring(1);
-                                                ActivityName = id_app+"."+ActivityName;
-                                            }
-
-                                            ActivityName = ActivityName.replace(".", "/");
-                                            ActivityName = "/sources/"+ActivityName+".java";
-                                            arrlist.add(ActivityName);
-                                        }else if(!permission.equals("") || !permission1.equals("")) {
-                                            if(ActivityName.startsWith(".")){
-                                                ActivityName = ActivityName.substring(1);
-                                                ActivityName = id_app+"."+ActivityName;
-                                            }
-
-                                            ActivityName = ActivityName.replace(".", "/");
-                                            ActivityName = "/sources/" + ActivityName + ".java";
-                                            arrlist.add(ActivityName);
-                                        }else if((!exported.equals("") && exported.equals("false")) || !exported1.equals("") && exported1.equals("false")){
-
-                                        }else{
-                                            if(ActivityName.startsWith(".")){
-                                                ActivityName = ActivityName.substring(1);
-                                                ActivityName = id_app+"."+ActivityName;
-                                            }
-
-                                            ActivityName = ActivityName.replace(".", "/");
-                                            ActivityName = "/sources/"+ActivityName+".java";
-                                            arrlist.add(ActivityName);
+                                if(getAll){
+                                    if(!arrlist.contains(ActivityName)) {
+                                        if (ActivityName.startsWith(".")) {
+                                            ActivityName = ActivityName.substring(1);
+                                            ActivityName = id_app + "." + ActivityName;
                                         }
-
+                                        ActivityName = ActivityName.replace(".", "/");
+                                        ActivityName = "/sources/" + ActivityName + ".java";
+                                        arrlist.add(ActivityName);
                                     }
                                 }else{
+                                    if (element.getTagName().equals("intent-filter")) {
+                                        if(!arrlist.contains(ActivityName)){ // && !exported.equals("false")
+                                            if((!exported.equals("") && exported.equals("true")) || (!exported1.equals("") && exported1.equals("true"))) {
+                                                if(ActivityName.startsWith(".")){
+                                                    ActivityName = ActivityName.substring(1);
+                                                    ActivityName = id_app+"."+ActivityName;
+                                                }
+                                                ActivityName = ActivityName.replace(".", "/");
+                                                ActivityName = "/sources/"+ActivityName+".java";
+                                                arrlist.add(ActivityName);
+                                            }else if((!enabled.equals("") && enabled.equals("true")) || (!enabled1.equals("") && enabled1.equals("true"))){
+                                                if(ActivityName.startsWith(".")){
+                                                    ActivityName = ActivityName.substring(1);
+                                                    ActivityName = id_app+"."+ActivityName;
+                                                }
 
+                                                ActivityName = ActivityName.replace(".", "/");
+                                                ActivityName = "/sources/"+ActivityName+".java";
+                                                arrlist.add(ActivityName);
+                                            }else if(!permission.equals("") || !permission1.equals("")) {
+                                                if(ActivityName.startsWith(".")){
+                                                    ActivityName = ActivityName.substring(1);
+                                                    ActivityName = id_app+"."+ActivityName;
+                                                }
 
+                                                ActivityName = ActivityName.replace(".", "/");
+                                                ActivityName = "/sources/" + ActivityName + ".java";
+                                                arrlist.add(ActivityName);
+                                            }else if((!exported.equals("") && exported.equals("false")) || !exported1.equals("") && exported1.equals("false")){
 
-
-
+                                            }else{
+                                                if(ActivityName.startsWith(".")){
+                                                    ActivityName = ActivityName.substring(1);
+                                                    ActivityName = id_app+"."+ActivityName;
+                                                }
+                                                ActivityName = ActivityName.replace(".", "/");
+                                                ActivityName = "/sources/"+ActivityName+".java";
+                                                arrlist.add(ActivityName);
+                                            }
+                                        }
+                                    }else{
+                                    }
                                 }
                             }
                         }
-
-
-//                              Node childrens = children.item(0);
-//                            System.out.println(childrens.getAttributes());
-//                            if (childrens.getNodeType() == Node.ELEMENT_NODE) {
-//                                System.out.println(childrens);
-//                                Element curfilterss = (Element) childrens;
-//
-
-//                                if(curfilterss.getTagName().equals("intent-filter") ){
-//                                    arrlist.add(ActivityName.toString());
-//                                }else{
-//                                    System.out.println("1"+ActivityName);
-//                                }
-
-
-//                            }
-
-
                     }catch (Exception e) {
 
                     }
-//                    if (children.item(0) != null) {
-
-//                        System.out.println("1"+ActivityName);
-//                    }
                     if(!arrlist.contains(ActivityName)) {
-
-//                        System.out.println(exported1);
-//                        System.out.println(ActivityName);
-
-                        if((!exported.equals("") && exported.equals("true")) || (!exported1.equals("") && exported1.equals("true"))) {
-//                            System.out.println(ActivityName + exported);
-                            if(ActivityName.startsWith(".")){
+                        if(getAll){
+                            if (ActivityName.startsWith(".")) {
                                 ActivityName = ActivityName.substring(1);
-                                ActivityName = id_app+"."+ActivityName;
+                                ActivityName = id_app + "." + ActivityName;
                             }
-
-                            ActivityName = ActivityName.replace(".", "/");
-                            ActivityName = "/sources/"+ActivityName+".java";
-                            arrlist.add(ActivityName);
-
-
-                        }else if((!enabled.equals("") && enabled.equals("true")) || (!enabled1.equals("") && enabled1.equals("true"))){
-                            if(ActivityName.startsWith(".")){
-                                ActivityName = ActivityName.substring(1);
-                                ActivityName = id_app+"."+ActivityName;
-                            }
-
-                            ActivityName = ActivityName.replace(".", "/");
-                            ActivityName = "/sources/"+ActivityName+".java";
-                            arrlist.add(ActivityName);
-                        }else if(!permission.equals("") || !permission1.equals("")) {
-                            if(ActivityName.startsWith(".")){
-                                ActivityName = ActivityName.substring(1);
-                                ActivityName = id_app+"."+ActivityName;
-                            }
-
                             ActivityName = ActivityName.replace(".", "/");
                             ActivityName = "/sources/" + ActivityName + ".java";
                             arrlist.add(ActivityName);
-                        }else if((!exported.equals("") && exported.equals("false")) || !exported1.equals("") && exported1.equals("false")){
-
                         }else{
-//                            ActivityName = ActivityName.replace(".", "/");
-//                            ActivityName = "/sources/"+ActivityName+".java";
-//                            arrlist.add(ActivityName);
+                            if((!exported.equals("") && exported.equals("true")) || (!exported1.equals("") && exported1.equals("true"))) {
+                                if(ActivityName.startsWith(".")){
+                                    ActivityName = ActivityName.substring(1);
+                                    ActivityName = id_app+"."+ActivityName;
+                                }
+                                ActivityName = ActivityName.replace(".", "/");
+                                ActivityName = "/sources/"+ActivityName+".java";
+                                arrlist.add(ActivityName);
+                            }else if((!enabled.equals("") && enabled.equals("true")) || (!enabled1.equals("") && enabled1.equals("true"))){
+                                if(ActivityName.startsWith(".")){
+                                    ActivityName = ActivityName.substring(1);
+                                    ActivityName = id_app+"."+ActivityName;
+                                }
+                                ActivityName = ActivityName.replace(".", "/");
+                                ActivityName = "/sources/"+ActivityName+".java";
+                                arrlist.add(ActivityName);
+                            }else if(!permission.equals("") || !permission1.equals("")) {
+                                if(ActivityName.startsWith(".")){
+                                    ActivityName = ActivityName.substring(1);
+                                    ActivityName = id_app+"."+ActivityName;
+                                }
+                                ActivityName = ActivityName.replace(".", "/");
+                                ActivityName = "/sources/" + ActivityName + ".java";
+                                arrlist.add(ActivityName);
+                            }else if((!exported.equals("") && exported.equals("false")) || !exported1.equals("") && exported1.equals("false")){
+                            }else{
+                            }
                         }
 
-                        //
-                        //                                            if (!permission.toString().equals("") && !permission.toString().matches(".*permission.*")) {
-                        //                                                ActivityName = ActivityName.replace(".", "/");
-                        //                                                ActivityName = "/sources/" + ActivityName + ".java";
-                        //                                                arrlist.add(ActivityName);
-                        //                                            }
                     }
-//                    if(exported.equals("true")){
-//                        if(!permission.toString().matches(".*permission.*")){
-//                            if(!enabled.equals("false")){
-//                                if(!arrlist.contains(ActivityName)){
-//                                    arrlist.add(ActivityName);
-//                                }
-//                            }
-//                        }
-//
-//                    }else{
-////                        System.out.println("3" +ActivityName);
-//                    }
-//                    if(!arrlist.contains(ActivityName)) {
-//                        if (!permission.toString().equals("") && !permission.toString().matches(".*permission.*")) {
-//                            ActivityName = ActivityName.replace(".", "/");
-//                            ActivityName = "/sources/" + ActivityName + ".java";
-//                            arrlist.add(ActivityName);
-//                        }
-//                    }
                 }
             }
 
@@ -230,7 +167,6 @@ public class ReadManifest {
         } catch (Exception e) {
             e.printStackTrace();
         }
-//        System.out.println(arrlist.size());
         return arrlist;
 
     }

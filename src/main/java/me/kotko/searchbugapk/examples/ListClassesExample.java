@@ -8,6 +8,7 @@ import com.github.javaparser.ast.expr.*;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
 import com.google.common.base.Strings;
 import me.kotko.searchbugapk.support.DirExplorer;
+import me.kotko.searchbugapk.support.SearchBug;
 //import sun.tools.java.ClassDeclaration;
 
 import java.io.*;
@@ -21,7 +22,7 @@ public class ListClassesExample {
 
 
         System.out.println("APP ID: "+ id_app);
-        String ManifestApp = "/Users/kot0x1/Documents/hackerone/sources/"+id_app+"/resources/AndroidManifest.xml";
+        String ManifestApp = "/Users/"+SearchBug.USERNAME+"/Documents/hackerone/sources/"+id_app+"/resources/AndroidManifest.xml";
         System.out.println("Manifest: "+ ManifestApp);
         System.out.println();
 
@@ -313,7 +314,7 @@ public class ListClassesExample {
 //        File projectDir = new File("/Users/kot0x1/Documents/hackerone/sources/com.zhiliaoapp.musically");
 //        File projectDir = new File("/Users/kot0x1/Documents/hackerone/sources/com.leo.appmaster/sources/com/leo/appmaster/sdk/push/p271ui/");
 //        File projectDir = new File("/Users/kot0x1/Documents/hackerone/sources/com.cleanmaster.security/sources/com/smgame/");
-        String AppsDir = "/Users/kot0x1/Documents/hackerone/sources/";
+        String AppsDir = "/Users/"+ SearchBug.USERNAME+"/Documents/hackerone/sources/";
 //        listClasses(projectDir);
 
         String runs = "12";

@@ -28,7 +28,7 @@ public class SearchWebviewBug {
         this.CallMethods.add("getString");
 
         this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
-        this.AcceptFields = "text|json|data|host|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src";
+        this.AcceptFields = "back|text|json|data|host|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src";
     }
 
     public SearchWebviewBug(File projectDir, String id_app, ArrayList ActivityList){

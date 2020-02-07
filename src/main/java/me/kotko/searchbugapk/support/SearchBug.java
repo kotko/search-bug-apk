@@ -1,5 +1,7 @@
 package me.kotko.searchbugapk.support;
 
+import me.kotko.searchbugapk.searchscripts.SearchActionBug;
+import me.kotko.searchbugapk.searchscripts.SearchBroadcastBug;
 import me.kotko.searchbugapk.searchscripts.SearchOtherBug;
 import me.kotko.searchbugapk.support.ReadManifest;
 import me.kotko.searchbugapk.searchscripts.SearchWebviewBug;
@@ -10,6 +12,9 @@ import java.util.Arrays;
 import java.util.HashMap;
 
 public class SearchBug {
+    public static String USERNAME = "kot0x1";
+
+
     ArrayList<String> arrlist = new ArrayList<String>();
     public String ManifestFile, id_app, Sources;
 
@@ -24,7 +29,7 @@ public class SearchBug {
 
 
         if(runs.equals("1")){
-            arrlist.add("com.ubercab.eats");
+            arrlist.add("com.medable.axon.flask");
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){
@@ -51,11 +56,15 @@ public class SearchBug {
     public static void Search(File projectDir, String id_app) {
 
         String ManifestFile = projectDir+"/resources/AndroidManifest.xml";
-        ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app);
+        ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app, false);
 
 
         SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
         SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
+
+        ArrayList ActivityListAll = ReadManifest.main(ManifestFile, id_app, true);
+
+        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
 
 //        System.out.println(SearchOther);
 
