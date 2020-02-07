@@ -25,11 +25,11 @@ public class SearchBug {
     public SearchBug(HashMap<String, String> params){
         this.Sources = params.get("sources");
 
-        String runs = "12";
+        String runs = "1";
 
 
         if(runs.equals("1")){
-            arrlist.add("com.medable.axon.flask");
+            arrlist.add("com.cmcm.locker");
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){

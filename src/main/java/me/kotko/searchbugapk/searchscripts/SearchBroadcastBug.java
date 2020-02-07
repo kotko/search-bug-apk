@@ -69,12 +69,12 @@ public class SearchBroadcastBug {
 
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
             try {
-                if(ActivityList.contains(path)) {
+//                if(ActivityList.contains(path)) {
 
                     try {
                         new VoidVisitorAdapter<Object>() {
                             @Override
-                            public void visit(ObjectCreationExpr n, Object arg) {
+                            public void visit(MethodCallExpr n, Object arg) {
                                 super.visit(n, arg);
                                 Pattern p = Pattern.compile(".*new Intent\\(\"(.*)\"\\)");
                                 Matcher m = p.matcher(n.toString());
@@ -139,7 +139,7 @@ public class SearchBroadcastBug {
 
 
 
-                }
+//                }
             }catch (NullPointerException e){
 
             }

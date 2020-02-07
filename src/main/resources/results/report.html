@@ -1,6 +1,90 @@
-APP ID: ru.ok.android
-============================================
-/sources/com/facebook/CustomTabActivity.java >>> getIntent().getDataString()
-Found potential vulnalabrity (Activity exported) >> com.facebook.CustomTabActivity
-############################################
+APP ID: com.cmcm.locker
+===========================================================
+/sources/com/cleanmaster/ui/cover/NotificationActivity.java >>> getIntent().getStringExtra(MoPubBrowser.DESTINATION_URL_KEY)
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.NotificationActivity
+###########################################################
+
+APP ID: com.cmcm.locker
+========================================================================
+/sources/com/cleanmaster/settings/drawer/theme/ThemePreviewActivity.java >>> intent.getStringExtra("extra_image_url")
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.drawer.theme.ThemePreviewActivity
+########################################################################
+
+APP ID: com.cmcm.locker
+=============================================================
+/sources/com/cleanmaster/settings/UserAvatarClipActivity.java >>> intent.getStringExtra(HistoryWallpaperDAO.COL_SAVE_PATH)
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.UserAvatarClipActivity
+#############################################################
+
+APP ID: com.cmcm.locker
+===========================================================
+/sources/com/cleanmaster/ui/cover/AppLockOAuthActivity.java >>> AppLockOAuthActivity.this.f6038b.loadUrl(" https://applock.cmcm.com/reset/password?email=" + ac.a().r() + "&cid=" + AppLockUtil.CML_PKG + "&rd=" + new Random().nextInt(9999) + "&l=" + Locale.getDefault().toString())
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.AppLockOAuthActivity
+###########################################################
+
+APP ID: com.cmcm.locker
+===========================================================
+/sources/com/cleanmaster/ui/cover/AppLockOAuthActivity.java >>> this.f6038b.loadUrl("https://applock.cmcm.com/reset/password?email=" + ac.a().r() + "&cid=" + MoSecurityApplication.d().getPackageName() + "&rd=" + new Random().nextInt(9999) + "&l=" + locale.toString())
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.AppLockOAuthActivity
+###########################################################
+
+APP ID: com.cmcm.locker
+====================================================================================
+/sources/com/cleanmaster/ui/cover/wallpaper/preview/WallpaperNewPreviewActivity.java >>> getIntent().getParcelableExtra("extra_messenger")
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.wallpaper.preview.WallpaperNewPreviewActivity
+####################################################################################
+
+APP ID: com.cmcm.locker
+========================================================================
+/sources/com/cleanmaster/settings/drawer/theme/ThemePreviewActivity.java >>> intent.getExtras()
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.drawer.theme.ThemePreviewActivity
+########################################################################
+
+APP ID: com.cmcm.locker
+========================================================================
+/sources/com/cleanmaster/settings/drawer/theme/ThemePreviewActivity.java >>> intent.getParcelableExtra("extra_theme")
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.drawer.theme.ThemePreviewActivity
+########################################################################
+
+APP ID: com.cmcm.locker
+====================================================================
+/sources/com/cleanmaster/settings/drawer/SettingsDrawerActivity.java >>> getIntent().getExtras()
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.drawer.SettingsDrawerActivity
+####################################################################
+
+APP ID: com.cmcm.locker
+=======================================================================
+/sources/com/cleanmaster/settings/KCheckPasswordNextIntentActivity.java >>> intent.getParcelableExtra("next_intent")
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.KCheckPasswordNextIntentActivity
+#######################################################################
+
+APP ID: com.cmcm.locker
+=============================================================
+/sources/com/cleanmaster/settings/UserAvatarClipActivity.java >>> intent.getParcelableExtra("user_bitmap_uri")
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.UserAvatarClipActivity
+#############################################################
+
+APP ID: com.cmcm.locker
+=================================================================
+/sources/com/cleanmaster/theme/RecommendThemePreviewActivity.java >>> intent.getParcelableExtra("key_theme")
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.theme.RecommendThemePreviewActivity
+#################################################################
+
+APP ID: com.cmcm.locker
+====================================================================================
+/sources/com/cleanmaster/ui/cover/wallpaper/preview/WallpaperNewPreviewActivity.java >>> new Intent is: com.cmcm.locker:ACTION_WALLPAPER_CHANGE
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.wallpaper.preview.WallpaperNewPreviewActivity
+####################################################################################
+
+APP ID: com.cmcm.locker
+===========================================================
+/sources/com/cleanmaster/settings/KPaswordTypeActivity.java >>> setAction is: set_foreground_as_password_set
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.KPaswordTypeActivity
+###########################################################
+
+APP ID: com.cmcm.locker
+=======================================================================
+/sources/com/cleanmaster/settings/KCheckPasswordNextIntentActivity.java >>> new Intent is: Need_Finish_FingerTrickActivity
+Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.KCheckPasswordNextIntentActivity
+#######################################################################
 
