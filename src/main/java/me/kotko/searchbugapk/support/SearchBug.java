@@ -25,7 +25,7 @@ public class SearchBug {
     public SearchBug(HashMap<String, String> params){
         this.Sources = params.get("sources");
 
-        String runs = "1";
+        String runs = "12";
 
 
         if(runs.equals("1")){

@@ -1,426 +1,606 @@
-APP ID: com.cmcm.locker
-===========================================================
-/sources/com/cleanmaster/ui/cover/NotificationActivity.java >>> getIntent().getStringExtra(MoPubBrowser.DESTINATION_URL_KEY)
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.NotificationActivity
-###########################################################
-
-APP ID: com.cmcm.locker
-========================================================================
-/sources/com/cleanmaster/settings/drawer/theme/ThemePreviewActivity.java >>> intent.getStringExtra("extra_image_url")
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.drawer.theme.ThemePreviewActivity
-########################################################################
-
-APP ID: com.cmcm.locker
-=============================================================
-/sources/com/cleanmaster/settings/UserAvatarClipActivity.java >>> intent.getStringExtra(HistoryWallpaperDAO.COL_SAVE_PATH)
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.UserAvatarClipActivity
-#############################################################
-
-APP ID: com.cmcm.locker
-===========================================================
-/sources/com/cleanmaster/ui/cover/AppLockOAuthActivity.java >>> AppLockOAuthActivity.this.f6038b.loadUrl(" https://applock.cmcm.com/reset/password?email=" + ac.a().r() + "&cid=" + AppLockUtil.CML_PKG + "&rd=" + new Random().nextInt(9999) + "&l=" + Locale.getDefault().toString())
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.AppLockOAuthActivity
-###########################################################
-
-APP ID: com.cmcm.locker
-===========================================================
-/sources/com/cleanmaster/ui/cover/AppLockOAuthActivity.java >>> this.f6038b.loadUrl("https://applock.cmcm.com/reset/password?email=" + ac.a().r() + "&cid=" + MoSecurityApplication.d().getPackageName() + "&rd=" + new Random().nextInt(9999) + "&l=" + locale.toString())
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.AppLockOAuthActivity
-###########################################################
-
-APP ID: com.cmcm.locker
-====================================================================================
-/sources/com/cleanmaster/ui/cover/wallpaper/preview/WallpaperNewPreviewActivity.java >>> getIntent().getParcelableExtra("extra_messenger")
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.wallpaper.preview.WallpaperNewPreviewActivity
-####################################################################################
-
-APP ID: com.cmcm.locker
-========================================================================
-/sources/com/cleanmaster/settings/drawer/theme/ThemePreviewActivity.java >>> intent.getExtras()
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.drawer.theme.ThemePreviewActivity
-########################################################################
-
-APP ID: com.cmcm.locker
-========================================================================
-/sources/com/cleanmaster/settings/drawer/theme/ThemePreviewActivity.java >>> intent.getParcelableExtra("extra_theme")
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.drawer.theme.ThemePreviewActivity
-########################################################################
-
-APP ID: com.cmcm.locker
-====================================================================
-/sources/com/cleanmaster/settings/drawer/SettingsDrawerActivity.java >>> getIntent().getExtras()
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.drawer.SettingsDrawerActivity
-####################################################################
-
-APP ID: com.cmcm.locker
-=======================================================================
-/sources/com/cleanmaster/settings/KCheckPasswordNextIntentActivity.java >>> intent.getParcelableExtra("next_intent")
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.KCheckPasswordNextIntentActivity
-#######################################################################
-
-APP ID: com.cmcm.locker
-=============================================================
-/sources/com/cleanmaster/settings/UserAvatarClipActivity.java >>> intent.getParcelableExtra("user_bitmap_uri")
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.UserAvatarClipActivity
-#############################################################
-
-APP ID: com.cmcm.locker
-=================================================================
-/sources/com/cleanmaster/theme/RecommendThemePreviewActivity.java >>> intent.getParcelableExtra("key_theme")
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.theme.RecommendThemePreviewActivity
-#################################################################
-
-APP ID: com.cmcm.locker
-=============================
-/sources/com/deskbox/e/a.java >>> new Intent is: android.media.action.STILL_IMAGE_CAMERA
-Found potential vulnalabrity (Activity exported) >> com.deskbox.e.a
-#############################
-
-APP ID: com.cmcm.locker
-=============================
-/sources/com/deskbox/e/a.java >>> new Intent is: android.media.action.STILL_IMAGE_CAMERA_SECURE
-Found potential vulnalabrity (Activity exported) >> com.deskbox.e.a
-#############################
-
-APP ID: com.cmcm.locker
-==============================================================
-/sources/com/google/android/gms/ads/internal/purchase/zzi.java >>> new Intent is: com.android.vending.billing.InAppBillingService.BIND
-Found potential vulnalabrity (Activity exported) >> com.google.android.gms.ads.internal.purchase.zzi
-##############################################################
-
-APP ID: com.cmcm.locker
-================================================
-/sources/com/google/android/gms/internal/uk.java >>> new Intent is: android.intent.action.SEND").setType("text/plain
-Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.uk
-################################################
-
-APP ID: com.cmcm.locker
-================================================
-/sources/com/google/android/gms/internal/uk.java >>> new Intent is: android.intent.action.SEND").setType("text/plain").putExtra("android.intent.extra.TEXT", d2), "Share via
-Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.uk
-################################################
-
-APP ID: com.cmcm.locker
-================================================
-/sources/com/google/android/gms/internal/ju.java >>> new Intent is: android.intent.action.INSERT").setType("vnd.android.cursor.dir/event
-Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.ju
-################################################
-
-APP ID: com.cmcm.locker
-==========================================================
-/sources/com/cmcm/cmlocker/business/cube/CubeReceiver.java >>> new Intent is: action_cube_cloud_update
-Found potential vulnalabrity (Activity exported) >> com.cmcm.cmlocker.business.cube.CubeReceiver
-##########################################################
-
-APP ID: com.cmcm.locker
-======================================
-/sources/com/locker/powersave/a/a.java >>> new Intent is: android.settings.ACCESSIBILITY_SETTINGS
-Found potential vulnalabrity (Activity exported) >> com.locker.powersave.a.a
-######################################
-
-APP ID: com.cmcm.locker
-==============================
-/sources/com/appsflyer/af.java >>> new Intent is: com.google.android.c2dm.intent.RECEIVE", (Uri) null, context, Class.forName("com.google.android.gms.gcm.GcmReceiver
-Found potential vulnalabrity (Activity exported) >> com.appsflyer.af
-##############################
-
-APP ID: com.cmcm.locker
-============================================================
-/sources/com/appsflyer/MultipleInstallBroadcastReceiver.java >>> new Intent is: com.android.vending.INSTALL_REFERRER
-Found potential vulnalabrity (Activity exported) >> com.appsflyer.MultipleInstallBroadcastReceiver
-############################################################
-
-APP ID: com.cmcm.locker
-==========================================================================
-/sources/com/cleanmaster/ui/onekeyfixpermissions/OneKeyRepairActivity.java >>> new Intent is: android.settings.ACCESSIBILITY_SETTINGS
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.onekeyfixpermissions.OneKeyRepairActivity
-##########################################################################
-
-APP ID: com.cmcm.locker
-======================================================
-/sources/com/cleanmaster/ui/cover/KSysPwdActivity.java >>> new Intent is: com.cmcm.cmlocker.fingerprint_unlock__action
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.KSysPwdActivity
-######################################################
-
-APP ID: com.cmcm.locker
-=============================================================
-/sources/com/cleanmaster/ui/cover/widget/KWidgetProvider.java >>> new Intent is: com.locker.action.widget.click
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.widget.KWidgetProvider
-#############################################################
-
-APP ID: com.cmcm.locker
-====================================================
-/sources/com/cleanmaster/ui/cover/LockerService.java >>> new Intent is: android.intent.action.CLOSE_SYSTEM_DIALOGS
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.LockerService
-####################################################
-
-APP ID: com.cmcm.locker
-================================================
-/sources/com/cleanmaster/ui/cover/toolbox/e.java >>> new Intent is: android.intent.action.CALL_BUTTON
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.toolbox.e
-################################################
-
-APP ID: com.cmcm.locker
-========================================
-/sources/com/cleanmaster/ui/cover/k.java >>> new Intent is: android.media.action.STILL_IMAGE_CAMERA
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.k
-########################################
-
-APP ID: com.cmcm.locker
-==================================================
-/sources/com/cleanmaster/ui/cover/wallpaper/g.java >>> new Intent is: com.cmcm.locker:ACTION_WALLPAPER_CHANGE
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.wallpaper.g
-##################################################
-
-APP ID: com.cmcm.locker
-=================================================================================
-/sources/com/cleanmaster/ui/cover/wallpaper/preview/WallPaperPreviewActivity.java >>> new Intent is: com.cmcm.locker:ACTION_WALLPAPER_CHANGE
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.ui.cover.wallpaper.preview.WallPaperPreviewActivity
-#################################################################################
-
-APP ID: com.cmcm.locker
-===================================================================================
-/sources/com/cleanmaster/settings/drawer/setting/DrawerMoreFuncSettingFragment.java >>> new Intent is: action_navigation_refresh
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.drawer.setting.DrawerMoreFuncSettingFragment
-###################################################################################
-
-APP ID: com.cmcm.locker
-===========================================================
-/sources/com/cleanmaster/settings/KPaswordTypeActivity.java >>> setAction is: set_foreground_as_password_set
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.KPaswordTypeActivity
-###########################################################
-
-APP ID: com.cmcm.locker
-==========================================================
-/sources/com/cleanmaster/settings/MoreSettingFragment.java >>> new Intent is: action_navigation_refresh
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.MoreSettingFragment
-##########################################################
-
-APP ID: com.cmcm.locker
-=======================================================================
-/sources/com/cleanmaster/settings/KCheckPasswordNextIntentActivity.java >>> new Intent is: Need_Finish_FingerTrickActivity
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.settings.KCheckPasswordNextIntentActivity
-#######################################################################
-
-APP ID: com.cmcm.locker
-=========================================
-/sources/com/cleanmaster/popwindow/e.java >>> new Intent is: android.settings.ACCESSIBILITY_SETTINGS
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.popwindow.e
-#########################################
-
-APP ID: com.cmcm.locker
-=========================================================
-/sources/com/cleanmaster/popwindow/PinWheelPopWindow.java >>> new Intent is: com.cmcm.locker:ACTION_WALLPAPER_CHANGE
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.popwindow.PinWheelPopWindow
-#########################################################
-
-APP ID: com.cmcm.locker
-=========================================
-/sources/com/cleanmaster/popwindow/i.java >>> new Intent is: android.settings.ACCESSIBILITY_SETTINGS
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.popwindow.i
-#########################################
-
-APP ID: com.cmcm.locker
-====================================
-/sources/com/cleanmaster/util/b.java >>> new Intent is: android.settings.ACCESSIBILITY_SETTINGS
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.util.b
-####################################
-
-APP ID: com.cmcm.locker
-=====================================
-/sources/com/cleanmaster/util/as.java >>> new Intent is: android.intent.action.MAIN").addCategory("android.intent.category.HOME
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.util.as
-#####################################
-
-APP ID: com.cmcm.locker
-=====================================
-/sources/com/cleanmaster/util/bf.java >>> new Intent is: com.ijinshan.cleaner.receiver.MainProcessReceiver.Action_exit
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.util.bf
-#####################################
-
-APP ID: com.cmcm.locker
-=====================================
-/sources/com/cleanmaster/util/az.java >>> new Intent is: android.settings.USAGE_ACCESS_SETTINGS
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.util.az
-#####################################
-
-APP ID: com.cmcm.locker
-===========================================
-/sources/com/cleanmaster/boost/c/d/c/a.java >>> new Intent is: com.google.android.c2dm.intent.RECEIVE
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.boost.c.d.c.a
-###########################################
-
-APP ID: com.cmcm.locker
-=============================================
-/sources/com/cleanmaster/antitheft/gcm/c.java >>> new Intent is: gcm_delete_dev
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.antitheft.gcm.c
-#############################################
-
-APP ID: com.cmcm.locker
-=============================================
-/sources/com/cleanmaster/antitheft/gcm/j.java >>> new Intent is: gcm_regist_cancel_not
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.antitheft.gcm.j
-#############################################
-
-APP ID: com.cmcm.locker
-=============================================
-/sources/com/cleanmaster/antitheft/gcm/j.java >>> new Intent is: gcm_regist_suc
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.antitheft.gcm.j
-#############################################
-
-APP ID: com.cmcm.locker
-=============================================
-/sources/com/cleanmaster/antitheft/gcm/j.java >>> new Intent is: gcm_regist_fail
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.antitheft.gcm.j
-#############################################
-
-APP ID: com.cmcm.locker
-=============================================
-/sources/com/cleanmaster/antitheft/gcm/a.java >>> new Intent is: gcm_regist_fail
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.antitheft.gcm.a
-#############################################
-
-APP ID: com.cmcm.locker
-======================================
-/sources/com/cleanmaster/mutual/g.java >>> new Intent is: com.charingsaver.state.action
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.mutual.g
-######################################
-
-APP ID: com.cmcm.locker
-========================================
-/sources/com/cleanmaster/provider/b.java >>> new Intent is: com.cmcm.intent.action.LOCKER_ACTIVE
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.provider.b
-########################################
-
-APP ID: com.cmcm.locker
-================================================
-/sources/com/cleanmaster/function/boost/c/d.java >>> new Intent is: android.settings.USAGE_ACCESS_SETTINGS
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.function.boost.c.d
-################################################
-
-APP ID: com.cmcm.locker
-===============================================================
-/sources/com/cleanmaster/receiver/AppInstallRemoveReceiver.java >>> new Intent is: com.cmcm.locker.action.destroy.recommend
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.receiver.AppInstallRemoveReceiver
-###############################################################
-
-APP ID: com.cmcm.locker
-=========================================
-/sources/com/cleanmaster/wallpaper/d.java >>> new Intent is: com.cmcm.locker:ACTION_WALLPAPER_CHANGE
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.wallpaper.d
-#########################################
-
-APP ID: com.cmcm.locker
-========================================================
-/sources/com/cleanmaster/cloudconfig/msgcloudrule/h.java >>> new Intent is: action_refresh_white_lists
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.cloudconfig.msgcloudrule.h
-########################################################
-
-APP ID: com.cmcm.locker
+APP ID: com.outfit7.tomlovesangelafree
 =================================================
-/sources/com/cleanmaster/notificationclean/a.java >>> new Intent is: clean_notification_action
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.notificationclean.a
+/sources/com/outfit7/tomlovesangelafree/Main.java >>> getIntent().getExtras()
+Found potential vulnalabrity (Activity exported) >> com.outfit7.tomlovesangelafree.Main
 #################################################
 
-APP ID: com.cmcm.locker
-================================================================
-/sources/com/cleanmaster/service/NotifyAccessibilityService.java >>> new Intent is: com.cmcm.cmlocker.finger.failed.toast
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.service.NotifyAccessibilityService
-################################################################
+APP ID: com.outfit7.tomlovesangelafree
+=================================================
+/sources/com/outfit7/tomlovesangelafree/Main.java >>> activityResult.getData()
+Found potential vulnalabrity (Activity exported) >> com.outfit7.tomlovesangelafree.Main
+#################################################
 
-APP ID: com.cmcm.locker
-================================================================
-/sources/com/cleanmaster/service/NotifyAccessibilityService.java >>> new Intent is: action_desk_toolbox_refresh
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.service.NotifyAccessibilityService
-################################################################
+APP ID: com.outfit7.tomlovesangelafree
+======================================================================
+/sources/com/smaato/soma/bannerutilities/RedirectingWebViewClient.java >>> new Intent is: android.intent.action.VIEW", Uri.parse(flags.getStringExtra("browser_fallback_url
+Found potential vulnalabrity (Activity exported) >> com.smaato.soma.bannerutilities.RedirectingWebViewClient
+######################################################################
 
-APP ID: com.cmcm.locker
-=========================================
-/sources/com/cleanmaster/service/a/a.java >>> new Intent is: action_open_acc_app_switch
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.service.a.a
-#########################################
+APP ID: com.outfit7.tomlovesangelafree
+===============================
+/sources/com/google/obf/gp.java >>> new Intent is: android.intent.action.VIEW", Uri.parse("market://details?id=com.google.ads.interactivemedia.v3
+Found potential vulnalabrity (Activity exported) >> com.google.obf.gp
+###############################
 
-APP ID: com.cmcm.locker
-========================================================================
-/sources/com/cleanmaster/applocklib/ui/activity/FingerTrickActivity.java >>> new Intent is: Finger_Success_FingerTrickActivity
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.applocklib.ui.activity.FingerTrickActivity
-########################################################################
+APP ID: com.outfit7.tomlovesangelafree
+===================================================
+/sources/com/google/android/gms/internal/zzavx.java >>> new Intent is: com.google.android.gms.auth.api.credentials.PICKER").putExtra("com.google.android.gms.credentials.hintRequestVersion", 2).putExtra("com.google.android.gms.credentials.RequestType", "Hints
+Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.zzavx
+###################################################
 
-APP ID: com.cmcm.locker
-========================================================================
-/sources/com/cleanmaster/applocklib/ui/activity/FingerTrickActivity.java >>> new Intent is: Finger_Failed_FingerTrickActivity
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.applocklib.ui.activity.FingerTrickActivity
-########################################################################
-
-APP ID: com.cmcm.locker
-========================================================================
-/sources/com/cleanmaster/applocklib/ui/activity/FingerTrickActivity.java >>> new Intent is: Finger_Disable_FingerTrickActivity
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.applocklib.ui.activity.FingerTrickActivity
-########################################################################
-
-APP ID: com.cmcm.locker
-===========================================================================
-/sources/com/cleanmaster/applocklib/ui/lockscreen/ui/AppLockScreenView.java >>> new Intent is: Need_Finish_FingerTrickActivity
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.applocklib.ui.lockscreen.ui.AppLockScreenView
-###########################################################################
-
-APP ID: com.cmcm.locker
-===========================================================================
-/sources/com/cleanmaster/applocklib/ui/lockscreen/ui/AppLockScreenView.java >>> new Intent is: FINGER_PRINT_ENABLE
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.applocklib.ui.lockscreen.ui.AppLockScreenView
-###########################################################################
-
-APP ID: com.cmcm.locker
+APP ID: com.outfit7.tomlovesangelafree
 ==================================================
-/sources/com/cleanmaster/applocklib/ui/main/g.java >>> new Intent is: android.settings.USAGE_ACCESS_SETTINGS
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.applocklib.ui.main.g
+/sources/com/google/android/gms/internal/zzmt.java >>> new Intent is: android.intent.action.INSERT").setType("vnd.android.cursor.dir/event
+Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.zzmt
 ##################################################
 
-APP ID: com.cmcm.locker
+APP ID: com.outfit7.tomlovesangelafree
+===================================================
+/sources/com/google/android/gms/internal/zzaii.java >>> new Intent is: android.intent.action.SEND").setType("text/plain
+Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.zzaii
+###################################################
+
+APP ID: com.outfit7.tomlovesangelafree
+===================================================
+/sources/com/google/android/gms/internal/zzaii.java >>> new Intent is: android.intent.action.SEND").setType("text/plain").putExtra("android.intent.extra.TEXT", this.zzdbp), "Share via
+Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.zzaii
+###################################################
+
+APP ID: com.outfit7.tomlovesangelafree
+============================================
+/sources/com/facebook/ads/internal/k/ak.java >>> new Intent is: android.intent.action.VIEW", Uri.parse("http://play.google.com/store/apps/
+Found potential vulnalabrity (Activity exported) >> com.facebook.ads.internal.k.ak
+############################################
+
+APP ID: com.outfit7.tomlovesangelafree
+==================================================
+/sources/com/outfit7/talkingfriends/MainProxy.java >>> new Intent is: android.intent.action.MAIN").addCategory("android.intent.category.HOME
+Found potential vulnalabrity (Activity exported) >> com.outfit7.talkingfriends.MainProxy
+##################################################
+
+APP ID: com.outfit7.talkingben
+===========================================================
+/sources/com/mintegral/msdk/activity/MTGCommonActivity.java >>> getIntent().getStringExtra("intent_flag")
+Found potential vulnalabrity (Activity exported) >> com.mintegral.msdk.activity.MTGCommonActivity
+###########################################################
+
+APP ID: com.outfit7.talkingben
+===========================================================
+/sources/com/mintegral/msdk/activity/MTGCommonActivity.java >>> getIntent().getStringExtra("intent_jsonobject")
+Found potential vulnalabrity (Activity exported) >> com.mintegral.msdk.activity.MTGCommonActivity
+###########################################################
+
+APP ID: com.outfit7.talkingben
+===========================================================
+/sources/com/mintegral/msdk/activity/MTGCommonActivity.java >>> getIntent().getStringExtra("url")
+Found potential vulnalabrity (Activity exported) >> com.mintegral.msdk.activity.MTGCommonActivity
+###########################################################
+
+APP ID: com.outfit7.talkingben
 =======================================================
-/sources/com/cleanmaster/applocklib/core/service/b.java >>> new Intent is: poll_action_screen_off
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.applocklib.core.service.b
+/sources/io/presage/mraid/browser/ShortcutActivity.java >>> intent.getExtras()
+Found potential vulnalabrity (Activity exported) >> io.presage.mraid.browser.ShortcutActivity
 #######################################################
 
-APP ID: com.cmcm.locker
-==========================================================
-/sources/com/cleanmaster/applocklib/utils/AppLockUtil.java >>> new Intent is: android.settings.USAGE_ACCESS_SETTINGS
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.applocklib.utils.AppLockUtil
-##########################################################
+APP ID: com.outfit7.talkingben
+===========================================================
+/sources/com/mintegral/msdk/activity/MTGCommonActivity.java >>> browserView2.loadUrl(str)
+Found potential vulnalabrity (Activity exported) >> com.mintegral.msdk.activity.MTGCommonActivity
+###########################################################
 
-APP ID: com.cmcm.locker
-===============================================
-/sources/com/cleanmaster/applocklib/base/c.java >>> new Intent is: com.cleanmaster.applocklib.intent.receiver.ASUS_LAUNCHER
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.applocklib.base.c
-###############################################
+APP ID: com.outfit7.talkingben
+============================
+/sources/io/presage/PSD.java >>> new Intent is: io.presage.receiver.action.UPDATE_PROFIG
+Found potential vulnalabrity (Activity exported) >> io.presage.PSD
+############################
 
-APP ID: com.cmcm.locker
-===============================================
-/sources/com/cleanmaster/applocklib/base/a.java >>> new Intent is: com.cleanmaster.applocklib.intent.receiver.APPLOCK_ACTIVE
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.applocklib.base.a
-###############################################
-
-APP ID: com.cmcm.locker
-===============================================
-/sources/com/cleanmaster/applocklib/base/a.java >>> new Intent is: com.cleanmaster.applocklib.intent.provider.APPLOCK_ACTIVE
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.applocklib.base.a
-###############################################
-
-APP ID: com.cmcm.locker
+APP ID: com.outfit7.talkingben
 ====================================
-/sources/com/cleanmaster/base/s.java >>> new Intent is: android.settings.USAGE_ACCESS_SETTINGS
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.base.s
+/sources/io/presage/ChinGentsai.java >>> new Intent is: io.presage.receiver.action.UPDATE_PROFIG
+Found potential vulnalabrity (Activity exported) >> io.presage.ChinGentsai
 ####################################
 
-APP ID: com.cmcm.locker
-======================================
-/sources/com/cleanmaster/func/a/g.java >>> new Intent is: clean
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.func.a.g
-######################################
+APP ID: com.outfit7.talkingben
+===========================================
+/sources/io/presage/helper/ChinGentsai.java >>> new Intent is: io.presage.receiver.NetworkChangeReceiver.ONDESTROY
+Found potential vulnalabrity (Activity exported) >> io.presage.helper.ChinGentsai
+###########################################
 
-APP ID: com.cmcm.locker
-======================================
-/sources/com/cleanmaster/func/a/a.java >>> new Intent is: android.intent.action.MAIN").addCategory("android.intent.category.HOME
-Found potential vulnalabrity (Activity exported) >> com.cleanmaster.func.a.a
-######################################
+APP ID: com.outfit7.talkingben
+================================
+/sources/io/presage/Presage.java >>> new Intent is: io.presage.receiver.action.UPDATE_PROFIG
+Found potential vulnalabrity (Activity exported) >> io.presage.Presage
+################################
+
+APP ID: com.outfit7.talkingben
+======================================================
+/sources/tv/superawesome/sdk/publisher/SABannerAd.java >>> new Intent is: android.intent.action.VIEW", Uri.parse("https://ads.superawesome.tv/v2/safead
+Found potential vulnalabrity (Activity exported) >> tv.superawesome.sdk.publisher.SABannerAd
+######################################################
+
+APP ID: com.outfit7.talkingben
+=====================================================
+/sources/tv/superawesome/sdk/publisher/SAVideoAd.java >>> new Intent is: android.intent.action.VIEW", Uri.parse("https://ads.superawesome.tv/v2/safead
+Found potential vulnalabrity (Activity exported) >> tv.superawesome.sdk.publisher.SAVideoAd
+#####################################################
+
+APP ID: com.outfit7.talkingben
+=======================
+/sources/iqzone/gn.java >>> new Intent is: android.intent.action.SENDTO", Uri.fromParts("mailto", str2.split(":
+Found potential vulnalabrity (Activity exported) >> iqzone.gn
+#######################
+
+APP ID: com.outfit7.talkingben
+=======================
+/sources/iqzone/gp.java >>> new Intent is: android.intent.action.SENDTO", Uri.fromParts("mailto", str2.split(":
+Found potential vulnalabrity (Activity exported) >> iqzone.gp
+#######################
+
+APP ID: com.outfit7.talkingben
+====================================================================================
+/sources/o7/org/nexage/sourcekit/mraid/nativefeature/MRAIDNativeFeatureProvider.java >>> new Intent is: android.intent.action.INSERT").setType("vnd.android.cursor.item/event
+Found potential vulnalabrity (Activity exported) >> o7.org.nexage.sourcekit.mraid.nativefeature.MRAIDNativeFeatureProvider
+####################################################################################
+
+APP ID: com.outfit7.talkingben
+==============================================
+/sources/com/fyber/inneractive/sdk/util/c.java >>> new Intent is: android.intent.action.INSERT").setType("vnd.android.cursor.item/event
+Found potential vulnalabrity (Activity exported) >> com.fyber.inneractive.sdk.util.c
+##############################################
+
+APP ID: com.outfit7.talkingben
+===============================================
+/sources/com/fyber/inneractive/sdk/mraid/c.java >>> new Intent is: android.intent.action.INSERT").setType("vnd.android.cursor.item/event
+Found potential vulnalabrity (Activity exported) >> com.fyber.inneractive.sdk.mraid.c
+###############################################
+
+APP ID: com.outfit7.talkingben
+=================================
+/sources/com/adcolony/sdk/ar.java >>> new Intent is: android.intent.action.EDIT").setType("vnd.android.cursor.item/event
+Found potential vulnalabrity (Activity exported) >> com.adcolony.sdk.ar
+#################################
+
+APP ID: com.outfit7.talkingben
+=================================
+/sources/com/adcolony/sdk/ar.java >>> new Intent is: android.intent.action.SEND").setType("text/plain
+Found potential vulnalabrity (Activity exported) >> com.adcolony.sdk.ar
+#################################
+
+APP ID: com.outfit7.talkingben
+=======================================================
+/sources/com/google/android/gms/internal/ads/zzayb.java >>> new Intent is: android.intent.action.SEND").setType("text/plain
+Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.ads.zzayb
+#######################################################
+
+APP ID: com.outfit7.talkingben
+=======================================================
+/sources/com/google/android/gms/internal/ads/zzayb.java >>> new Intent is: android.intent.action.SEND").setType("text/plain").putExtra("android.intent.extra.TEXT", str), "Share via
+Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.ads.zzayb
+#######################################################
+
+APP ID: com.outfit7.talkingben
+=======================================================
+/sources/com/google/android/gms/internal/ads/zzacf.java >>> new Intent is: android.intent.action.INSERT").setType("vnd.android.cursor.dir/event
+Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.ads.zzacf
+#######################################################
+
+APP ID: com.outfit7.talkingben
+==============================================================
+/sources/com/google/android/gms/internal/measurement/zzcc.java >>> new Intent is: com.google.android.gms.analytics.ANALYTICS_DISPATCH").setComponent(new ComponentName(context, "com.google.android.gms.analytics.AnalyticsReceiver
+Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.measurement.zzcc
+##############################################################
+
+APP ID: com.outfit7.talkingben
+=======================================================================
+/sources/com/hyprmx/android/sdk/activity/HyprMXMraidViewController.java >>> new Intent is: android.intent.action.INSERT").setType("vnd.android.cursor.item/event
+Found potential vulnalabrity (Activity exported) >> com.hyprmx.android.sdk.activity.HyprMXMraidViewController
+#######################################################################
+
+APP ID: com.outfit7.talkingben
+======================================================================
+/sources/com/hyprmx/android/sdk/utility/MraidDeviceSupportHandler.java >>> new Intent is: android.intent.action.INSERT").setType("vnd.android.cursor.item/event
+Found potential vulnalabrity (Activity exported) >> com.hyprmx.android.sdk.utility.MraidDeviceSupportHandler
+######################################################################
+
+APP ID: com.outfit7.talkingben
+==================================================
+/sources/com/hyprmx/android/sdk/utility/Utils.java >>> new Intent is: android.intent.action.INSERT").setType("vnd.android.cursor.item/event
+Found potential vulnalabrity (Activity exported) >> com.hyprmx.android.sdk.utility.Utils
+##################################################
+
+APP ID: com.playappking.busrush
+============================================
+/sources/io/presage/p024case/GoroDaimon.java >>> new Intent is: io.presage.receiver.action.UPDATE_PROFIG
+Found potential vulnalabrity (Activity exported) >> io.presage.p024case.GoroDaimon
+############################################
+
+APP ID: com.playappking.busrush
+======================================================
+/sources/com/startapp/android/publish/ads/video/h.java >>> new Intent is: com.startapp.android.ShowDisplayBroadcastListener
+Found potential vulnalabrity (Activity exported) >> com.startapp.android.publish.ads.video.h
+######################################################
+
+APP ID: com.playappking.busrush
+=======================================================
+/sources/com/startapp/android/publish/ads/splash/c.java >>> new Intent is: com.startapp.android.splashHidden
+Found potential vulnalabrity (Activity exported) >> com.startapp.android.publish.ads.splash.c
+#######################################################
+
+APP ID: com.playappking.busrush
+==================================================
+/sources/com/startapp/android/publish/ads/a/b.java >>> new Intent is: com.startapp.android.HideDisplayBroadcastListener
+Found potential vulnalabrity (Activity exported) >> com.startapp.android.publish.ads.a.b
+##################################################
+
+APP ID: com.playappking.busrush
+==================================================
+/sources/com/startapp/android/publish/ads/a/c.java >>> new Intent is: com.startapp.android.OnClickCallback
+Found potential vulnalabrity (Activity exported) >> com.startapp.android.publish.ads.a.c
+##################################################
+
+APP ID: com.playappking.busrush
+==================================================
+/sources/com/startapp/android/publish/ads/a/c.java >>> new Intent is: com.startapp.android.OnVideoCompleted
+Found potential vulnalabrity (Activity exported) >> com.startapp.android.publish.ads.a.c
+##################################################
+
+APP ID: com.playappking.busrush
+====================================================================
+/sources/com/startapp/android/publish/ads/list3d/List3DActivity.java >>> new Intent is: com.startapp.android.HideDisplayBroadcastListener
+Found potential vulnalabrity (Activity exported) >> com.startapp.android.publish.ads.list3d.List3DActivity
+####################################################################
+
+APP ID: com.playappking.busrush
+====================================================================
+/sources/com/startapp/android/publish/ads/list3d/List3DActivity.java >>> new Intent is: com.startapp.android.ShowDisplayBroadcastListener
+Found potential vulnalabrity (Activity exported) >> com.startapp.android.publish.ads.list3d.List3DActivity
+####################################################################
+
+APP ID: com.playappking.busrush
+======================================================
+/sources/com/startapp/android/publish/adsCommon/c.java >>> new Intent is: com.startapp.android.OnClickCallback
+Found potential vulnalabrity (Activity exported) >> com.startapp.android.publish.adsCommon.c
+######################################################
+
+APP ID: com.playappking.busrush
+===============================================================
+/sources/com/startapp/android/publish/adsCommon/StartAppAd.java >>> new Intent is: com.startapp.android.CloseAdActivity
+Found potential vulnalabrity (Activity exported) >> com.startapp.android.publish.adsCommon.StartAppAd
+###############################################################
+
+APP ID: com.playappking.busrush
+===============================================================================
+/sources/com/startapp/android/publish/adsCommon/activities/OverlayActivity.java >>> new Intent is: com.startapp.android.ShowDisplayBroadcastListener
+Found potential vulnalabrity (Activity exported) >> com.startapp.android.publish.adsCommon.activities.OverlayActivity
+###############################################################################
+
+APP ID: com.playappking.busrush
+=======================================================
+/sources/com/google/android/gms/internal/ads/zzace.java >>> new Intent is: android.intent.action.INSERT").setType("vnd.android.cursor.dir/event
+Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.ads.zzace
+#######################################################
+
+APP ID: com.playappking.busrush
+=======================================================
+/sources/com/google/android/gms/internal/ads/zzayc.java >>> new Intent is: android.intent.action.SEND").setType("text/plain
+Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.ads.zzayc
+#######################################################
+
+APP ID: com.playappking.busrush
+=======================================================
+/sources/com/google/android/gms/internal/ads/zzayc.java >>> new Intent is: android.intent.action.SEND").setType("text/plain").putExtra("android.intent.extra.TEXT", str), "Share via
+Found potential vulnalabrity (Activity exported) >> com.google.android.gms.internal.ads.zzayc
+#######################################################
+
+APP ID: com.playappking.busrush
+==========================================
+/sources/com/facebook/ads/internal/lw.java >>> new Intent is: android.intent.action.VIEW", Uri.parse("http://play.google.com/store/apps/
+Found potential vulnalabrity (Activity exported) >> com.facebook.ads.internal.lw
+##########################################
+
+APP ID: com.playappking.busrush
+========================================
+/sources/com/appodeal/ads/utils/c/h.java >>> new Intent is: android.intent.action.VIEW", Uri.parse("https://www.appodeal.com/sdk_opt_out
+Found potential vulnalabrity (Activity exported) >> com.appodeal.ads.utils.c.h
+########################################
+
+APP ID: com.paypal.android.p2pmobile
+======================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/SinglePaymentNativeActivity.java >>> bundle.getString("client_metadata_id")
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.SinglePaymentNativeActivity
+######################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+==============================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/SinglePaymentNativeCheckoutActivity.java >>> parse.getQueryParameter(UriChallenge.UriChallengePropertySet.KEY_UriChallenge_partialOrFullToken)
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.SinglePaymentNativeCheckoutActivity
+##############################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+==============================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/SinglePaymentNativeCheckoutActivity.java >>> bundle.getString("webURL")
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.SinglePaymentNativeCheckoutActivity
+##############################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+==============================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/SinglePaymentNativeCheckoutActivity.java >>> bundle.getString("client_metadata_id")
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.SinglePaymentNativeCheckoutActivity
+##############################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/FuturePaymentActivity.java >>> bundle.getString("client_metadata_id")
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.FuturePaymentActivity
+################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/FuturePaymentActivity.java >>> intent.getExtras().getString("consent_challenge_result_data")
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.FuturePaymentActivity
+################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/SinglePaymentWebActivity.java >>> generateNonceAndSignature.get(UserPreviewAuthChallenge.KEY_SecurityOperation_key_signature)
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.SinglePaymentWebActivity
+###################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/SinglePaymentWebActivity.java >>> bundle.getString(UriChallenge.UriChallengePropertySet.KEY_UriChallenge_partialOrFullToken)
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.SinglePaymentWebActivity
+###################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=================================================================
+/sources/com/paypal/android/p2pmobile/qrcode/QrcHostActivity.java >>> qrcHostActivity.getString(hq7.qrcode_deep_link_url_scheme)
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.qrcode.QrcHostActivity
+#################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=======================================================================================
+/sources/com/paypal/android/p2pmobile/common/activities/PayRequestDeepLinkActivity.java >>> pathSegments.get(pathSegments.size() - 1)
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.common.activities.PayRequestDeepLinkActivity
+#######################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=======================================================================================
+/sources/com/paypal/android/p2pmobile/common/activities/PayRequestDeepLinkActivity.java >>> pathSegments.get(pathSegments.size() - 2)
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.common.activities.PayRequestDeepLinkActivity
+#######################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===========================================================================================
+/sources/com/paypal/android/p2pmobile/p2p/common/activities/PayRequestDeepLinkActivity.java >>> pathSegments.get(pathSegments.size() - 1)
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.p2p.common.activities.PayRequestDeepLinkActivity
+###########################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===========================================================================================
+/sources/com/paypal/android/p2pmobile/p2p/common/activities/PayRequestDeepLinkActivity.java >>> pathSegments.get(pathSegments.size() - 2)
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.p2p.common.activities.PayRequestDeepLinkActivity
+###########################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===========================================================================
+/sources/com/noknok/android/client/appsdk/commlib/IntentHelperActivity.java >>> extras.getString("UAFIntentType")
+Found potential vulnalabrity (Activity exported) >> com.noknok.android.client.appsdk.commlib.IntentHelperActivity
+###########################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===========================================================================
+/sources/com/noknok/android/client/appsdk/commlib/IntentHelperActivity.java >>> extras.getString("discoveryData")
+Found potential vulnalabrity (Activity exported) >> com.noknok.android.client.appsdk.commlib.IntentHelperActivity
+###########################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===========================================================================
+/sources/com/noknok/android/client/appsdk/commlib/IntentHelperActivity.java >>> intent.getStringExtra("UAFIntentType")
+Found potential vulnalabrity (Activity exported) >> com.noknok.android.client.appsdk.commlib.IntentHelperActivity
+###########################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=======================================================================
+/sources/com/google/firebase/auth/internal/FederatedSignInActivity.java >>> getIntent().getExtras()
+Found potential vulnalabrity (Activity exported) >> com.google.firebase.auth.internal.FederatedSignInActivity
+#######################################################################
+
+APP ID: com.paypal.android.p2pmobile
+======================================================================================
+/sources/com/paypal/android/foundation/compliance/activity/ComplianceBaseActivity.java >>> intent.getData()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.compliance.activity.ComplianceBaseActivity
+######################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+======================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/SinglePaymentNativeActivity.java >>> getIntent().getExtras()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.SinglePaymentNativeActivity
+######################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+==============================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/SinglePaymentNativeCheckoutActivity.java >>> getIntent().getExtras()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.SinglePaymentNativeCheckoutActivity
+##############################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+==============================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/SinglePaymentNativeCheckoutActivity.java >>> intent.getExtras()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.SinglePaymentNativeCheckoutActivity
+##############################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/FuturePaymentActivity.java >>> intent.getExtras()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.FuturePaymentActivity
+################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===================================================================================================
+/sources/com/paypal/android/foundation/interapp/presentation/activity/SinglePaymentWebActivity.java >>> getIntent().getData()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.interapp.presentation.activity.SinglePaymentWebActivity
+###################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=====================================================================================
+/sources/com/paypal/android/foundation/presentation/activity/FingerprintActivity.java >>> getIntent().getData()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.presentation.activity.FingerprintActivity
+#####################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+====================================================================================================
+/sources/com/paypal/android/p2pmobile/settings/starpay/activities/AndroidPaySettingsActivityNew.java >>> bundle.getParcelable(e9)
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.settings.starpay.activities.AndroidPaySettingsActivityNew
+####################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=================================================================
+/sources/com/paypal/android/p2pmobile/qrcode/QrcHostActivity.java >>> intent.getData()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.qrcode.QrcHostActivity
+#################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=================================================================
+/sources/com/paypal/android/p2pmobile/qrcode/QrcHostActivity.java >>> intent2.getExtras()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.qrcode.QrcHostActivity
+#################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=======================================================================================
+/sources/com/paypal/android/p2pmobile/common/activities/PayRequestDeepLinkActivity.java >>> getIntent().getData()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.common.activities.PayRequestDeepLinkActivity
+#######################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=======================================================================================
+/sources/com/paypal/android/p2pmobile/appwidget/activities/WidgetConfigureActivity.java >>> getIntent().getExtras()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.appwidget.activities.WidgetConfigureActivity
+#######################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===========================================================================================
+/sources/com/paypal/android/p2pmobile/p2p/common/activities/PayRequestDeepLinkActivity.java >>> getIntent().getData()
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.p2p.common.activities.PayRequestDeepLinkActivity
+###########################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===============================================================================
+/sources/com/paypal/pyplcheckout/mainpaysheet/PYPLInitiateCheckoutActivity.java >>> intent.getDataString()
+Found potential vulnalabrity (Activity exported) >> com.paypal.pyplcheckout.mainpaysheet.PYPLInitiateCheckoutActivity
+###############################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===========================================================================
+/sources/com/noknok/android/client/appsdk/commlib/IntentHelperActivity.java >>> intent.getExtras()
+Found potential vulnalabrity (Activity exported) >> com.noknok.android.client.appsdk.commlib.IntentHelperActivity
+###########################################################################
+
+APP ID: com.paypal.android.p2pmobile
+============================
+/sources/defpackage/h54.java >>> new Intent is: com.google.android.play.core.splitinstall.BIND_SPLIT_INSTALL_SERVICE").setPackage("com.android.vending
+Found potential vulnalabrity (Activity exported) >> defpackage.h54
+############################
+
+APP ID: com.paypal.android.p2pmobile
+============================
+/sources/defpackage/vl4.java >>> new Intent is: com.google.firebase.MESSAGING_EVENT").setComponent(new ComponentName(this.a, "com.google.firebase.iid.FirebaseInstanceIdReceiver
+Found potential vulnalabrity (Activity exported) >> defpackage.vl4
+############################
+
+APP ID: com.paypal.android.p2pmobile
+============================
+/sources/defpackage/pp1.java >>> new Intent is: android.intent.action.INSERT").setType("vnd.android.cursor.dir/event
+Found potential vulnalabrity (Activity exported) >> defpackage.pp1
+############################
+
+APP ID: com.paypal.android.p2pmobile
+============================
+/sources/defpackage/tw0.java >>> new Intent is: android.intent.action.SEND").setType(ShareCommand.MIME_TYPE).putExtra("android.intent.extra.TEXT", str), "Share via
+Found potential vulnalabrity (Activity exported) >> defpackage.tw0
+############################
+
+APP ID: com.paypal.android.p2pmobile
+======================================================================================
+/sources/com/google/android/play/core/missingsplits/PlayCoreMissingSplitsActivity.java >>> new Intent is: android.intent.action.VIEW").setData(Uri.parse(sw.a(sw.c(packageName, 66), "market://details?id=", packageName, "&referrer=utm_source%3Dplay.core.missingsplits
+Found potential vulnalabrity (Activity exported) >> com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity
+######################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+======================================================================================
+/sources/com/google/android/play/core/missingsplits/PlayCoreMissingSplitsActivity.java >>> new Intent is: android.intent.action.VIEW").setData(Uri.parse(sw.a(sw.c(packageName, 66), "market://details?id=", packageName, "&referrer=utm_source%3Dplay.core.missingsplits"))).setPackage("com.android.vending
+Found potential vulnalabrity (Activity exported) >> com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity
+######################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+================================================================
+/sources/com/sensory/datalogging/AbstractDataLoggingService.java >>> new Intent is: com.sensory.smma.logging.ignored
+Found potential vulnalabrity (Activity exported) >> com.sensory.datalogging.AbstractDataLoggingService
+################################################################
+
+APP ID: com.paypal.android.p2pmobile
+========================================================================================================
+/sources/com/paypal/android/foundation/presentation/activity/TrustedPrimaryDeviceEnrollmentActivity.java >>> new Intent is: android.intent.action.VIEW", Uri.parse(ql5.a(in5.e.f().d("trymeURL
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.presentation.activity.TrustedPrimaryDeviceEnrollmentActivity
+########################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=================================================================================================
+/sources/com/paypal/android/foundation/presentation/activity/UserVerificationFailureActivity.java >>> new Intent is: com.paypal.android.foundation.compliance.activity.ComplianceBaseActivity
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.foundation.presentation.activity.UserVerificationFailureActivity
+#################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===============================================================================
+/sources/com/paypal/android/p2pmobile/settings/activities/IdentityActivity.java >>> setAction is: com.paypal.android.p2pmobile.settings.activities.NativeDocComplianceActivity
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.settings.activities.IdentityActivity
+###############################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===============================================================================
+/sources/com/paypal/android/p2pmobile/settings/activities/IdentityActivity.java >>> setAction is: com.paypal.android.foundation.compliance.activity.ComplianceBaseActivity
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.settings.activities.IdentityActivity
+###############################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=============================================================================================
+/sources/com/paypal/android/p2pmobile/cards/activities/DebitInstrumentActivationActivity.java >>> new Intent is: android.settings.NFC_SETTINGS
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.cards.activities.DebitInstrumentActivationActivity
+#############################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===================================================================================================
+/sources/com/paypal/android/p2pmobile/compliance/nonbankcip/activities/CipInterstitialActivity.java >>> new Intent is: DL_CIP_VERIFIED
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.compliance.nonbankcip.activities.CipInterstitialActivity
+###################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+=================================================================================================
+/sources/com/paypal/android/p2pmobile/compliance/nonbankcip/activities/CipNativeCFPBActivity.java >>> new Intent is: DL_CIP_VERIFIED
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.compliance.nonbankcip.activities.CipNativeCFPBActivity
+#################################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+==========================================================================================
+/sources/com/paypal/android/p2pmobile/appupgrade/fragments/AbstractAppUpgradeFragment.java >>> new Intent is: android.intent.action.VIEW", Uri.parse(i56.r().p().d("appStoreURL
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.appupgrade.fragments.AbstractAppUpgradeFragment
+##########################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+==============================================================================================
+/sources/com/paypal/android/p2pmobile/paypalcards/activities/PayPalCardActivationActivity.java >>> new Intent is: android.settings.NFC_SETTINGS
+Found potential vulnalabrity (Activity exported) >> com.paypal.android.p2pmobile.paypalcards.activities.PayPalCardActivationActivity
+##############################################################################################
+
+APP ID: com.paypal.android.p2pmobile
+===========================================================================
+/sources/com/noknok/android/client/appsdk/commlib/IntentHelperActivity.java >>> setAction is: org.fidoalliance.intent.FIDO_OPERATION
+Found potential vulnalabrity (Activity exported) >> com.noknok.android.client.appsdk.commlib.IntentHelperActivity
+###########################################################################
+
+APP ID: com.outfit7.talkingangelafree
+============================================
+/sources/com/outfit7/talkingangela/Main.java >>> activityResult.getData()
+Found potential vulnalabrity (Activity exported) >> com.outfit7.talkingangela.Main
+############################################
 

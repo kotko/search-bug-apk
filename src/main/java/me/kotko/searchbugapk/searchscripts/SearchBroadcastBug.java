@@ -59,7 +59,34 @@ public class SearchBroadcastBug {
         excludeFields.add("com.google.firebase.auth.ACTION_RECEIVE_FIREBASE_AUTH_INTENT");
         excludeFields.add("android.intent.action.PICK");
         excludeFields.add("android.intent.action.INSERT");
+        excludeFields.add("android.intent.action.PROXY_CHANGE");
+        excludeFields.add("UPDATE_METADATA");
+        excludeFields.add("android.settings.SECURITY_SETTINGS");
+        excludeFields.add("android.intent.action.DELETE");
+        excludeFields.add("UPDATE_VIEW_INFO");
+        excludeFields.add("com.google.iid.TOKEN_REQUEST");
+        excludeFields.add("com.google.firebase.iid.TOKEN_REFRESH");
+        excludeFields.add("android.settings.MANAGE_APPLICATIONS_SETTINGS");
+        excludeFields.add("com.android.vending.INSTALL_REFERRER");
+        excludeFields.add("android.intent.action.SEARCH");
+        excludeFields.add("android.google.analytics.action.DEEPLINK_ACTION");
+        excludeFields.add("com.google.android.gms.auth.api.credentials.PICKER");
+        excludeFields.add("android.settings.SETTINGS");
+        excludeFields.add("android.settings.DATA_ROAMING_SETTINGS");
+        excludeFields.add("android.intent.action.CLOSE_SYSTEM_DIALOGS");
+        excludeFields.add("android.intent.action.OPEN_DOCUMENT_TREE");
+        excludeFields.add("android.intent.action.ACTION_SHUTDOWN");
+        excludeFields.add("android.settings.ACCESSIBILITY_SETTINGS");
+        excludeFields.add("android.speech.action.RECOGNIZE_SPEECH");
+        excludeFields.add("android.settings.ACTION_PRINT_SETTINGS");
+        excludeFields.add("android.appwidget.action.APPWIDGET_BIND");
+        excludeFields.add("android.settings.DATE_SETTINGS");
+        excludeFields.add("com.facebook.platform.PLATFORM_SERVICE");
+        excludeFields.add("com.google.firebase.messaging.NOTIFICATION_DISMISS");
+        excludeFields.add("com.google.firebase.messaging.NOTIFICATION_OPEN");
         excludeFields.add("android.intent.action.MEDIA_SCANNER_SCAN_FILE");
+        excludeFields.add("android.intent.action.CREATE_SHORTCUT");
+        excludeFields.add("android.media.action.VIDEO_CAPTURE");
         excludeFields.add("com.google.firebase.auth.api.gms.ui.START_WEB_SIGN_IN");
 //        this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
     }
@@ -87,7 +114,7 @@ public class SearchBroadcastBug {
 
                                         String ParentActivity = "";
                                         String text = path+" >>> "+"new Intent is: "+Action;
-                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text)) {
+                                        if (!SaveReportBug.existInFile(text)) {
                                             try {
                                                 new SaveReportBug(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {

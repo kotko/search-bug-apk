@@ -21,11 +21,11 @@ public class SearchOtherBug {
     ArrayList<String> NextLevelList = new ArrayList<String>();
 
     public void SetOptionsSearch(){
+        this.CallMethods.add("getParcelableExtra");
+        this.CallMethods.add("getParcelable");
         this.CallMethods.add("launchUrl");
         this.CallMethods.add("loadUrl");
-        this.CallMethods.add("getParcelableExtra");
         this.CallMethods.add("getBundleExtra");
-        this.CallMethods.add("getParcelable");
         this.CallMethods.add("getExtras");
         this.CallMethods.add("openURL");
         this.CallMethods.add("getData");
@@ -74,7 +74,7 @@ public class SearchOtherBug {
                             }
                         }.visit(StaticJavaParser.parse(file), null);
 
-                    } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException | IOException e) {
+                    } catch (ClassCastException | StackOverflowError | ParseProblemException | IndexOutOfBoundsException | IOException e) {
                         new RuntimeException(e);
 
                     }
@@ -123,13 +123,13 @@ public class SearchOtherBug {
                                                     }
                                                 }.visit(StaticJavaParser.parse(currentFile), null);
 
-                                            } catch (FileNotFoundException | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
+                                            } catch (FileNotFoundException | StackOverflowError | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
                                                 new RuntimeException(e);
 
                                             }
                                         }
 
-                                    } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
+                                    } catch (ClassCastException | ParseProblemException | StackOverflowError | IndexOutOfBoundsException e) {
                                         new RuntimeException(e);
 
                                     }
