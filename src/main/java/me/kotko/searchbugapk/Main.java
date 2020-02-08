@@ -1,3 +1,5 @@
+package me.kotko.searchbugapk;
+
 import me.kotko.searchbugapk.support.SaveReportBug;
 import me.kotko.searchbugapk.support.SearchBug;
 
