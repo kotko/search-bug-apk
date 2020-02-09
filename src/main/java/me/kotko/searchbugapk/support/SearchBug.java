@@ -1,10 +1,7 @@
 package me.kotko.searchbugapk.support;
 
-import me.kotko.searchbugapk.searchscripts.SearchActionBug;
-import me.kotko.searchbugapk.searchscripts.SearchBroadcastBug;
-import me.kotko.searchbugapk.searchscripts.SearchOtherBug;
+import me.kotko.searchbugapk.searchscripts.*;
 import me.kotko.searchbugapk.support.ReadManifest;
-import me.kotko.searchbugapk.searchscripts.SearchWebviewBug;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -59,12 +56,16 @@ public class SearchBug {
         ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app, false);
 
 
-        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
-        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
+//        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
+//        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
+//
+//        ArrayList ActivityListAll = ReadManifest.main(ManifestFile, id_app, true);
+//
+//        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
 
-        ArrayList ActivityListAll = ReadManifest.main(ManifestFile, id_app, true);
+        ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
 
-        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
+        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
 
 //        System.out.println(SearchOther);
 

@@ -23,14 +23,14 @@ public class SearchOtherBug {
     public void SetOptionsSearch(){
         this.CallMethods.add("getParcelableExtra");
         this.CallMethods.add("getParcelable");
-        this.CallMethods.add("launchUrl");
-        this.CallMethods.add("loadUrl");
-        this.CallMethods.add("getBundleExtra");
-        this.CallMethods.add("getExtras");
-        this.CallMethods.add("openURL");
+//        this.CallMethods.add("launchUrl");
+//        this.CallMethods.add("loadUrl");
+//        this.CallMethods.add("getBundleExtra");
+//        this.CallMethods.add("getExtras");
+//        this.CallMethods.add("openURL");
         this.CallMethods.add("getData");
         this.CallMethods.add("getDataString");
-        this.CallMethods.add("uploadFile");
+//        this.CallMethods.add("uploadFile");
 
         this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
     }
