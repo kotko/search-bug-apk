@@ -179,7 +179,7 @@ public class ReadManifest {
 
 
         } catch (Exception e) {
-            e.printStackTrace();
+//            e.printStackTrace();
         }
 //        System.out.println(arrlist.size());
         return arrlist;

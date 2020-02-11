@@ -61,6 +61,7 @@ public class SearchBroadcastBug {
         excludeFields.add("android.intent.action.INSERT");
         excludeFields.add("android.intent.action.PROXY_CHANGE");
         excludeFields.add("UPDATE_METADATA");
+        excludeFields.add("android.support.customtabs.action.CustomTabsService");
         excludeFields.add("android.settings.SECURITY_SETTINGS");
         excludeFields.add("android.intent.action.DELETE");
         excludeFields.add("UPDATE_VIEW_INFO");
@@ -77,6 +78,7 @@ public class SearchBroadcastBug {
         excludeFields.add("android.intent.action.OPEN_DOCUMENT_TREE");
         excludeFields.add("android.intent.action.ACTION_SHUTDOWN");
         excludeFields.add("android.settings.ACCESSIBILITY_SETTINGS");
+        excludeFields.add("com.android.vending.billing.InAppBillingService.BIND");
         excludeFields.add("android.speech.action.RECOGNIZE_SPEECH");
         excludeFields.add("android.settings.ACTION_PRINT_SETTINGS");
         excludeFields.add("android.appwidget.action.APPWIDGET_BIND");
@@ -107,7 +109,8 @@ public class SearchBroadcastBug {
                                 Matcher m = p.matcher(n.toString());
                                 if(m.find()){
                                    String Action = m.group(1);
-                                   if(!excludeFields.contains(Action)){
+//                                   System.out.println(Action);
+                                   if(!excludeFields.contains(Action) && !Action.matches(".*android\\.intent\\.action\\.(INSERT|VIEW|SEND|EDIT).*") && !Action.matches(".*com\\.google\\.android.*")){
                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
@@ -118,15 +121,15 @@ public class SearchBroadcastBug {
                                             try {
                                                 new SaveReportBug(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
-                                                e.printStackTrace();
+//                                                e.printStackTrace();
                                             }
                                         }
                                    }
                                 }
                             }
                         }.visit(StaticJavaParser.parse(file), null);
-                    } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException | IOException e) {
-                        new RuntimeException(e);
+                    } catch (ClassCastException | StackOverflowError | ParseProblemException | IndexOutOfBoundsException | IOException e) {
+//                        e.printStackTrace();
 
                     }
 
@@ -152,15 +155,15 @@ public class SearchBroadcastBug {
                                             try {
                                                 new SaveReportBug(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
-                                                e.printStackTrace();
+//                                                e.printStackTrace();
                                             }
                                         }
                                     }
                                 }
                             }
                         }.visit(StaticJavaParser.parse(file), null);
-                    } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException | IOException e) {
-                        new RuntimeException(e);
+                    } catch (ClassCastException |  StackOverflowError |  ParseProblemException | IndexOutOfBoundsException | IOException e) {
+//                        e.printStackTrace();
 
                     }
 

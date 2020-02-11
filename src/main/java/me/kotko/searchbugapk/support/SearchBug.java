@@ -4,6 +4,7 @@ import me.kotko.searchbugapk.searchscripts.*;
 import me.kotko.searchbugapk.support.ReadManifest;
 
 import java.io.*;
+import java.time.format.SignStyle;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -22,11 +23,12 @@ public class SearchBug {
     public SearchBug(HashMap<String, String> params){
         this.Sources = params.get("sources");
 
-        String runs = "12";
+        String runs = "1";
 
 
-        if(runs.equals("1")){
-            arrlist.add("com.cmcm.locker");
+        if(runs.equals("12")){
+            arrlist.add("org.kurbo.app");
+            arrlist.add("com.weightwatchers.mobile");
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){
@@ -38,11 +40,16 @@ public class SearchBug {
             arrlist =  new ArrayList<String>(Arrays.asList(directories));
 
         }
-
+//        System.out.println(arrlist);
         for (int counter = 0; counter < arrlist.size(); counter++) {
-            String id_app = arrlist.get(counter);
-            File AppDir = new File(Sources+id_app+"/");
-            Search(AppDir, id_app);
+//        for (int counter = 0; counter < 10; counter++) {
+            if(counter > 40 && counter <= 50){
+//                System.out.println(counter);
+                String id_app = arrlist.get(counter);
+                File AppDir = new File(Sources+id_app+"/");
+                Search(AppDir, id_app, counter+":"+id_app);
+            }
+
         }
 
 
@@ -50,24 +57,24 @@ public class SearchBug {
     }
 
 
-    public static void Search(File projectDir, String id_app) {
+    public static void Search(File projectDir, String id_app, String counter) {
 
         String ManifestFile = projectDir+"/resources/AndroidManifest.xml";
         ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app, false);
 
 
-//        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
-//        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
-//
+        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
+        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
+
 //        ArrayList ActivityListAll = ReadManifest.main(ManifestFile, id_app, true);
-//
-//        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
 
-        ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
+        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
 
-        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
+//        ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
 
-//        System.out.println(SearchOther);
+//        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
+
+//        System.out.println(counter);
 
 
     }

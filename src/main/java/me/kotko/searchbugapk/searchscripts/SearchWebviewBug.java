@@ -28,7 +28,7 @@ public class SearchWebviewBug {
         this.CallMethods.add("getString");
 
         this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
-        this.AcceptFields = "back|text|json|data|host|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src";
+        this.AcceptFields = "thumb|photo|upload|img|download|thumbnail|avatar|back|text|json|data|host|server|window|redirect|site|suite|landing|html|page|content|adress|http|img|uri|webview|web|browser|link|deeplink|url|path|file|intent|next|image|src";
     }
 
     public SearchWebviewBug(File projectDir, String id_app, ArrayList ActivityList){
@@ -58,7 +58,7 @@ public class SearchWebviewBug {
                                             try {
                                                 new SaveReportBug(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
-                                                e.printStackTrace();
+//                                                e.printStackTrace();
                                             }
                                         }
 
@@ -68,7 +68,7 @@ public class SearchWebviewBug {
                         }.visit(StaticJavaParser.parse(file), null);
 
                     } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException | IOException e) {
-                        new RuntimeException(e);
+//                        new RuntimeException(e);
 
                     }
                     if(parentSearch){
@@ -105,7 +105,7 @@ public class SearchWebviewBug {
                                                                     try {
                                                                         new SaveReportBug(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
                                                                     } catch (IOException e) {
-                                                                        e.printStackTrace();
+//                                                                        e.printStackTrace();
                                                                     }
                                                                 }
 
@@ -117,13 +117,13 @@ public class SearchWebviewBug {
                                                 }.visit(StaticJavaParser.parse(currentFile), null);
 
                                             } catch (FileNotFoundException | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
-                                                new RuntimeException(e);
+//                                                new RuntimeException(e);
 
                                             }
                                         }
 
                                     } catch (ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
-                                        new RuntimeException(e);
+//                                        new RuntimeException(e);
 
                                     }
 

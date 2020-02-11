@@ -62,7 +62,7 @@ public class SearchInNextLevel {
                     }.visit(StaticJavaParser.parse(currentFile), null);
 
                 } catch (FileNotFoundException | NullPointerException | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
-                    new RuntimeException(e);
+//                    new RuntimeException(e);
 
                 }
 //            }

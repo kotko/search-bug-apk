@@ -176,7 +176,7 @@ public class ReadManifestProviders {
 
 
         } catch (Exception e) {
-            e.printStackTrace();
+//            e.printStackTrace();
         }
         return arrlist;
 

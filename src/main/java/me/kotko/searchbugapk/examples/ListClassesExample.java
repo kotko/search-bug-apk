@@ -147,7 +147,7 @@ public class ListClassesExample {
                                                             }
                                                         }.visit(StaticJavaParser.parse(curfileFile), null);
                                                     } catch (ParseProblemException | FileNotFoundException e) {
-                                                        new RuntimeException(e);
+//                                                        new RuntimeException(e);
                                                     }
                                                 }
                                             }
@@ -254,7 +254,7 @@ public class ListClassesExample {
                                                             }
                                                         }.visit(StaticJavaParser.parse(curfileFile), null);
                                                     } catch (ParseProblemException | FileNotFoundException e) {
-                                                        new RuntimeException(e);
+//                                                        new RuntimeException(e);
                                                     }
                                                 }
                                                 //                                        }
@@ -266,7 +266,7 @@ public class ListClassesExample {
                                 }.visit(StaticJavaParser.parseMethodDeclaration(n.toString()), null);
                                 //                System.out.println(); // empty line
                             } catch (ParseProblemException e) {
-                                new RuntimeException(e);
+//                                new RuntimeException(e);
                             }
 
 
@@ -274,7 +274,7 @@ public class ListClassesExample {
                     }.visit(StaticJavaParser.parse(file), null);
 //                System.out.println(); // empty line
                 } catch (IndexOutOfBoundsException | ParseProblemException | IOException | StackOverflowError e) {
-                    new RuntimeException(e);
+//                    new RuntimeException(e);
                 }
             }
 //

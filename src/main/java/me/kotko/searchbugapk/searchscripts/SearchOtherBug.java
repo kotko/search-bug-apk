@@ -22,7 +22,9 @@ public class SearchOtherBug {
 
     public void SetOptionsSearch(){
         this.CallMethods.add("getParcelableExtra");
+        this.CallMethods.add("getSerializableExtra");
         this.CallMethods.add("getParcelable");
+        this.CallMethods.add("getSerializable");
 //        this.CallMethods.add("launchUrl");
 //        this.CallMethods.add("loadUrl");
 //        this.CallMethods.add("getBundleExtra");
@@ -60,12 +62,26 @@ public class SearchOtherBug {
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
                                         String ParentActivity = "";
-                                        String text = path+" >>> "+n.toString();
-                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text)) {
+                                        String block = n.toString();
+
+
+//                                        if(n.toString().matches(".*(getSerializable|getSerializableExtra|getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
+                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Uri|Intent|Class|Object")){
+                                            block = "CHECK!!!: " + n.toString();
+                                        }
+
+//                                        System.out.println();
+                                        if(n.getParentNode().get().getParentNode().get().getParentNode().toString().matches(".*startActivity.*")){
+                                            block = "CHECK!!!: " + n.toString();
+                                        }
+
+                                        String text = path+" >>> "+block;
+
+                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text) && !block.equals("")) {
                                             try {
                                                 new SaveReportBug(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
-                                                e.printStackTrace();
+//                                                e.printStackTrace();
                                             }
                                         }
 
@@ -75,7 +91,7 @@ public class SearchOtherBug {
                         }.visit(StaticJavaParser.parse(file), null);
 
                     } catch (ClassCastException | StackOverflowError | ParseProblemException | IndexOutOfBoundsException | IOException e) {
-                        new RuntimeException(e);
+//                        e.printStackTrace();
 
                     }
                     if(parentSearch){
@@ -112,7 +128,7 @@ public class SearchOtherBug {
                                                                     try {
                                                                         new SaveReportBug(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
                                                                     } catch (IOException e) {
-                                                                        e.printStackTrace();
+//                                                                        e.printStackTrace();
                                                                     }
                                                                 }
 
@@ -124,13 +140,13 @@ public class SearchOtherBug {
                                                 }.visit(StaticJavaParser.parse(currentFile), null);
 
                                             } catch (FileNotFoundException | StackOverflowError | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
-                                                new RuntimeException(e);
+//                                                e.printStackTrace();
 
                                             }
                                         }
 
                                     } catch (ClassCastException | ParseProblemException | StackOverflowError | IndexOutOfBoundsException e) {
-                                        new RuntimeException(e);
+//                                        e.printStackTrace();
 
                                     }
 
