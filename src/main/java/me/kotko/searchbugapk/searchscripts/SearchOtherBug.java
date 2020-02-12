@@ -67,13 +67,13 @@ public class SearchOtherBug {
 
 //                                        if(n.toString().matches(".*(getSerializable|getSerializableExtra|getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
                                         if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
-                                            block = "Intent > CHECK!!!: " + n.toString();
+                                            block = "<span class=\"text-danger\">Intent > CHECK!!!: " + n.toString()+"</span";
                                         }
                                         if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Parcelable|Uri")){
-                                            block = "Uri AND Parcelable > CHECK!!!: " + n.toString();
+                                            block = "<span class=\"text-danger\">Uri AND Parcelable > CHECK!!!: " + n.toString()+"</span";
                                         }
                                         if(n.toString().matches(".*(getSerializableExtra|getSerializable).*")){
-                                            block = "Serializable > CHECK!!!: " + n.toString();
+                                            block = "<span class=\"text-danger\">Serializable > CHECK!!!: " + n.toString()+"</span";
                                         }
 
 //                                        System.out.println();
@@ -85,7 +85,7 @@ public class SearchOtherBug {
 
                                         if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text) && !block.equals("")) {
                                             try {
-                                                new SaveReportBug(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                SaveReportBug.Save(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
 //                                                e.printStackTrace();
                                             }
@@ -132,7 +132,7 @@ public class SearchOtherBug {
                                                                 String text = CurrentActivityFile+" >>> "+n.toString();
                                                                 if(!SaveReportBug.existInFile(text)){
                                                                     try {
-                                                                        new SaveReportBug(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
+                                                                        SaveReportBug.Save(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
                                                                     } catch (IOException e) {
 //                                                                        e.printStackTrace();
                                                                     }

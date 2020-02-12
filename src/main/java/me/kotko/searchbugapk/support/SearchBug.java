@@ -20,15 +20,15 @@ public class SearchBug {
         System.out.println(message);
     }
 
-    public SearchBug(HashMap<String, String> params){
+    public SearchBug(HashMap<String, String> params) throws IOException {
         this.Sources = params.get("sources");
 
         String runs = "1";
 
 
         if(runs.equals("12")){
-            arrlist.add("org.kurbo.app");
-            arrlist.add("com.weightwatchers.mobile");
+            arrlist.add("com.fungames.sniper3d");
+//            arrlist.add("com.weightwatchers.mobile");
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){
@@ -41,13 +41,15 @@ public class SearchBug {
 
         }
 //        System.out.println(arrlist);
+
         for (int counter = 0; counter < arrlist.size(); counter++) {
-//        for (int counter = 0; counter < 10; counter++) {
             if(counter > 50 && counter <= 60){
-//                System.out.println(counter);
                 String id_app = arrlist.get(counter);
                 File AppDir = new File(Sources+id_app+"/");
+                SaveReportBug SaveReport = new SaveReportBug();
+                SaveReport.start();
                 Search(AppDir, id_app, counter+":"+id_app);
+                SaveReport.finish();
             }
 
         }

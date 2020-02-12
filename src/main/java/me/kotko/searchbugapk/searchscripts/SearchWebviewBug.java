@@ -56,7 +56,7 @@ public class SearchWebviewBug {
                                         String text = path+" >>> "+n.toString();
                                         if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text)) {
                                             try {
-                                                new SaveReportBug(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                SaveReportBug.Save(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
 //                                                e.printStackTrace();
                                             }
@@ -101,9 +101,15 @@ public class SearchWebviewBug {
 
                                                                 String ParentActivity = CurrentFilepath;
                                                                 String text = CurrentActivityFile+" >>> "+n.toString();
+
+                                                                if(n.toString().matches(".*getStringExtra.*") && text.matches(".*(.*webview.*|.*url.*).*")){
+                                                                    text = "<span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
+                                                                }
+
+
                                                                 if(!SaveReportBug.existInFile(text)){
                                                                     try {
-                                                                        new SaveReportBug(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
+                                                                        SaveReportBug.Save(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
                                                                     } catch (IOException e) {
 //                                                                        e.printStackTrace();
                                                                     }
