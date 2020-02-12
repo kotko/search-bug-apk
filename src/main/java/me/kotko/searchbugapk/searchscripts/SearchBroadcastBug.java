@@ -62,6 +62,7 @@ public class SearchBroadcastBug {
         excludeFields.add("android.intent.action.PROXY_CHANGE");
         excludeFields.add("android.settings.LOCALE_SETTINGS");
         excludeFields.add("UPDATE_METADATA");
+        excludeFields.add("android.settings.USAGE_ACCESS_SETTINGS");
         excludeFields.add("android.media.MediaRouteProviderService");
         excludeFields.add("android.settings.INTERNAL_STORAGE_SETTINGS");
         excludeFields.add("android.support.customtabs.action.CustomTabsService");
@@ -113,7 +114,7 @@ public class SearchBroadcastBug {
                                 if(m.find()){
                                    String Action = m.group(1);
 //                                   System.out.println(Action);
-                                   if(!excludeFields.contains(Action) && !Action.matches(".*appmonet-broadcast.*") && !Action.matches(".*com\\.appboy.*") && !Action.matches(".*com\\.facebook.*") && !Action.matches(".*com\\.google\\.firebase.*") && !Action.matches(".*android\\.intent\\.action\\.(GET_CONTENT|INSERT|VIEW|SEND|EDIT).*") && !Action.matches(".*com\\.google\\.android.*")){
+                                   if(!excludeFields.contains(Action) && !Action.matches(".*com\\.huawei\\.android.*") && !Action.matches(".*appmonet-broadcast.*") && !Action.matches(".*com\\.appboy.*") && !Action.matches(".*com\\.facebook.*") && !Action.matches(".*com\\.google\\.firebase.*") && !Action.matches(".*android\\.intent\\.action\\.(MAIN|GET_CONTENT|INSERT|VIEW|PICK|SEND|EDIT).*") && !Action.matches(".*com\\.google\\.android.*")){
                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();

@@ -71,7 +71,7 @@ public class SaveReportBug {
     }
     public static void saveHeaderFile(String path, String id_app) throws IOException {
         writeFile("<div class=\"card\">");
-        writeFile("<div class=\"card-header\"><strong>APP ID: </strong><span style=\"user-select: all;\">" + id_app+"</span></div>");
+        writeFile("<div class=\"card-header\"><strong>APP ID: </strong><span style=\"user-select: all;\">" + id_app+"</span>   <a target=\"_blank\"  href=\"https://play.google.com/store/apps/details?id="+id_app+"\"><em class=\"badge badge-info\">Google Play</em></a></div>");
 //        writeFile(path);
 //        writeFile("<p>"+Strings.repeat("=", path.length())+"</p>");
     }

@@ -55,7 +55,7 @@ public class SearchWebviewBug {
                                         String ParentActivity = "";
                                         String text = path+" >>> "+n.toString();
 
-                                        if(n.toString().matches(".*getStringExtra.*") && text.matches(".*(.*webview.*|.*url.*).*")){
+                                        if(n.toString().matches(".*getStringExtra.*") && text.matches(".*(.*file.*|.*path.*|.*webview.*|.*url.*).*")){
                                             text = path+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
                                         }
 

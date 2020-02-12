@@ -43,8 +43,11 @@ public class SearchBug {
 //        System.out.println(arrlist);
 
         for (int counter = 0; counter < arrlist.size(); counter++) {
-            if(counter > 50 && counter <= 60){
+            if(counter > 100 && counter <= 110) {
                 String id_app = arrlist.get(counter);
+
+                System.out.println(id_app + "  " + counter);
+
                 File AppDir = new File(Sources+id_app+"/");
                 SaveReportBug SaveReport = new SaveReportBug();
                 SaveReport.start();
