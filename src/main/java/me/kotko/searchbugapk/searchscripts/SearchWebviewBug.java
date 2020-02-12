@@ -56,7 +56,7 @@ public class SearchWebviewBug {
                                         String text = path+" >>> "+n.toString();
 
                                         if(n.toString().matches(".*getStringExtra.*") && text.matches(".*(.*webview.*|.*url.*).*")){
-                                            text = "<span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
+                                            text = path+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
                                         }
 
 
@@ -109,7 +109,7 @@ public class SearchWebviewBug {
                                                                 String text = CurrentActivityFile+" >>> "+n.toString();
 
                                                                 if(n.toString().matches(".*getStringExtra.*") && text.matches(".*(.*webview.*|.*url.*).*")){
-                                                                    text = "<span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
+                                                                    text = path+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
                                                                 }
 
 
