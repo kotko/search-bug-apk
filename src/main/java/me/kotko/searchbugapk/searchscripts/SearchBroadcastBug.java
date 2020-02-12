@@ -119,7 +119,7 @@ public class SearchBroadcastBug {
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
                                         String ParentActivity = "";
-                                        String text = path+" >>> "+"new Intent is: "+Action;
+                                        String text = path+" >>> "+"new Intent is: <span style=\"user-select: all;\" class=\"text-danger\">"+Action+"</span>";
                                         if (!SaveReportBug.existInFile(text)) {
                                             try {
                                                 SaveReportBug.Save(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
@@ -153,7 +153,7 @@ public class SearchBroadcastBug {
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
                                         String ParentActivity = "";
-                                        String text = path + " >>> " + "setAction is: " + Action;
+                                        String text = path + " >>> " + "setAction is: <span style=\"user-select: all;\" class=\"text-danger\">"+Action+"</span>";
                                         if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text)) {
                                             try {
                                                 SaveReportBug.Save(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
