@@ -60,6 +60,7 @@ public class SearchBroadcastBug {
         excludeFields.add("android.intent.action.PICK");
         excludeFields.add("android.intent.action.INSERT");
         excludeFields.add("android.intent.action.PROXY_CHANGE");
+        excludeFields.add("android.settings.LOCALE_SETTINGS");
         excludeFields.add("UPDATE_METADATA");
         excludeFields.add("android.media.MediaRouteProviderService");
         excludeFields.add("android.settings.INTERNAL_STORAGE_SETTINGS");

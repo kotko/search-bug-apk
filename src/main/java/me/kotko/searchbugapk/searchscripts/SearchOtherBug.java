@@ -67,10 +67,13 @@ public class SearchOtherBug {
 
 //                                        if(n.toString().matches(".*(getSerializable|getSerializableExtra|getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
                                         if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
-                                            block = "CHECK!!!: " + n.toString();
+                                            block = "Intent > CHECK!!!: " + n.toString();
                                         }
                                         if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Parcelable|Uri")){
-                                            block = "URI > CHECK!!!: " + n.toString();
+                                            block = "Uri AND Parcelable > CHECK!!!: " + n.toString();
+                                        }
+                                        if(n.toString().matches(".*(getSerializableExtra|getSerializable).*")){
+                                            block = "Serializable > CHECK!!!: " + n.toString();
                                         }
 
 //                                        System.out.println();

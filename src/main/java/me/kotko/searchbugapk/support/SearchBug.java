@@ -43,7 +43,7 @@ public class SearchBug {
 //        System.out.println(arrlist);
         for (int counter = 0; counter < arrlist.size(); counter++) {
 //        for (int counter = 0; counter < 10; counter++) {
-            if(counter > 40 && counter <= 50){
+            if(counter > 50 && counter <= 60){
 //                System.out.println(counter);
                 String id_app = arrlist.get(counter);
                 File AppDir = new File(Sources+id_app+"/");

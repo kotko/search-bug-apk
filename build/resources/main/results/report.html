@@ -1,522 +1,168 @@
-APP ID: deezer.android.app
-============================
-/sources/defpackage/QRb.java >>> new Intent is: com.deezer.jukebox.stop_foreground
-Found potential vulnalabrity (Activity exported) >> defpackage.QRb
-############################
+APP ID: com.fungames.sniper3d
+========================================================
+/sources/com/tfg/libs/billing/unity/BillingActivity.java >>> getIntent().getData()
+Found potential vulnalabrity (Activity exported) >> com.tfg.libs.billing.unity.BillingActivity
+########################################################
 
-APP ID: com.utorrent.client
-========================================
-/sources/com/bittorrent/client/Main.java >>> main.getString(R.string.dl_torrent_file, new Object[] { str })
-Found potential vulnalabrity (Activity exported) >> com.bittorrent.client.Main
-########################################
+APP ID: com.fungames.sniper3d
+========================================================
+/sources/com/tfg/libs/billing/unity/BillingActivity.java >>> intent.getData()
+Found potential vulnalabrity (Activity exported) >> com.tfg.libs.billing.unity.BillingActivity
+########################################################
 
-APP ID: com.utorrent.client
-========================================
-/sources/com/bittorrent/client/Main.java >>> CHECK!!!: intent.getParcelableExtra(VideoPlayerActivity.c0)
-Found potential vulnalabrity (Activity exported) >> com.bittorrent.client.Main
-########################################
-
-APP ID: com.utorrent.client
-========================================
-/sources/com/bittorrent/client/Main.java >>> intent.getParcelableExtra(VideoPlayerActivity.b0)
-Found potential vulnalabrity (Activity exported) >> com.bittorrent.client.Main
-########################################
-
-APP ID: com.utorrent.client
-========================================
-/sources/com/bittorrent/client/Main.java >>> intent.getDataString()
-Found potential vulnalabrity (Activity exported) >> com.bittorrent.client.Main
-########################################
-
-APP ID: com.utorrent.client
+APP ID: com.cmplay.tiles2
 =============================================
-/sources/com/bittorrent/client/service/k.java >>> new Intent is: BT_NOTIFICATION_DISMISSED
-Found potential vulnalabrity (Activity exported) >> com.bittorrent.client.service.k
+/sources/com/cmplay/tile2/ui/AppActivity.java >>> intent.getStringExtra(com.cmplay.notification.c.BUNDLE_KEY_NOTIFY_DATA)
+Found potential vulnalabrity (Activity exported) >> com.cmplay.tile2.ui.AppActivity
 #############################################
 
-APP ID: com.vzw.hss.myverizon
-=============================================================================
-/sources/com/google/zxing/client/android/book/SearchBookContentsActivity.java >>> SearchBookContentsActivity.this.getString(R.string.msg_sbc_no_page_returned)
-Found potential vulnalabrity (Activity exported) >> com.google.zxing.client.android.book.SearchBookContentsActivity
-#############################################################################
+APP ID: com.cmplay.tiles2
+===================================================
+/sources/com/cmplay/webview/ui/WebViewActivity.java >>> intent.getStringExtra("webview_url")
+Found potential vulnalabrity (Activity exported) >> com.cmplay.webview.ui.WebViewActivity
+###################################################
 
-APP ID: com.vzw.hss.myverizon
-=============================================================================
-/sources/com/google/zxing/client/android/book/SearchBookContentsActivity.java >>> jSONObject.getString("page_id")
-Found potential vulnalabrity (Activity exported) >> com.google.zxing.client.android.book.SearchBookContentsActivity
-#############################################################################
+APP ID: com.cmplay.tiles2
+=============================================
+/sources/com/cmplay/tile2/ui/AppActivity.java >>> intent.getData()
+Found potential vulnalabrity (Activity exported) >> com.cmplay.tile2.ui.AppActivity
+#############################################
 
-APP ID: com.vzw.hss.myverizon
-=============================================================================
-/sources/com/google/zxing/client/android/book/SearchBookContentsActivity.java >>> SearchBookContentsActivity.this.getString(R.string.msg_sbc_page)
-Found potential vulnalabrity (Activity exported) >> com.google.zxing.client.android.book.SearchBookContentsActivity
-#############################################################################
+APP ID: com.cmplay.tiles2
+====================================
+/sources/com/cmplay/util/crop/a.java >>> new Intent is: android.intent.action.GET_CONTENT").setType("image/*
+Found potential vulnalabrity (Activity exported) >> com.cmplay.util.crop.a
+####################################
 
-APP ID: com.vzw.hss.myverizon
-=================================================================
-/sources/com/google/zxing/client/android/share/ShareActivity.java >>> query3.getString(query3.getColumnIndex("data1"))
-Found potential vulnalabrity (Activity exported) >> com.google.zxing.client.android.share.ShareActivity
-#################################################################
+APP ID: com.cmplay.tiles2
+==========================================================
+/sources/com/cmplay/gcmPush/RegistrationIntentService.java >>> new Intent is: registrationComplete
+Found potential vulnalabrity (Activity exported) >> com.cmplay.gcmPush.RegistrationIntentService
+##########################################################
 
-APP ID: com.vzw.hss.myverizon
-=================================================================
-/sources/com/google/zxing/client/android/share/ShareActivity.java >>> intent.getStringExtra("url")
-Found potential vulnalabrity (Activity exported) >> com.google.zxing.client.android.share.ShareActivity
-#################################################################
+APP ID: video.like
+==============================================
+/sources/ru/ok/android/sdk/OkAuthActivity.java >>> getString(R.string.no_application_data)
+Found potential vulnalabrity (Activity exported) >> ru.ok.android.sdk.OkAuthActivity
+##############################################
 
-APP ID: com.vzw.hss.myverizon
-========================================================
-/sources/com/vzw/videoplayer/ui/VideoPlayerActivity.java >>> getString(qxc.f.transition_image)
-Found potential vulnalabrity (Activity exported) >> com.vzw.videoplayer.ui.VideoPlayerActivity
-########################################################
+APP ID: video.like
+==============================================
+/sources/ru/ok/android/sdk/OkAuthActivity.java >>> bundle.getString("redirect_uri")
+Found potential vulnalabrity (Activity exported) >> ru.ok.android.sdk.OkAuthActivity
+##############################################
 
-APP ID: com.vzw.hss.myverizon
-========================================================
-/sources/com/vzw/videoplayer/ui/VideoPlayerActivity.java >>> VideoPlayerActivity.this.getString(qxc.f.video_error_server_unaccessible)
-Found potential vulnalabrity (Activity exported) >> com.vzw.videoplayer.ui.VideoPlayerActivity
-########################################################
+APP ID: video.like
+===========================================
+/sources/sg/bigo/live/DeepLinkActivity.java >>> this.f.getStringExtra("extra_push_video_url")
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.DeepLinkActivity
+###########################################
 
-APP ID: com.vzw.hss.myverizon
-===================================================================================
-/sources/com/vzw/mobilefirst/prepay/home/views/activities/PrepaySplashActivity.java >>> getIntent().getExtras().getString(MVMRCConstants.EXTRA_PREPAY_URL_VALUE)
-Found potential vulnalabrity (Activity exported) >> com.vzw.mobilefirst.prepay.home.views.activities.PrepaySplashActivity
-###################################################################################
+APP ID: video.like
+===========================================
+/sources/sg/bigo/live/DeepLinkActivity.java >>> getString(R.string.whatsapp_login_link_is_invaild)
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.DeepLinkActivity
+###########################################
 
-APP ID: com.vzw.hss.myverizon
-==========================================================================
-/sources/com/vzw/mobilefirst/ubiquitous/views/activities/HomeActivity.java >>> hashMap.get("pageType")
-Found potential vulnalabrity (Activity exported) >> com.vzw.mobilefirst.ubiquitous.views.activities.HomeActivity
-##########################################################################
+APP ID: video.like
+============================================================
+/sources/net/openid/appauth/RedirectUriReceiverActivity.java >>> CHECK!!!: getIntent().getData()
+Found potential vulnalabrity (Activity exported) >> net.openid.appauth.RedirectUriReceiverActivity
+############################################################
 
-APP ID: com.vzw.hss.myverizon
-================================================================
-/sources/com/vzw/esim/activity/AuthenticationPromptActivity.java >>> getResources().getString(R.string.mvm_login_page_helper)
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.AuthenticationPromptActivity
-################################################################
+APP ID: video.like
+==============================================
+/sources/ru/ok/android/sdk/OkAuthActivity.java >>> bundle.getSerializable("auth_type")
+Found potential vulnalabrity (Activity exported) >> ru.ok.android.sdk.OkAuthActivity
+##############################################
 
-APP ID: com.vzw.hss.myverizon
+APP ID: video.like
 =====================================================
-/sources/com/vzw/esim/activity/ActivatedPlanStat.java >>> bundle.getString("nextdate")
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.ActivatedPlanStat
+/sources/sg/bigo/dynamic/debug/PackDebugActivity.java >>> intent2.getData()
+Found potential vulnalabrity (Activity exported) >> sg.bigo.dynamic.debug.PackDebugActivity
 #####################################################
 
-APP ID: com.vzw.hss.myverizon
+APP ID: video.like
 =====================================================
-/sources/com/vzw/esim/activity/ActivatedPlanStat.java >>> getIntent().getStringExtra(BaseActivity.INTENT_EXTRA_PAGE_NAME)
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.ActivatedPlanStat
+/sources/sg/bigo/dynamic/debug/PackDebugActivity.java >>> intent3.getData()
+Found potential vulnalabrity (Activity exported) >> sg.bigo.dynamic.debug.PackDebugActivity
 #####################################################
 
-APP ID: com.vzw.hss.myverizon
-=============================================================
-/sources/com/vzw/hss/mvm/feedback/FeedbackReportAProblem.java >>> getIntent().getStringExtra("ERROR_DATA")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.feedback.FeedbackReportAProblem
-#############################################################
-
-APP ID: com.vzw.hss.myverizon
-=============================================================
-/sources/com/vzw/hss/mvm/feedback/FeedbackReportAProblem.java >>> extras.getString("pagetype")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.feedback.FeedbackReportAProblem
-#############################################################
-
-APP ID: com.vzw.hss.myverizon
-============================================================
-/sources/com/vzw/hss/mvm/hybrid/main/WidgetMainActivity.java >>> WidgetMainActivity.this.getResources().getString(efn.f.webview_error_msg)
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.hybrid.main.WidgetMainActivity
-############################################################
-
-APP ID: com.vzw.hss.myverizon
-============================================================
-/sources/com/vzw/hss/mvm/hybrid/main/WidgetMainActivity.java >>> map.get(next)
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.hybrid.main.WidgetMainActivity
-############################################################
-
-APP ID: com.vzw.hss.myverizon
-============================================================
-/sources/com/vzw/hss/mvm/hybrid/main/WidgetMainActivity.java >>> activity3.getIntent().getStringExtra("pageName")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.hybrid.main.WidgetMainActivity
-############################################################
-
-APP ID: com.vzw.hss.myverizon
-============================================================
-/sources/com/vzw/hss/mvm/hybrid/main/WidgetMainActivity.java >>> intent.getStringExtra("pageName")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.hybrid.main.WidgetMainActivity
-############################################################
-
-APP ID: com.vzw.hss.myverizon
-============================================================
-/sources/com/vzw/hss/mvm/hybrid/main/WidgetMainActivity.java >>> intent2.getStringExtra(MVMRCConstants.KEY_SERVER)
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.hybrid.main.WidgetMainActivity
-############################################################
-
-APP ID: com.vzw.hss.myverizon
-============================================================
-/sources/com/vzw/hss/mvm/hybrid/main/WidgetMainActivity.java >>> Settings.Global.getString(getContentResolver(), "airplane_mode_on")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.hybrid.main.WidgetMainActivity
-############################################################
-
-APP ID: com.vzw.hss.myverizon
-============================================================
-/sources/com/vzw/hss/mvm/hybrid/main/WidgetMainActivity.java >>> Settings.System.getString(getContentResolver(), "airplane_mode_on")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.hybrid.main.WidgetMainActivity
-############################################################
-
-APP ID: com.vzw.hss.myverizon
-============================================================
-/sources/com/vzw/hss/mvm/hybrid/main/WidgetMainActivity.java >>> jSONObject.get(jSONObject.names().getString(i))
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.hybrid.main.WidgetMainActivity
-############################################################
-
-APP ID: com.vzw.hss.myverizon
-============================================================
-/sources/com/vzw/hss/mvm/hybrid/main/WidgetMainActivity.java >>> jSONObject.getString(APP_CONTEXT)
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.hybrid.main.WidgetMainActivity
-############################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================================
-/sources/com/vzw/hss/myverizon/ui/activities/LauncherActivity.java >>> getString(R.string.string_rationale_dialog_text_sms)
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.myverizon.ui.activities.LauncherActivity
-##################################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================================
-/sources/com/vzw/hss/myverizon/ui/activities/LauncherActivity.java >>> getString(R.string.string_rationale_dialog_text_sms_ged)
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.myverizon.ui.activities.LauncherActivity
-##################################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================================
-/sources/com/vzw/hss/myverizon/ui/activities/LauncherActivity.java >>> getString(R.string.string_rationale_dialog_text_phone)
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.myverizon.ui.activities.LauncherActivity
-##################################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================================
-/sources/com/vzw/hss/myverizon/ui/activities/LauncherActivity.java >>> getIntent().getStringExtra("pageType")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.myverizon.ui.activities.LauncherActivity
-##################################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================================
-/sources/com/vzw/hss/myverizon/ui/activities/LauncherActivity.java >>> getIntent().getExtras().getString("pushRedirect")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.myverizon.ui.activities.LauncherActivity
-##################################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================================
-/sources/com/vzw/hss/myverizon/ui/activities/LauncherActivity.java >>> getIntent().getStringExtra("pageName")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.myverizon.ui.activities.LauncherActivity
-##################################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================================
-/sources/com/vzw/hss/myverizon/ui/activities/LauncherActivity.java >>> extras.getString("pagetype")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.myverizon.ui.activities.LauncherActivity
-##################################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================================
-/sources/com/vzw/hss/myverizon/ui/activities/LauncherActivity.java >>> extras.getString("appcontext")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.myverizon.ui.activities.LauncherActivity
-##################################################################
-
-APP ID: com.vzw.hss.myverizon
-=======================================================================
-/sources/com/amazon/identity/auth/device/workflow/WorkflowActivity.java >>> getIntent().getData()
-Found potential vulnalabrity (Activity exported) >> com.amazon.identity.auth.device.workflow.WorkflowActivity
-#######################################################################
-
-APP ID: com.vzw.hss.myverizon
-=================================================================
-/sources/com/google/zxing/client/android/share/ShareActivity.java >>> intent.getData()
-Found potential vulnalabrity (Activity exported) >> com.google.zxing.client.android.share.ShareActivity
-#################################################################
-
-APP ID: com.vzw.hss.myverizon
-==========================================================================
-/sources/com/vzw/mobilefirst/commons/views/activities/WebViewActivity.java >>> intent.getParcelableExtra("IN_WEB_VIEW_EXTRA")
-Found potential vulnalabrity (Activity exported) >> com.vzw.mobilefirst.commons.views.activities.WebViewActivity
-##########################################################################
-
-APP ID: com.vzw.hss.myverizon
-====================================================================
-/sources/com/vzw/mobilefirst/setup/views/activity/SetUpActivity.java >>> getIntent().getExtras().getParcelable("ACTION")
-Found potential vulnalabrity (Activity exported) >> com.vzw.mobilefirst.setup.views.activity.SetUpActivity
-####################################################################
-
-APP ID: com.vzw.hss.myverizon
-====================================================================
-/sources/com/vzw/mobilefirst/setup/views/activity/SetUpActivity.java >>> getIntent().getBundleExtra(EXTRAPARAM).getSerializable("map")
-Found potential vulnalabrity (Activity exported) >> com.vzw.mobilefirst.setup.views.activity.SetUpActivity
-####################################################################
-
-APP ID: com.vzw.hss.myverizon
-===================================================================================
-/sources/com/vzw/mobilefirst/prepay/home/views/activities/PrepaySplashActivity.java >>> getIntent().getBundleExtra("extraparam").getSerializable("map")
-Found potential vulnalabrity (Activity exported) >> com.vzw.mobilefirst.prepay.home.views.activities.PrepaySplashActivity
-###################################################################################
-
-APP ID: com.vzw.hss.myverizon
-=====================================================================
-/sources/com/vzw/mobilefirst/ubiquitous/engage/SmartLinkActivity.java >>> intent.getData()
-Found potential vulnalabrity (Activity exported) >> com.vzw.mobilefirst.ubiquitous.engage.SmartLinkActivity
-#####################################################################
-
-APP ID: com.vzw.hss.myverizon
-==========================================================================
-/sources/com/vzw/mobilefirst/ubiquitous/views/activities/HomeActivity.java >>> intent.getData()
-Found potential vulnalabrity (Activity exported) >> com.vzw.mobilefirst.ubiquitous.views.activities.HomeActivity
-##########################################################################
-
-APP ID: com.vzw.hss.myverizon
-==========================================================================
-/sources/com/vzw/mobilefirst/ubiquitous/views/activities/HomeActivity.java >>> getIntent().getParcelableExtra(BaseActivity.EXTRA_LOGIN_RESPONSE)
-Found potential vulnalabrity (Activity exported) >> com.vzw.mobilefirst.ubiquitous.views.activities.HomeActivity
-##########################################################################
-
-APP ID: com.vzw.hss.myverizon
-=======================================================
-/sources/com/vzw/esim/activity/ConfirmPlanActivity.java >>> getIntent().getParcelableExtra("confirmPlanResponse")
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.ConfirmPlanActivity
-#######################################################
-
-APP ID: com.vzw.hss.myverizon
-==============================================================
-/sources/com/vzw/esim/activity/ActivationDeclinedActivity.java >>> CHECK!!!: getIntent().getExtras().getParcelable("falloutDetails")
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.ActivationDeclinedActivity
-##############################################################
-
-APP ID: com.vzw.hss.myverizon
-=========================================================
-/sources/com/vzw/esim/activity/HandleMmgNotification.java >>> getIntent().getData()
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.HandleMmgNotification
-#########################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================================
-/sources/com/vzw/esim/activity/EffectiveDateSelectionActivity.java >>> getIntent().getParcelableExtra("confirmPlanResponse")
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.EffectiveDateSelectionActivity
-##################################################################
-
-APP ID: com.vzw.hss.myverizon
-============================================================
-/sources/com/vzw/esim/activity/ExistingLineConfirmation.java >>> getIntent().getParcelableExtra(INTENT_EXTRA_SELECTED_DEVICE)
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.ExistingLineConfirmation
-############################################################
-
-APP ID: com.vzw.hss.myverizon
-======================================================
-/sources/com/vzw/esim/activity/ManagePlanActivity.java >>> getIntent().getParcelableExtra("changePlanResponse")
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.ManagePlanActivity
-######################################################
-
-APP ID: com.vzw.hss.myverizon
-=====================================================
-/sources/com/vzw/esim/activity/ActivatedPlanStat.java >>> bundle.getParcelable("rationaleDialogPage")
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.ActivatedPlanStat
-#####################################################
-
-APP ID: com.vzw.hss.myverizon
-=====================================================
-/sources/com/vzw/esim/activity/ActivatedPlanStat.java >>> bundle.getParcelable("reminderPage")
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.ActivatedPlanStat
-#####################################################
-
-APP ID: com.vzw.hss.myverizon
-=====================================================
-/sources/com/vzw/esim/activity/ActivatedPlanStat.java >>> bundle.getParcelable("failureDialogPage")
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.ActivatedPlanStat
-#####################################################
-
-APP ID: com.vzw.hss.myverizon
-=====================================================
-/sources/com/vzw/esim/activity/ActivatedPlanStat.java >>> bundle.getParcelable("permissionDeniedDialogPage")
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.ActivatedPlanStat
-#####################################################
-
-APP ID: com.vzw.hss.myverizon
-=====================================================
-/sources/com/vzw/esim/activity/ActivatedPlanStat.java >>> bundle.getParcelable("reminderSuccessDialog")
-Found potential vulnalabrity (Activity exported) >> com.vzw.esim.activity.ActivatedPlanStat
-#####################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================
-/sources/com/vzw/hss/mvm/phone/volte/VoLTETNC.java >>> message.getData()
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.phone.volte.VoLTETNC
-##################################################
-
-APP ID: com.vzw.hss.myverizon
-====================================================================
-/sources/com/vzw/hss/mvm/hybrid/receiver/ReceiveAliasFromiframe.java >>> getIntent().getData()
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.hybrid.receiver.ReceiveAliasFromiframe
-####################################################################
-
-APP ID: com.vzw.hss.myverizon
-============================================================
-/sources/com/vzw/hss/mvm/hybrid/main/WidgetMainActivity.java >>> getIntent().getBundleExtra(SetUpActivity.EXTRAPARAM).getSerializable("map")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.mvm.hybrid.main.WidgetMainActivity
-############################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================================
-/sources/com/vzw/hss/myverizon/ui/activities/LauncherActivity.java >>> getIntent().getData()
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.myverizon.ui.activities.LauncherActivity
-##################################################################
-
-APP ID: com.vzw.hss.myverizon
-==================================================================
-/sources/com/vzw/hss/myverizon/ui/activities/LauncherActivity.java >>> getIntent().getParcelableExtra("launchMFDeepLink")
-Found potential vulnalabrity (Activity exported) >> com.vzw.hss.myverizon.ui.activities.LauncherActivity
-##################################################################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dhn.java >>> new Intent is: showReview
-Found potential vulnalabrity (Activity exported) >> defpackage.dhn
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dnz.java >>> new Intent is: android.settings.SOUND_SETTINGS
-Found potential vulnalabrity (Activity exported) >> defpackage.dnz
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/djn.java >>> new Intent is: ready-to-accept-connection
-Found potential vulnalabrity (Activity exported) >> defpackage.djn
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dhw.java >>> new Intent is: wifireset
-Found potential vulnalabrity (Activity exported) >> defpackage.dhw
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dkh.java >>> new Intent is: alldone
-Found potential vulnalabrity (Activity exported) >> defpackage.dkh
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dkh.java >>> new Intent is: showReview
-Found potential vulnalabrity (Activity exported) >> defpackage.dkh
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dpi.java >>> new Intent is: android.settings.DISPLAY_SETTINGS
-Found potential vulnalabrity (Activity exported) >> defpackage.dpi
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dhc.java >>> new Intent is: restore-wifi-connection
-Found potential vulnalabrity (Activity exported) >> defpackage.dhc
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/pvq.java >>> new Intent is: com.vzw.vns.action.app.launch.finished
-Found potential vulnalabrity (Activity exported) >> defpackage.pvq
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/ecd.java >>> new Intent is: com.vzw.engage.action.registration.status
-Found potential vulnalabrity (Activity exported) >> defpackage.ecd
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dkw.java >>> new Intent is: UPDATE_ONE_TO_MANY_PROGRESS
-Found potential vulnalabrity (Activity exported) >> defpackage.dkw
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dkw.java >>> new Intent is: TOTAL_CONNECTION_COUNT
-Found potential vulnalabrity (Activity exported) >> defpackage.dkw
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/djq.java >>> new Intent is: UPDATE_ONE_TO_MANY_PROGRESS
-Found potential vulnalabrity (Activity exported) >> defpackage.djq
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dpv.java >>> new Intent is: android.intent.action.SET_WALLPAPER"), dpv.this.fJT.bbp().get("chooseWallpaper
-Found potential vulnalabrity (Activity exported) >> defpackage.dpv
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dhp.java >>> new Intent is: stop_sensor
-Found potential vulnalabrity (Activity exported) >> defpackage.dhp
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dhs.java >>> new Intent is: accessPointUpdate
-Found potential vulnalabrity (Activity exported) >> defpackage.dhs
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dmx.java >>> new Intent is: android.settings.USAGE_ACCESS_SETTINGS
-Found potential vulnalabrity (Activity exported) >> defpackage.dmx
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dot.java >>> new Intent is: android.settings.WIRELESS_SETTINGS
-Found potential vulnalabrity (Activity exported) >> defpackage.dot
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dgc.java >>> new Intent is: android.settings.WIRELESS_SETTINGS
-Found potential vulnalabrity (Activity exported) >> defpackage.dgc
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dou.java >>> new Intent is: android.settings.WIRELESS_SETTINGS
-Found potential vulnalabrity (Activity exported) >> defpackage.dou
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dgw.java >>> new Intent is: stop_sensor
-Found potential vulnalabrity (Activity exported) >> defpackage.dgw
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dia.java >>> new Intent is: enable_wifi
-Found potential vulnalabrity (Activity exported) >> defpackage.dia
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dhl.java >>> new Intent is: android.net.wifi.PICK_WIFI_NETWORK
-Found potential vulnalabrity (Activity exported) >> defpackage.dhl
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/efj.java >>> new Intent is: com.vzw.hss.mvm.SHOW_BACK
-Found potential vulnalabrity (Activity exported) >> defpackage.efj
-############################
-
-APP ID: com.vzw.hss.myverizon
-============================
-/sources/defpackage/dpk.java >>> new Intent is: android.settings.DISPLAY_SETTINGS
-Found potential vulnalabrity (Activity exported) >> defpackage.dpk
-############################
+APP ID: video.like
+===========================================
+/sources/sg/bigo/live/DeepLinkActivity.java >>> getIntent().getData()
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.DeepLinkActivity
+###########################################
+
+APP ID: video.like
+===========================================
+/sources/sg/bigo/live/DeepLinkActivity.java >>> URI > CHECK!!!: this.f.getParcelableExtra("android.intent.extra.STREAM")
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.DeepLinkActivity
+###########################################
+
+APP ID: video.like
+===========================================
+/sources/sg/bigo/live/DeepLinkActivity.java >>> this.f.getData()
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.DeepLinkActivity
+###########################################
+
+APP ID: video.like
+===========================================
+/sources/sg/bigo/live/DeepLinkActivity.java >>> this.f.getDataString()
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.DeepLinkActivity
+###########################################
+
+APP ID: video.like
+===========================================
+/sources/sg/bigo/live/DeepLinkActivity.java >>> intent.getData()
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.DeepLinkActivity
+###########################################
+
+APP ID: video.like
+===========================================
+/sources/sg/bigo/live/DeepLinkActivity.java >>> URI > CHECK!!!: this.f.getParcelableExtra("lp_cs")
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.DeepLinkActivity
+###########################################
+
+APP ID: video.like
+================================================
+/sources/com/yy/iheima/startup/MainActivity.java >>> mainActivity.getIntent().getSerializableExtra("key_message")
+Found potential vulnalabrity (Activity exported) >> com.yy.iheima.startup.MainActivity
+################################################
+
+APP ID: video.like
+============================================
+/sources/com/tencent/tauth/AuthActivity.java >>> getIntent().getData()
+Found potential vulnalabrity (Activity exported) >> com.tencent.tauth.AuthActivity
+############################################
+
+APP ID: video.like
+===========================================================================
+/sources/sg/bigo/sdk/libnotification/strategies/notify/TimeoutReceiver.java >>> new Intent is: sg.bigo.sdk.libnotification.timeout
+Found potential vulnalabrity (Activity exported) >> sg.bigo.sdk.libnotification.strategies.notify.TimeoutReceiver
+###########################################################################
+
+APP ID: video.like
+==========================================
+/sources/sg/bigo/live/FriendsActivity.java >>> new Intent is: video.like.new_chat_close
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.FriendsActivity
+##########################################
+
+APP ID: video.like
+==========================================
+/sources/sg/bigo/live/FriendsActivity.java >>> new Intent is: video.like.person_close
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.FriendsActivity
+##########################################
+
+APP ID: video.like
+==========================================
+/sources/sg/bigo/live/manager/video/c.java >>> new Intent is: video.like.action.NOTIFY_KANKAN_SNS_UNREAD_CHANGE
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.manager.video.c
+##########################################
+
+APP ID: video.like
+======================================
+/sources/sg/bigo/live/setting/z/w.java >>> new Intent is: video.like.action.LOCAL_LANGUAGE_CHANGE
+Found potential vulnalabrity (Activity exported) >> sg.bigo.live.setting.z.w
+######################################
 
