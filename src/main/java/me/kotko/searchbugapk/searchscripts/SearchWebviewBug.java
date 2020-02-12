@@ -54,6 +54,12 @@ public class SearchWebviewBug {
 
                                         String ParentActivity = "";
                                         String text = path+" >>> "+n.toString();
+
+                                        if(n.toString().matches(".*getStringExtra.*") && text.matches(".*(.*webview.*|.*url.*).*")){
+                                            text = "<span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
+                                        }
+
+
                                         if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text)) {
                                             try {
                                                 SaveReportBug.Save(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
