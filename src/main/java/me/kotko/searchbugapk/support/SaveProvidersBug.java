@@ -8,12 +8,12 @@ import java.util.ArrayList;
 public class SaveProvidersBug {
     static String FileReport = "/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/report.html";
 
-    public SaveProvidersBug(String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
+    public SaveProvidersBug(String hidden_block, String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
         saveHeaderLog(path, id_app);
         saveHeaderFile(path, id_app);
 
-        saveBodyLog(block, CurrentActivity, path, CurrentActivityName, ParentActivity);
-        saveBodyFile(block, CurrentActivity, path, CurrentActivityName, ParentActivity);
+        saveBodyLog(hidden_block, block, CurrentActivity, path, CurrentActivityName, ParentActivity);
+        saveBodyFile(hidden_block, block, CurrentActivity, path, CurrentActivityName, ParentActivity);
 
         saveFooterLog(path);
         saveFooterFile(path);
@@ -21,14 +21,13 @@ public class SaveProvidersBug {
     }
 
     public void saveFooterFile(String path) throws IOException {
-        writeFile(Strings.repeat("#", path.length()));
-        writeFile("");
+        writeFile("</div><br>");
     }
     public void saveFooterLog(String path) throws IOException {
         System.out.println(Strings.repeat("#", path.length()));
         System.out.println();
     }
-    public void saveBodyLog(String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity){
+    public void saveBodyLog(String hidden_block, String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity){
         System.out.println(block);
         if(!ParentActivity.isEmpty()){
 //            System.out.println("Found potential vulnalabrity (Activity exported) >> Parent  "+ParentActivity);
@@ -37,13 +36,11 @@ public class SaveProvidersBug {
         }
 
     }
-    public void saveBodyFile(String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity) throws IOException {
-        writeFile(block);
-        if(!ParentActivity.isEmpty()){
-//            writeFile("Found potential vulnalabrity (Activity exported) >> Parent  "+ParentActivity);
-        }else{
-//            writeFile("Found potential vulnalabrity (Activity exported) >> "+ CurrentActivityName);
-        }
+    public void saveBodyFile(String hidden_block, String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity) throws IOException {
+        writeFile("<div class=\"card-body\"><p>"+block+"</p>");
+        writeFile("<div style=\"display:none\">"+hidden_block+"</div>");
+
+        writeFile("</div>");
 
     }
 
@@ -53,9 +50,8 @@ public class SaveProvidersBug {
         System.out.println(Strings.repeat("=", path.length()));
     }
     public void saveHeaderFile(String path, String id_app) throws IOException {
-        writeFile("APP ID: " + id_app);
-//        writeFile(path);
-        writeFile(Strings.repeat("=", path.length()));
+        writeFile("<div class=\"card\">");
+        writeFile("<div class=\"card-header\"><strong>APP ID: </strong><span style=\"user-select: all;\">" + id_app+"</span>   <a target=\"_blank\"  href=\"https://play.google.com/store/apps/details?id="+id_app+"\"><em class=\"badge badge-info\">Google Play</em></a>  <b>Providers</b></div>");
     }
     public static void cleanFile() throws IOException {
         BufferedWriter writer = new BufferedWriter(new FileWriter(FileReport, false));

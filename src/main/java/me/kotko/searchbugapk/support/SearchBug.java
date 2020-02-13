@@ -26,9 +26,39 @@ public class SearchBug {
         String runs = "1";
 
 
-        if(runs.equals("12")){
-            arrlist.add("com.fungames.sniper3d");
-//            arrlist.add("com.weightwatchers.mobile");
+        if(runs.equals("1")){
+            arrlist.add("com.airbnb.android");
+            arrlist.add("com.graymatrix.did");
+            arrlist.add("io.voodoo.crowdcity");
+            arrlist.add("com.outfit7.movingeye.swampattack");
+            arrlist.add("tv.accedo.airtel.wynk");
+            arrlist.add("ru.ok.android");
+            arrlist.add("com.spotify.music");
+            arrlist.add("com.vimeo.android.videoapp");
+            arrlist.add("ru.ok.messages");
+            arrlist.add("ru.ok.android");
+            arrlist.add("com.dropbox.android");
+            arrlist.add("me.lyft.android");
+            arrlist.add("com.grab.food.dax");
+            arrlist.add("com.grabtaxi.passenger");
+            arrlist.add("com.pinterest");
+            arrlist.add("com.paypal.android.p2pmobile");
+            arrlist.add("com.paypal.here");
+            arrlist.add("com.paypal.merchant.client");
+            arrlist.add("com.snapchat.android");
+            arrlist.add("com.teslamotors.tesla");
+            arrlist.add("com.tinder");
+            arrlist.add("com.vkontakte.android");
+            arrlist.add("com.vk.admin");
+            arrlist.add("com.vk.quiz");
+            arrlist.add("com.xoom.android.app");
+            arrlist.add("com.venmo");
+            arrlist.add("com.grabtaxi.driver2");
+            arrlist.add("com.lyft.android.driver");
+            arrlist.add("com.fitbit.FitbitMobile");
+            arrlist.add("com.dropbox.paper");
+            arrlist.add("com.spotify.s4a");
+
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){
@@ -41,21 +71,21 @@ public class SearchBug {
 
         }
 //        System.out.println(arrlist);
-
+        SaveReportBug SaveReport = new SaveReportBug();
+        SaveReport.start();
         for (int counter = 0; counter < arrlist.size(); counter++) {
-            if(counter > 100 && counter <= 110) {
+//            if(counter >= 0 && counter <= 110) {
                 String id_app = arrlist.get(counter);
 
                 System.out.println(id_app + "  " + counter);
 
                 File AppDir = new File(Sources+id_app+"/");
-                SaveReportBug SaveReport = new SaveReportBug();
-                SaveReport.start();
-                Search(AppDir, id_app, counter+":"+id_app);
-                SaveReport.finish();
-            }
 
+                Search(AppDir, id_app, counter+":"+id_app);
+
+//            }
         }
+        SaveReport.finish();
 
 
 
@@ -70,14 +100,16 @@ public class SearchBug {
 
         SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
         SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
+//        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
+
 
 //        ArrayList ActivityListAll = ReadManifest.main(ManifestFile, id_app, true);
 
-        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
 
-//        ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
 
-//        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
+        ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
+
+        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
 
 //        System.out.println(counter);
 

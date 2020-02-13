@@ -80,7 +80,7 @@ public class ReadManifestProviders {
                                         }
                                         ActivityName = ActivityName.replace(".", "/");
                                         ActivityName = "/sources/" + ActivityName + ".java";
-                                        arrlist.add(ActivityName + " >> " + authorities);
+                                        arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
                                     }
                                 }else{
                                     if (element.getTagName().equals("intent-filter")) {
@@ -101,7 +101,7 @@ public class ReadManifestProviders {
                                                 }
                                                 ActivityName = ActivityName.replace(".", "/");
                                                 ActivityName = "/sources/"+ActivityName+".java";
-                                                arrlist.add(ActivityName + " >> " + authorities);
+                                                arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
                                             }else if((!enabled.equals("") && enabled.equals("true")) || (!enabled1.equals("") && enabled1.equals("true"))){
                                                 if(ActivityName.startsWith(".")){
                                                     ActivityName = ActivityName.substring(1);
@@ -110,7 +110,7 @@ public class ReadManifestProviders {
 
                                                 ActivityName = ActivityName.replace(".", "/");
                                                 ActivityName = "/sources/"+ActivityName+".java";
-                                                arrlist.add(ActivityName + " >> " + authorities);
+                                                arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
                                             }else if((!exported.equals("") && exported.equals("false")) || !exported1.equals("") && exported1.equals("false")){
 
                                             }else{
@@ -120,7 +120,7 @@ public class ReadManifestProviders {
                                                 }
                                                 ActivityName = ActivityName.replace(".", "/");
                                                 ActivityName = "/sources/"+ActivityName+".java";
-                                                arrlist.add(ActivityName + " >> " + authorities);
+                                                arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
                                             }
                                         }
                                     }else{
@@ -139,7 +139,7 @@ public class ReadManifestProviders {
                             }
                             ActivityName = ActivityName.replace(".", "/");
                             ActivityName = "/sources/" + ActivityName + ".java";
-                            arrlist.add(ActivityName + " >> " + authorities);
+                            arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
                         }else{
                             if(!permission.equals("") || !permission1.equals("")) {
 //                                if(ActivityName.startsWith(".")){
@@ -156,7 +156,7 @@ public class ReadManifestProviders {
                                 }
                                 ActivityName = ActivityName.replace(".", "/");
                                 ActivityName = "/sources/"+ActivityName+".java";
-                                arrlist.add(ActivityName + " >> " + authorities);
+                                arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
                             }else if((!enabled.equals("") && enabled.equals("true")) || (!enabled1.equals("") && enabled1.equals("true"))){
                                 if(ActivityName.startsWith(".")){
                                     ActivityName = ActivityName.substring(1);
@@ -164,7 +164,7 @@ public class ReadManifestProviders {
                                 }
                                 ActivityName = ActivityName.replace(".", "/");
                                 ActivityName = "/sources/"+ActivityName+".java";
-                                arrlist.add(ActivityName + " >> " + authorities);
+                                arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
                             }else if((!exported.equals("") && exported.equals("false")) || !exported1.equals("") && exported1.equals("false")){
                             }else{
                             }
