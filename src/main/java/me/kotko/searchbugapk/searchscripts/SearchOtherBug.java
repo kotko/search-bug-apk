@@ -19,7 +19,19 @@ public class SearchOtherBug {
     ArrayList<String> CallMethods = new ArrayList<String>();
     String excludeFields;
     ArrayList<String> NextLevelList = new ArrayList<String>();
-
+    public String MD5(String md5) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
+            byte[] array = md.digest(md5.getBytes());
+            StringBuffer sb = new StringBuffer();
+            for (int i = 0; i < array.length; ++i) {
+                sb.append(Integer.toHexString((array[i] & 0xFF) | 0x100).substring(1,3));
+            }
+            return sb.toString();
+        } catch (java.security.NoSuchAlgorithmException e) {
+        }
+        return null;
+    }
     public void SetOptionsSearch(){
         this.CallMethods.add("getParcelableExtra");
         this.CallMethods.add("getSerializableExtra");
@@ -81,11 +93,13 @@ public class SearchOtherBug {
                                             block = "CHECK!!!: " + n.toString();
                                         }
 
+
+                                        String text1 = MD5(block);
                                         String text = path+" >>> "+block;
 
-                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text) && !block.equals("")) {
+                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text1) && !block.equals("")) {
                                             try {
-                                                SaveReportBug.Save(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                new SaveReportBug(text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
 //                                                e.printStackTrace();
                                             }
@@ -130,9 +144,12 @@ public class SearchOtherBug {
 
                                                                 String ParentActivity = CurrentFilepath;
                                                                 String text = CurrentActivityFile+" >>> "+n.toString();
-                                                                if(!SaveReportBug.existInFile(text)){
+
+                                                                String text1 = MD5(text);
+
+                                                                if(!SaveReportBug.existInFile(text1)){
                                                                     try {
-                                                                        SaveReportBug.Save(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
+                                                                        new SaveReportBug(text1, text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
                                                                     } catch (IOException e) {
 //                                                                        e.printStackTrace();
                                                                     }

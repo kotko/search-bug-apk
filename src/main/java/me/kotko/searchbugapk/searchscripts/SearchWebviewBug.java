@@ -20,7 +20,19 @@ public class SearchWebviewBug {
     String excludeFields;
 //    ArrayList  NextLevelList;
     ArrayList<String> NextLevelList = new ArrayList<String>();
-
+    public String MD5(String md5) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
+            byte[] array = md.digest(md5.getBytes());
+            StringBuffer sb = new StringBuffer();
+            for (int i = 0; i < array.length; ++i) {
+                sb.append(Integer.toHexString((array[i] & 0xFF) | 0x100).substring(1,3));
+            }
+            return sb.toString();
+        } catch (java.security.NoSuchAlgorithmException e) {
+        }
+        return null;
+    }
     public void SetOptionsSearch(){
         this.CallMethods.add("getStringExtra");
         this.CallMethods.add("getQueryParameter");
@@ -59,10 +71,10 @@ public class SearchWebviewBug {
                                             text = path+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
                                         }
 
-
-                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text)) {
+                                        String text1 = MD5(text);
+                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text1)) {
                                             try {
-                                                SaveReportBug.Save(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                new SaveReportBug(text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
 //                                                e.printStackTrace();
                                             }
@@ -109,13 +121,13 @@ public class SearchWebviewBug {
                                                                 String text = CurrentActivityFile+" >>> "+n.toString();
 
                                                                 if(n.toString().matches(".*getStringExtra.*") && text.matches(".*(.*webview.*|.*url.*).*")){
-                                                                    text = path+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
+                                                                    text = CurrentActivityFile+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
                                                                 }
 
-
-                                                                if(!SaveReportBug.existInFile(text)){
+                                                                String text1 = MD5(text);
+                                                                if(!SaveReportBug.existInFile(text1)){
                                                                     try {
-                                                                        SaveReportBug.Save(text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
+                                                                        new SaveReportBug(text1, text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
                                                                     } catch (IOException e) {
 //                                                                        e.printStackTrace();
                                                                     }

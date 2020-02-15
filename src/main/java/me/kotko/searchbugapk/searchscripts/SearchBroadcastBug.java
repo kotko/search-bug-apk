@@ -19,6 +19,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -28,6 +30,21 @@ public class SearchBroadcastBug {
     ArrayList<String> excludeFields = new ArrayList<String>();
 //    String excludeFields;
     ArrayList<String> NextLevelList = new ArrayList<String>();
+
+    public String MD5(String md5) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
+            byte[] array = md.digest(md5.getBytes());
+            StringBuffer sb = new StringBuffer();
+            for (int i = 0; i < array.length; ++i) {
+                sb.append(Integer.toHexString((array[i] & 0xFF) | 0x100).substring(1,3));
+            }
+            return sb.toString();
+        } catch (java.security.NoSuchAlgorithmException e) {
+        }
+        return null;
+    }
+
 
     public void SetOptionsSearch(){
         excludeFields.add("android.intent.action.INSTALL_PACKAGE");
@@ -100,6 +117,12 @@ public class SearchBroadcastBug {
     public SearchBroadcastBug(File projectDir, String id_app, ArrayList ActivityList){
         SetOptionsSearch();
 
+        File searchDir = projectDir;
+
+//        List<String> myList = new ArrayList<String>(Arrays.asList(id_app.split("\\.")));
+//        String firstFolder = myList.get(0);
+//        searchDir = new File(projectDir.getPath()+"/sources/"+firstFolder+"/");
+
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
             try {
 //                if(ActivityList.contains(path)) {
@@ -119,11 +142,13 @@ public class SearchBroadcastBug {
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
+
+                                        String text1 = MD5(Action.toString());
                                         String ParentActivity = "";
                                         String text = path+" >>> "+"<b>new Intent is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+Action+"</span>";
-                                        if (!SaveReportBug.existInFile(text)) {
+                                        if (!SaveReportBug.existInFile(text1)) {
                                             try {
-                                                SaveReportBug.Save(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                new SaveReportBug(text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
 //                                                e.printStackTrace();
                                             }
@@ -138,38 +163,38 @@ public class SearchBroadcastBug {
                     }
 
 
-                    try {
-                        new VoidVisitorAdapter<Object>() {
-                            @Override
-                            public void visit(MethodCallExpr n, Object arg) {
-                                super.visit(n, arg);
-//                                System.out.println(n);
-                                Pattern p = Pattern.compile(".*setAction\\(\"(.*)\"\\)");
-                                Matcher m = p.matcher(n.toString());
-                                if(m.find()){
-                                    String Action = m.group(1);
-                                    if(!excludeFields.contains(Action)) {
-                                        WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
-                                        String CurrentActivity = WorkActivity.GetCurrentActivity();
-                                        String CurrentActivityName = WorkActivity.GetCurrentActivityName();
-
-                                        String ParentActivity = "";
-                                        String text = path + " >>> " + "<b>setAction is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+Action+"</span>";
-                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text)) {
-                                            try {
-                                                SaveReportBug.Save(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
-                                            } catch (IOException e) {
-//                                                e.printStackTrace();
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }.visit(StaticJavaParser.parse(file), null);
-                    } catch (ClassCastException |  StackOverflowError |  ParseProblemException | IndexOutOfBoundsException | IOException e) {
-//                        e.printStackTrace();
-
-                    }
+//                    try {
+//                        new VoidVisitorAdapter<Object>() {
+//                            @Override
+//                            public void visit(MethodCallExpr n, Object arg) {
+//                                super.visit(n, arg);
+////                                System.out.println(n);
+//                                Pattern p = Pattern.compile(".*setAction\\(\"(.*)\"\\)");
+//                                Matcher m = p.matcher(n.toString());
+//                                if(m.find()){
+//                                    String Action = m.group(1);
+//                                    if(!excludeFields.contains(Action)) {
+//                                        WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+//                                        String CurrentActivity = WorkActivity.GetCurrentActivity();
+//                                        String CurrentActivityName = WorkActivity.GetCurrentActivityName();
+//
+//                                        String ParentActivity = "";
+//                                        String text = path + " >>> " + "<b>setAction is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+Action+"</span>";
+//                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text)) {
+//                                            try {
+//                                                SaveReportBug.Save(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+//                                            } catch (IOException e) {
+////                                                e.printStackTrace();
+//                                            }
+//                                        }
+//                                    }
+//                                }
+//                            }
+//                        }.visit(StaticJavaParser.parse(file), null);
+//                    } catch (ClassCastException |  StackOverflowError |  ParseProblemException | IndexOutOfBoundsException | IOException e) {
+////                        e.printStackTrace();
+//
+//                    }
 
 
 
@@ -178,6 +203,6 @@ public class SearchBroadcastBug {
 
             }
 
-        }).explore(projectDir);
+        }).explore(searchDir);
     }
 }

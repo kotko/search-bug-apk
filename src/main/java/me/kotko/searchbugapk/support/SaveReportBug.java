@@ -23,28 +23,28 @@ public class SaveReportBug {
 
     static String FileReport = "/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/report.html";
 
-    public static void Save(String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
+    public SaveReportBug(String hidden_block, String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
         saveHeaderLog(path, id_app);
         saveHeaderFile(path, id_app);
 
-        saveBodyLog(block, CurrentActivity, path, CurrentActivityName, ParentActivity);
-        saveBodyFile(block, CurrentActivity, path, CurrentActivityName, ParentActivity);
+        saveBodyLog(hidden_block, block, CurrentActivity, path, CurrentActivityName, ParentActivity);
+        saveBodyFile(hidden_block, block, CurrentActivity, path, CurrentActivityName, ParentActivity);
 
         saveFooterLog(path);
         saveFooterFile(path);
 
     }
 
-    public static  void saveFooterFile(String path) throws IOException {
+    public void saveFooterFile(String path) throws IOException {
 //        writeFile("<p>"+Strings.repeat("#", path.length())+"</p>");
 //        writeFile("<br>");
         writeFile("</div><br>");
     }
-    public static  void saveFooterLog(String path) throws IOException {
+    public void saveFooterLog(String path) throws IOException {
         System.out.println(Strings.repeat("#", path.length()));
         System.out.println();
     }
-    public static void saveBodyLog(String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity){
+    public void saveBodyLog(String hidden_block, String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity){
         System.out.println(block);
         if(!ParentActivity.isEmpty()){
             System.out.println("Found potential vulnalabrity (Activity exported) >> Parent  "+ParentActivity);
@@ -53,8 +53,9 @@ public class SaveReportBug {
         }
 
     }
-    public static void saveBodyFile(String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity) throws IOException {
+    public void saveBodyFile(String hidden_block, String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity) throws IOException {
         writeFile("<div class=\"card-body\"><p>"+block+"</p>");
+        writeFile("<div style=\"display:none\">"+hidden_block+"</div>");
         if(!ParentActivity.isEmpty()){
             writeFile("<p class=\"text-info\"><b>Parent Activity name</b> >> "+ParentActivity+"</p>");
         }else{
@@ -64,12 +65,12 @@ public class SaveReportBug {
 
     }
 
-    public static void saveHeaderLog(String path, String id_app){
+    public void saveHeaderLog(String path, String id_app){
         System.out.println("APP ID: " + id_app);
 //        System.out.println(path);
         System.out.println(Strings.repeat("=", path.length()));
     }
-    public static void saveHeaderFile(String path, String id_app) throws IOException {
+    public void saveHeaderFile(String path, String id_app) throws IOException {
         writeFile("<div class=\"card\">");
         writeFile("<div class=\"card-header\"><strong>APP ID: </strong><span style=\"user-select: all;\">" + id_app+"</span>   <a target=\"_blank\"  href=\"https://play.google.com/store/apps/details?id="+id_app+"\"><em class=\"badge badge-info\">Google Play</em></a></div>");
 //        writeFile(path);
@@ -85,10 +86,10 @@ public class SaveReportBug {
         writer.append(text+"\n");
         writer.close();
     }
-    public void start() throws IOException {
+    public static void start() throws IOException {
         writeFile("<html><head><title>REPORT bugs</title><link rel=\"stylesheet\" href=\"https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css\" integrity=\"sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh\" crossorigin=\"anonymous\"><body>");
     }
-    public void finish() throws IOException {
+    public static void finish() throws IOException {
         writeFile("</body></html>");
     }
     public static Boolean existInFile(String text){
@@ -106,7 +107,7 @@ public class SaveReportBug {
             System.out.println(e.getMessage());
         }
 
-        if (fileContents.contains(text)) {
+        if (fileContents.contains("<div style=\"display:none\">"+text+"</div>")) {
             return true;
         }else{
             return false;
