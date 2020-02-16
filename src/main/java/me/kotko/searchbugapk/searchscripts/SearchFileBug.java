@@ -18,7 +18,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class SearchFileBug {
-    Boolean parentSearch = true;
+    Boolean parentSearch = false;
     ArrayList<String> CallMethods = new ArrayList<String>();
     ArrayList<String> excludeFields = new ArrayList<String>();
     //    String excludeFields;
@@ -33,7 +33,7 @@ public class SearchFileBug {
 
 
     public void SetOptionsSearch(){
-
+        this.CallMethods.add("openFileOutput");
 //        this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
     }
 
@@ -60,18 +60,14 @@ public class SearchFileBug {
                                 Pattern p = Pattern.compile(".*new File(.*)");
                                 Matcher m = p.matcher(n.toString());
                                 if(m.find()){
-                                    String Action = m.group(1);
+//                                    if (CallMethods.contains(n.getNameAsString())) {
+//                                    String Action = m.group(1);
 
     //                                   System.out.println(Action);
     //                                if(!excludeFields.contains(Action) && !Action.matches(".*com\\.huawei\\.android.*") && !Action.matches(".*appmonet-broadcast.*") && !Action.matches(".*com\\.appboy.*") && !Action.matches(".*com\\.facebook.*") && !Action.matches(".*com\\.google\\.firebase.*") && !Action.matches(".*android\\.intent\\.action\\.(DIAL|MAIN|GET_CONTENT|INSERT|VIEW|PICK|SEND|EDIT).*") && !Action.matches(".*com\\.google\\.android.*")){
                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
-
-
-
-
-
                                         String ParentActivity = "";
                                         String text = path+" >>> "+"<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+n.toString()+"</span>";
                                          String text1 = MD5(text);
@@ -124,7 +120,7 @@ public class SearchFileBug {
 
 //                                                            String text1 = MD5(n.toString());
 
-                                                            String ParentActivity = CurrentFilepath;
+                                                            String ParentActivity = CurrentFilepath.replace(".java", "").replace("/", ".").replace(".sources.", "");
                                                             String text = CurrentActivityFile+" >>> "+"<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+n.toString()+"</span>";
                                                             String text1 = MD5(text);
                                                             if (!SaveReportBug.existInFile(text1)) {

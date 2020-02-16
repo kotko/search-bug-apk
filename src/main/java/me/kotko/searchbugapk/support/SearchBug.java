@@ -26,7 +26,7 @@ public class SearchBug {
         String runs = "1";
 
 
-        if(runs.equals("1")){
+        if(runs.equals("12")){
             arrlist.add("com.roidapp.photogrid");
         }else{
             File file = new File(Sources);

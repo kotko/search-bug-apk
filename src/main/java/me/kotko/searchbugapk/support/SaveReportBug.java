@@ -57,7 +57,8 @@ public class SaveReportBug {
         writeFile("<div class=\"card-body\"><p>"+block+"</p>");
         writeFile("<div style=\"display:none\">"+hidden_block+"</div>");
         if(!ParentActivity.isEmpty()){
-            writeFile("<p class=\"text-info\"><b>Parent Activity name</b> >> "+ParentActivity+"</p>");
+//            writeFile("<p class=\"text-info\"><b>Parent Activity name</b> >> "+ParentActivity+"</p>");
+            writeFile("<p class=\"text-info\"><b>Parent Activity name</b> >> <span style=\"user-select: all;\">"+ ParentActivity+"</span></p>");
         }else{
             writeFile("<p class=\"text-info\"><b>Activity name</b> >> <span style=\"user-select: all;\">"+ CurrentActivityName+"</span></p>");
         }
