@@ -11,6 +11,8 @@ import com.github.javaparser.resolution.MethodUsage;
 import com.github.javaparser.symbolsolver.javaparsermodel.contexts.MethodCallExprContext;
 import com.github.javaparser.symbolsolver.javaparsermodel.contexts.ObjectCreationContext;
 import com.github.javaparser.symbolsolver.resolution.MethodResolutionLogic;
+import com.google.common.base.Charsets;
+import com.google.common.io.Files;
 import me.kotko.searchbugapk.support.*;
 
 import java.io.File;
@@ -22,7 +24,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class SearchFileBug {
-    Boolean parentSearch = true;
+    Boolean parentSearch = false;
     ArrayList<String> CallMethods = new ArrayList<String>();
     ArrayList<String> excludeFields = new ArrayList<String>();
     //    String excludeFields;
@@ -62,7 +64,14 @@ public class SearchFileBug {
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
                                         String ParentActivity = "";
-                                        String content = n.getParentNode().toString();
+                                        String content = n.getParentNode().toString().replace("Optional[", "");
+//                                        System.out.println(projectDir+path);
+//                                        String content = null;
+//                                        try {
+//                                            content = Files.asCharSource(new File(projectDir+path), Charsets.UTF_8).read();
+//                                        } catch (IOException e) {
+//                                            e.printStackTrace();
+//                                        }
                                         String text = path + " >>> " + "<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" +foundtext + "</span>";
                                         String text1 = SearchBug.MD5(text);
                                         if (!SaveReportBug.existInFile(text1)) {

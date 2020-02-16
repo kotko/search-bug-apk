@@ -72,92 +72,44 @@ public class ReadManifest {
                                         arrlist.add(ActivityName);
                                     }
                                 }else{
+                                    Boolean added = false;
                                     if (element.getTagName().equals("intent-filter")) {
-                                        if(!arrlist.contains(ActivityName)){ // && !exported.equals("false")
-                                            if((!exported.equals("") && exported.equals("true")) || (!exported1.equals("") && exported1.equals("true"))) {
-                                                if(ActivityName.startsWith(".")){
-                                                    ActivityName = ActivityName.substring(1);
-                                                    ActivityName = id_app+"."+ActivityName;
-                                                }
-                                                ActivityName = ActivityName.replace(".", "/");
-                                                ActivityName = "/sources/"+ActivityName+".java";
-                                                arrlist.add(ActivityName);
-                                            }else if((!enabled.equals("") && enabled.equals("true")) || (!enabled1.equals("") && enabled1.equals("true"))){
-                                                if(ActivityName.startsWith(".")){
-                                                    ActivityName = ActivityName.substring(1);
-                                                    ActivityName = id_app+"."+ActivityName;
-                                                }
+                                        added = true;
+                                    }
+                                    if(enabled.equals("")){
+                                        added = true;
+                                    }
+                                    if(enabled.equals("true")) {
+                                        added = true;
+                                    }
+                                    if(permission.equals("")){
+                                        added = true;
+                                    }
+                                    if(exported.equals("false")) {
+                                        added = false;
+                                    }
+                                    if(!permission.equals("")){
+                                        added = false;
+                                    }
+                                    if(enabled.equals("false")) {
+                                        added = false;
+                                    }
 
-                                                ActivityName = ActivityName.replace(".", "/");
-                                                ActivityName = "/sources/"+ActivityName+".java";
-                                                arrlist.add(ActivityName);
-                                            }else if(!permission.equals("") || !permission1.equals("")) {
-                                                if(ActivityName.startsWith(".")){
-                                                    ActivityName = ActivityName.substring(1);
-                                                    ActivityName = id_app+"."+ActivityName;
-                                                }
-
-                                                ActivityName = ActivityName.replace(".", "/");
-                                                ActivityName = "/sources/" + ActivityName + ".java";
-                                                arrlist.add(ActivityName);
-                                            }else if((!exported.equals("") && exported.equals("false")) || !exported1.equals("") && exported1.equals("false")){
-
-                                            }else{
-                                                if(ActivityName.startsWith(".")){
-                                                    ActivityName = ActivityName.substring(1);
-                                                    ActivityName = id_app+"."+ActivityName;
-                                                }
-                                                ActivityName = ActivityName.replace(".", "/");
-                                                ActivityName = "/sources/"+ActivityName+".java";
-                                                arrlist.add(ActivityName);
-                                            }
+                                    if(!arrlist.contains(ActivityName) && added.booleanValue()){
+                                        if(ActivityName.startsWith(".")){
+                                            ActivityName = ActivityName.substring(1);
+                                            ActivityName = id_app+"."+ActivityName;
                                         }
-                                    }else{
+                                        ActivityName = ActivityName.replace(".", "/");
+                                        ActivityName = "/sources/"+ActivityName+".java";
+                                        //                                                arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
+                                        arrlist.add(ActivityName);
+
                                     }
                                 }
                             }
                         }
                     }catch (Exception e) {
-
-                    }
-                    if(!arrlist.contains(ActivityName)) {
-                        if(getAll){
-                            if (ActivityName.startsWith(".")) {
-                                ActivityName = ActivityName.substring(1);
-                                ActivityName = id_app + "." + ActivityName;
-                            }
-                            ActivityName = ActivityName.replace(".", "/");
-                            ActivityName = "/sources/" + ActivityName + ".java";
-                            arrlist.add(ActivityName);
-                        }else{
-                            if((!exported.equals("") && exported.equals("true")) || (!exported1.equals("") && exported1.equals("true"))) {
-                                if(ActivityName.startsWith(".")){
-                                    ActivityName = ActivityName.substring(1);
-                                    ActivityName = id_app+"."+ActivityName;
-                                }
-                                ActivityName = ActivityName.replace(".", "/");
-                                ActivityName = "/sources/"+ActivityName+".java";
-                                arrlist.add(ActivityName);
-                            }else if((!enabled.equals("") && enabled.equals("true")) || (!enabled1.equals("") && enabled1.equals("true"))){
-                                if(ActivityName.startsWith(".")){
-                                    ActivityName = ActivityName.substring(1);
-                                    ActivityName = id_app+"."+ActivityName;
-                                }
-                                ActivityName = ActivityName.replace(".", "/");
-                                ActivityName = "/sources/"+ActivityName+".java";
-                                arrlist.add(ActivityName);
-                            }else if(!permission.equals("") || !permission1.equals("")) {
-                                if(ActivityName.startsWith(".")){
-                                    ActivityName = ActivityName.substring(1);
-                                    ActivityName = id_app+"."+ActivityName;
-                                }
-                                ActivityName = ActivityName.replace(".", "/");
-                                ActivityName = "/sources/" + ActivityName + ".java";
-                                arrlist.add(ActivityName);
-                            }else if((!exported.equals("") && exported.equals("false")) || !exported1.equals("") && exported1.equals("false")){
-                            }else{
-                            }
-                        }
 
                     }
                 }

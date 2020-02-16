@@ -66,7 +66,7 @@ public class SaveReportBug {
                 "          <span aria-hidden=\"true\">&times;</span>\n" +
                 "        </button>\n" +
                 "      </div>\n" +
-                "      <div class=\"modal-body\"><pre><code class=\"Java\">"+content+"</code></pre></div>\n" +
+                "      <div class=\"modal-body\"><pre><code class=\"java\">"+content+"</code></pre></div>\n" +
                 "      <div class=\"modal-footer\">\n" +
                 "        <button type=\"button\" class=\"btn btn-secondary\" data-dismiss=\"modal\">Close</button>\n" +
                 "        <button type=\"button\" class=\"btn btn-primary\">Save changes</button>\n" +
@@ -75,7 +75,7 @@ public class SaveReportBug {
                 "  </div>\n" +
                 "</div><button type=\"button\" class=\"btn btn-primary\" data-toggle=\"modal\" data-target=\"#id_"+MD5(block)+"\">\n" +
                 "  Get code\n" +
-                "</button>");
+                "</button><br><br>");
 
         writeFile("<div style=\"display:none\">"+hidden_block+"</div>");
         if(!ParentActivity.isEmpty()){

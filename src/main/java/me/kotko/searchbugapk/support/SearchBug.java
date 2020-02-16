@@ -72,11 +72,18 @@ public class SearchBug {
         ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app, false);
 
 //        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
-        SearchFileBug SearchFile = new SearchFileBug(projectDir, id_app, ActivityList);
+//        SearchFileBug SearchFile = new SearchFileBug(projectDir, id_app, ActivityList);
+
 //        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
+
 //        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
+
 //        ArrayList ActivityListAll = ReadManifest.main(ManifestFile, id_app, true);
+
 //        ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
 //        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
+
+        ArrayList ServicesList = ReadManifestServices.main(ManifestFile, id_app, false);
+        SearchServicesBug SearchServices = new SearchServicesBug(projectDir, id_app, ServicesList);
     }
 }
