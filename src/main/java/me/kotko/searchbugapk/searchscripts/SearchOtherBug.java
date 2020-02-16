@@ -4,10 +4,7 @@ import com.github.javaparser.ParseProblemException;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
-import me.kotko.searchbugapk.support.DirExplorer;
-import me.kotko.searchbugapk.support.SaveReportBug;
-import me.kotko.searchbugapk.support.SearchInNextLevel;
-import me.kotko.searchbugapk.support.WorkActivity;
+import me.kotko.searchbugapk.support.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -94,12 +91,12 @@ public class SearchOtherBug {
                                         }
 
 
-                                        String text1 = MD5(block);
+                                        String text1 = SearchBug.MD5(block);
                                         String text = path+" >>> "+block;
-
+                                        String content = n.getParentNode().toString();
                                         if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text1) && !block.equals("")) {
                                             try {
-                                                new SaveReportBug(text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
 //                                                e.printStackTrace();
                                             }
@@ -146,10 +143,10 @@ public class SearchOtherBug {
                                                                 String text = CurrentActivityFile+" >>> "+n.toString();
 
                                                                 String text1 = MD5(text);
-
+                                                                String content = n.getParentNode().toString();
                                                                 if(!SaveReportBug.existInFile(text1)){
                                                                     try {
-                                                                        new SaveReportBug(text1, text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
+                                                                        new SaveReportBug(content, text1, text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
                                                                     } catch (IOException e) {
 //                                                                        e.printStackTrace();
                                                                     }

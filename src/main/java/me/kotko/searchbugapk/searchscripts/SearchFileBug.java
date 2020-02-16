@@ -11,10 +11,7 @@ import com.github.javaparser.resolution.MethodUsage;
 import com.github.javaparser.symbolsolver.javaparsermodel.contexts.MethodCallExprContext;
 import com.github.javaparser.symbolsolver.javaparsermodel.contexts.ObjectCreationContext;
 import com.github.javaparser.symbolsolver.resolution.MethodResolutionLogic;
-import me.kotko.searchbugapk.support.DirExplorer;
-import me.kotko.searchbugapk.support.SaveReportBug;
-import me.kotko.searchbugapk.support.SearchInNextLevel;
-import me.kotko.searchbugapk.support.WorkActivity;
+import me.kotko.searchbugapk.support.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -25,18 +22,14 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class SearchFileBug {
-    Boolean parentSearch = false;
+    Boolean parentSearch = true;
     ArrayList<String> CallMethods = new ArrayList<String>();
     ArrayList<String> excludeFields = new ArrayList<String>();
     //    String excludeFields;
     ArrayList<String> NextLevelList = new ArrayList<String>();
 
 
-    public String MD5(String str) {
-        byte[] encodedBytes = Base64.getEncoder().encode(str.getBytes());
-//            System.out.println("encodedBytes " + new String(encodedBytes));
-        return new String(encodedBytes);
-    }
+
 
 
     public void SetOptionsSearch(){
@@ -62,18 +55,19 @@ public class SearchFileBug {
                             @Override
                             public void visit(ObjectCreationExpr n, Object arg) {
                                 super.visit(n, arg);
-
-                                    if(n.toString().matches(".*new File\\((.*)\\)")){
+//                                    System.out.println(n.getTypeAsString());
+                                    if(n.getTypeAsString().equals("File")){
                                         String foundtext = n.toString();
                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
                                         String ParentActivity = "";
+                                        String content = n.getParentNode().toString();
                                         String text = path + " >>> " + "<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" +foundtext + "</span>";
-                                        String text1 = MD5(text);
+                                        String text1 = SearchBug.MD5(text);
                                         if (!SaveReportBug.existInFile(text1)) {
                                             try {
-                                                new SaveReportBug(text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
                                                 //                                                e.printStackTrace();
                                             }
@@ -102,13 +96,11 @@ public class SearchFileBug {
                                             try {
                                                 new VoidVisitorAdapter<Object>() {
                                                     @Override
-                                                    public void visit(MethodCallExpr n, Object arg) {
+                                                    public void visit(ObjectCreationExpr n, Object arg) {
                                                         super.visit(n, arg);
 
-                                                        Pattern p = Pattern.compile(".*new File(.*)");
-                                                        Matcher m = p.matcher(n.toString());
-                                                        if(m.find()){
-                                                            String Action = m.group(1);
+                                                        if(n.getTypeAsString().equals("File")){
+                                                            String foundtext = n.toString();
                                                             //                                   System.out.println(Action);
                                                             //                                if(!excludeFields.contains(Action) && !Action.matches(".*com\\.huawei\\.android.*") && !Action.matches(".*appmonet-broadcast.*") && !Action.matches(".*com\\.appboy.*") && !Action.matches(".*com\\.facebook.*") && !Action.matches(".*com\\.google\\.firebase.*") && !Action.matches(".*android\\.intent\\.action\\.(DIAL|MAIN|GET_CONTENT|INSERT|VIEW|PICK|SEND|EDIT).*") && !Action.matches(".*com\\.google\\.android.*")){
                                                             WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
@@ -117,13 +109,13 @@ public class SearchFileBug {
 
 
 //                                                            String text1 = MD5(n.toString());
-
+                                                            String content = n.getParentNode().toString().replace("Optional[", "");;
                                                             String ParentActivity = CurrentFilepath.replace(".java", "").replace("/", ".").replace(".sources.", "");
-                                                            String text = CurrentActivityFile+" >>> "+"<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+n.toString()+"</span>";
-                                                            String text1 = MD5(text);
+                                                            String text = CurrentActivityFile+" >>> "+"<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+foundtext+"</span>";
+                                                            String text1 = SearchBug.MD5(text);
                                                             if (!SaveReportBug.existInFile(text1)) {
                                                                 try {
-                                                                    new SaveReportBug(text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                                    new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                                                 } catch (IOException e) {
                                                                     //                                                e.printStackTrace();
                                                                 }

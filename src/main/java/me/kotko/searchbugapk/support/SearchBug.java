@@ -7,9 +7,17 @@ import java.io.*;
 import java.time.format.SignStyle;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.HashMap;
 
 public class SearchBug {
+
+    public static String MD5(String str) {
+        byte[] encodedBytes = Base64.getEncoder().encode(str.getBytes());
+//            System.out.println("encodedBytes " + new String(encodedBytes));
+        return new String(encodedBytes);
+    }
+
     public static String USERNAME = "kot0x1";
 
 
@@ -26,7 +34,7 @@ public class SearchBug {
         String runs = "1";
 
 
-        if(runs.equals("1")){
+        if(runs.equals("12")){
             arrlist.add("com.jb.gokeyboard");
         }else{
             File file = new File(Sources);

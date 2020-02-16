@@ -8,27 +8,29 @@ import java.util.ArrayList;
 public class SaveReportBug {
 
 
-//    <div class="card">
-//  <div class="card-header">
-//    Quote
-//            </div>
-//  <div class="card-body">
-//    <blockquote class="blockquote mb-0">
-//    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
-//      <footer class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite></footer>
-//    </blockquote>
-//  </div>
-//</div>
+    public String MD5(String md5) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
+            byte[] array = md.digest(md5.getBytes());
+            StringBuffer sb = new StringBuffer();
+            for (int i = 0; i < array.length; ++i) {
+                sb.append(Integer.toHexString((array[i] & 0xFF) | 0x100).substring(1,3));
+            }
+            return sb.toString();
+        } catch (java.security.NoSuchAlgorithmException e) {
+        }
+        return null;
+    }
 
 
     static String FileReport = "/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/report.html";
 
-    public SaveReportBug(String hidden_block, String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
+    public SaveReportBug(String content, String hidden_block, String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
         saveHeaderLog(path, id_app);
         saveHeaderFile(path, id_app);
 
         saveBodyLog(hidden_block, block, CurrentActivity, path, CurrentActivityName, ParentActivity);
-        saveBodyFile(hidden_block, block, CurrentActivity, path, CurrentActivityName, ParentActivity);
+        saveBodyFile(content, hidden_block, block, CurrentActivity, path, CurrentActivityName, ParentActivity);
 
         saveFooterLog(path);
         saveFooterFile(path);
@@ -53,8 +55,28 @@ public class SaveReportBug {
         }
 
     }
-    public void saveBodyFile(String hidden_block, String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity) throws IOException {
+    public void saveBodyFile(String content, String hidden_block, String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity) throws IOException {
         writeFile("<div class=\"card-body\"><p>"+block+"</p>");
+        writeFile("<div class=\"modal fade\" id=\"id_"+MD5(block)+"\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"exampleModalLongTitle\" aria-hidden=\"true\">\n" +
+                "  <div class=\"modal-dialog\" role=\"document\">\n" +
+                "    <div class=\"modal-content\">\n" +
+                "      <div class=\"modal-header\">\n" +
+                "        <h5 class=\"modal-title\" id=\"exampleModalLongTitle\">Modal title</h5>\n" +
+                "        <button type=\"button\" class=\"close\" data-dismiss=\"modal\" aria-label=\"Close\">\n" +
+                "          <span aria-hidden=\"true\">&times;</span>\n" +
+                "        </button>\n" +
+                "      </div>\n" +
+                "      <div class=\"modal-body\"><pre><code class=\"Java\">"+content+"</code></pre></div>\n" +
+                "      <div class=\"modal-footer\">\n" +
+                "        <button type=\"button\" class=\"btn btn-secondary\" data-dismiss=\"modal\">Close</button>\n" +
+                "        <button type=\"button\" class=\"btn btn-primary\">Save changes</button>\n" +
+                "      </div>\n" +
+                "    </div>\n" +
+                "  </div>\n" +
+                "</div><button type=\"button\" class=\"btn btn-primary\" data-toggle=\"modal\" data-target=\"#id_"+MD5(block)+"\">\n" +
+                "  Get code\n" +
+                "</button>");
+
         writeFile("<div style=\"display:none\">"+hidden_block+"</div>");
         if(!ParentActivity.isEmpty()){
 //            writeFile("<p class=\"text-info\"><b>Parent Activity name</b> >> "+ParentActivity+"</p>");
@@ -88,7 +110,21 @@ public class SaveReportBug {
         writer.close();
     }
     public static void start() throws IOException {
-        writeFile("<html><head><title>REPORT bugs</title><link rel=\"stylesheet\" href=\"https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css\" integrity=\"sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh\" crossorigin=\"anonymous\"><body>");
+        writeFile("<html><head><title>REPORT bugs</title><script\n" +
+                " charset=\"UTF-8\"\n" +
+                " src=\"https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/languages/go.min.js\"></script><link rel=\"stylesheet\"\n" +
+                "      href=\"//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/styles/default.min.css\">\n" +
+                "<script src=\"//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js\"></script><script src=\"https://code.jquery.com/jquery-3.4.1.slim.min.js\" integrity=\"sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n\" crossorigin=\"anonymous\"></script>\n" +
+                "<script src=\"https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js\" integrity=\"sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo\" crossorigin=\"anonymous\"></script>\n" +
+                "<script src=\"https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js\" integrity=\"sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6\" crossorigin=\"anonymous\"></script><link rel=\"stylesheet\" href=\"https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css\" integrity=\"sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh\" crossorigin=\"anonymous\">" +
+                "<style>.modal-dialog{max-width:880px;}</style><script>" +
+                "document.addEventListener('DOMContentLoaded', (event) => {\n" +
+                "  document.querySelectorAll('pre code').forEach((block) => {\n" +
+                "    hljs.highlightBlock(block);\n" +
+                "  });\n" +
+                "});" +
+                "</script>" +
+                "<body>");
     }
     public static void finish() throws IOException {
         writeFile("</body></html>");

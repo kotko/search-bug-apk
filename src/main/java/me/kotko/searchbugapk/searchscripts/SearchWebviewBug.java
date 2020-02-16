@@ -5,10 +5,7 @@ import com.github.javaparser.SimpleCharStream;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
-import me.kotko.searchbugapk.support.DirExplorer;
-import me.kotko.searchbugapk.support.SaveReportBug;
-import me.kotko.searchbugapk.support.SearchInNextLevel;
-import me.kotko.searchbugapk.support.WorkActivity;
+import me.kotko.searchbugapk.support.*;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -20,19 +17,7 @@ public class SearchWebviewBug {
     String excludeFields;
 //    ArrayList  NextLevelList;
     ArrayList<String> NextLevelList = new ArrayList<String>();
-    public String MD5(String md5) {
-        try {
-            java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
-            byte[] array = md.digest(md5.getBytes());
-            StringBuffer sb = new StringBuffer();
-            for (int i = 0; i < array.length; ++i) {
-                sb.append(Integer.toHexString((array[i] & 0xFF) | 0x100).substring(1,3));
-            }
-            return sb.toString();
-        } catch (java.security.NoSuchAlgorithmException e) {
-        }
-        return null;
-    }
+
     public void SetOptionsSearch(){
         this.CallMethods.add("getStringExtra");
         this.CallMethods.add("getQueryParameter");
@@ -70,11 +55,11 @@ public class SearchWebviewBug {
                                         if(n.toString().matches(".*getStringExtra.*") && text.matches(".*(.*file.*|.*path.*|.*webview.*|.*url.*).*")){
                                             text = path+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
                                         }
-
-                                        String text1 = MD5(text);
+                                        String content = n.getParentNode().toString();
+                                        String text1 = SearchBug.MD5(text);
                                         if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text1)) {
                                             try {
-                                                new SaveReportBug(text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {
 //                                                e.printStackTrace();
                                             }
@@ -124,10 +109,11 @@ public class SearchWebviewBug {
                                                                     text = CurrentActivityFile+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
                                                                 }
 
-                                                                String text1 = MD5(text);
+                                                                String text1 = SearchBug.MD5(text);
+                                                                String content = n.getParentNode().toString();
                                                                 if(!SaveReportBug.existInFile(text1)){
                                                                     try {
-                                                                        new SaveReportBug(text1, text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
+                                                                        new SaveReportBug(content, text1, text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
                                                                     } catch (IOException e) {
 //                                                                        e.printStackTrace();
                                                                     }

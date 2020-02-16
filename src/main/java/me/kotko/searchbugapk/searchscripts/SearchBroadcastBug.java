@@ -10,10 +10,7 @@ import com.github.javaparser.ast.expr.*;
 import com.github.javaparser.ast.stmt.ExpressionStmt;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
 import com.github.javaparser.utils.ClassUtils;
-import me.kotko.searchbugapk.support.DirExplorer;
-import me.kotko.searchbugapk.support.SaveReportBug;
-import me.kotko.searchbugapk.support.SearchInNextLevel;
-import me.kotko.searchbugapk.support.WorkActivity;
+import me.kotko.searchbugapk.support.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -31,19 +28,7 @@ public class SearchBroadcastBug {
 //    String excludeFields;
     ArrayList<String> NextLevelList = new ArrayList<String>();
 
-    public String MD5(String md5) {
-        try {
-            java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
-            byte[] array = md.digest(md5.getBytes());
-            StringBuffer sb = new StringBuffer();
-            for (int i = 0; i < array.length; ++i) {
-                sb.append(Integer.toHexString((array[i] & 0xFF) | 0x100).substring(1,3));
-            }
-            return sb.toString();
-        } catch (java.security.NoSuchAlgorithmException e) {
-        }
-        return null;
-    }
+
 
 
     public void SetOptionsSearch(){
@@ -132,28 +117,30 @@ public class SearchBroadcastBug {
                             @Override
                             public void visit(ObjectCreationExpr n, Object arg) {
                                 super.visit(n, arg);
-                                Pattern p = Pattern.compile(".*new Intent\\(\"(.*)\"\\)");
-                                Matcher m = p.matcher(n.toString());
-                                if(m.find()){
-                                   String Action = m.group(1);
-//                                   System.out.println(Action);
-                                   if(!excludeFields.contains(Action) && !Action.matches(".*com\\.huawei\\.android.*") && !Action.matches(".*appmonet-broadcast.*") && !Action.matches(".*com\\.appboy.*") && !Action.matches(".*com\\.facebook.*") && !Action.matches(".*com\\.google\\.firebase.*") && !Action.matches(".*android\\.intent\\.action\\.(DIAL|MAIN|GET_CONTENT|INSERT|VIEW|PICK|SEND|EDIT).*") && !Action.matches(".*com\\.google\\.android.*")){
-                                        WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
-                                        String CurrentActivity = WorkActivity.GetCurrentActivity();
-                                        String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
+                                if(n.getTypeAsString().equals("Intent")){
+                                    Pattern p = Pattern.compile(".*new Intent\\(\"(.*)\"\\)");
+                                    Matcher m = p.matcher(n.toString());
+                                     if(m.find()) {
+                                        String Action = m.group(1);
+                                         if (!excludeFields.contains(Action) && !Action.matches(".*com\\.huawei\\.android.*") && !Action.matches(".*appmonet-broadcast.*") && !Action.matches(".*com\\.appboy.*") && !Action.matches(".*com\\.facebook.*") && !Action.matches(".*com\\.google\\.firebase.*") && !Action.matches(".*android\\.intent\\.action\\.(DIAL|MAIN|GET_CONTENT|INSERT|VIEW|PICK|SEND|EDIT).*") && !Action.matches(".*com\\.google\\.android.*")) {
+                                             WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+                                             String CurrentActivity = WorkActivity.GetCurrentActivity();
+                                             String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
-                                        String text1 = MD5(Action.toString());
-                                        String ParentActivity = "";
-                                        String text = path+" >>> "+"<b>new Intent is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+Action+"</span>";
-                                        if (!SaveReportBug.existInFile(text1)) {
-                                            try {
-                                                new SaveReportBug(text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
-                                            } catch (IOException e) {
-//                                                e.printStackTrace();
-                                            }
-                                        }
-                                   }
+                                             String content = n.getParentNode().toString().replace("Optional[", "");
+                                             String text1 = SearchBug.MD5(Action.toString());
+                                             String ParentActivity = "";
+                                             String text = path + " >>> " + "<b>new Intent is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" + Action + "</span>";
+                                             if (!SaveReportBug.existInFile(text1)) {
+                                                 try {
+                                                     new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                 } catch (IOException e) {
+                                                     //                                                e.printStackTrace();
+                                                 }
+                                             }
+                                         }
+                                     }
                                 }
                             }
                         }.visit(StaticJavaParser.parse(file), null);
