@@ -2,9 +2,15 @@ package me.kotko.searchbugapk.searchscripts;
 
 import com.github.javaparser.ParseProblemException;
 import com.github.javaparser.StaticJavaParser;
+import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.body.MethodDeclaration;
-import com.github.javaparser.ast.expr.MethodCallExpr;
+import com.github.javaparser.ast.expr.*;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
+import com.github.javaparser.metamodel.MethodCallExprMetaModel;
+import com.github.javaparser.resolution.MethodUsage;
+import com.github.javaparser.symbolsolver.javaparsermodel.contexts.MethodCallExprContext;
+import com.github.javaparser.symbolsolver.javaparsermodel.contexts.ObjectCreationContext;
+import com.github.javaparser.symbolsolver.resolution.MethodResolutionLogic;
 import me.kotko.searchbugapk.support.DirExplorer;
 import me.kotko.searchbugapk.support.SaveReportBug;
 import me.kotko.searchbugapk.support.SearchInNextLevel;
@@ -54,41 +60,29 @@ public class SearchFileBug {
                     try {
                         new VoidVisitorAdapter<Object>() {
                             @Override
-                            public void visit(MethodCallExpr n, Object arg) {
+                            public void visit(ObjectCreationExpr n, Object arg) {
                                 super.visit(n, arg);
 
-
-
-//                                   Pattern p = Pattern.compile(".*new File.*");
-//                                   Matcher m = p.matcher(n.toString());
-//                                   if(m.find()){
-                                    String field = n.toString();
-//                                    System.out.println(field);
-                                    if (field.matches(".*new File\\((.*)\\)")) {
-//                                    if (CallMethods.contains(n.getNameAsString())) {
-//                                        System.out.println(field);
-//                                        if (!excludeFields.contains(Action) && !Action.matches(".*com\\.huawei\\.android.*") && !Action.matches(".*appmonet-broadcast.*") && !Action.matches(".*com\\.appboy.*") && !Action.matches(".*com\\.facebook.*") && !Action.matches(".*com\\.google\\.firebase.*") && !Action.matches(".*android\\.intent\\.action\\.(DIAL|MAIN|GET_CONTENT|INSERT|VIEW|PICK|SEND|EDIT).*") && !Action.matches(".*com\\.google\\.android.*")) {
-                                            WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
-                                            String CurrentActivity = WorkActivity.GetCurrentActivity();
-                                            String CurrentActivityName = WorkActivity.GetCurrentActivityName();
-                                            String ParentActivity = "";
-                                            String text = path + " >>> " + "<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" + n.toString() + "</span>";
-                                            String text1 = MD5(text);
-                                            if (!SaveReportBug.existInFile(text1)) {
-                                                try {
-                                                    new SaveReportBug(text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
-                                                } catch (IOException e) {
-                                                    //                                                e.printStackTrace();
-                                                }
+                                    if(n.toString().matches(".*new File\\((.*)\\)")){
+                                        String foundtext = n.toString();
+                                        WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+                                        String CurrentActivity = WorkActivity.GetCurrentActivity();
+                                        String CurrentActivityName = WorkActivity.GetCurrentActivityName();
+                                        String ParentActivity = "";
+                                        String text = path + " >>> " + "<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" +foundtext + "</span>";
+                                        String text1 = MD5(text);
+                                        if (!SaveReportBug.existInFile(text1)) {
+                                            try {
+                                                new SaveReportBug(text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                            } catch (IOException e) {
+                                                //                                                e.printStackTrace();
                                             }
-//                                        }
-//                                    }
+                                        }
                                     }
                             }
                         }.visit(StaticJavaParser.parse(file), null);
                     } catch (IllegalStateException | ClassCastException | StackOverflowError | ParseProblemException | IndexOutOfBoundsException | IOException e) {
     //                        e.printStackTrace();
-
                     }
 
                     if(parentSearch){

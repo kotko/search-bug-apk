@@ -26,8 +26,8 @@ public class SearchBug {
         String runs = "1";
 
 
-        if(runs.equals("12")){
-            arrlist.add("com.roidapp.photogrid");
+        if(runs.equals("1")){
+            arrlist.add("com.jb.gokeyboard");
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){

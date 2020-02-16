@@ -130,7 +130,7 @@ public class SearchBroadcastBug {
                     try {
                         new VoidVisitorAdapter<Object>() {
                             @Override
-                            public void visit(MethodCallExpr n, Object arg) {
+                            public void visit(ObjectCreationExpr n, Object arg) {
                                 super.visit(n, arg);
                                 Pattern p = Pattern.compile(".*new Intent\\(\"(.*)\"\\)");
                                 Matcher m = p.matcher(n.toString());

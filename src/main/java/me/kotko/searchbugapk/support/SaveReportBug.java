@@ -73,7 +73,7 @@ public class SaveReportBug {
     }
     public void saveHeaderFile(String path, String id_app) throws IOException {
         writeFile("<div class=\"card\">");
-        writeFile("<div class=\"card-header\"><strong>APP ID: </strong><span style=\"user-select: all;\">" + id_app+"</span>   <a target=\"_blank\"  href=\"https://play.google.com/store/apps/details?id="+id_app+"\"><em class=\"badge badge-info\">Google Play</em></a></div>");
+        writeFile("<div class=\"card-header\"><strong>APP ID: </strong><span style=\"user-select: all;\">" + id_app+"</span>   <a target=\"_blank\"  href=\"https://play.google.com/store/apps/details?id="+id_app+"\"><em class=\"badge badge-info\">Google Play</em></a> <input type=\"checkbox\"></div>");
 //        writeFile(path);
 //        writeFile("<p>"+Strings.repeat("=", path.length())+"</p>");
     }
@@ -108,7 +108,7 @@ public class SaveReportBug {
             System.out.println(e.getMessage());
         }
 
-        if (fileContents.contains("<div style=\"display:none\">"+text+"</div>")) {
+        if (fileContents.contains("<div style=\"display:none\">"+text+"</div>") || fileContents.contains(text) ) {
             return true;
         }else{
             return false;
