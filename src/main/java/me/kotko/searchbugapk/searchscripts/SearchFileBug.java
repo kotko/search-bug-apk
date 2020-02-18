@@ -63,11 +63,11 @@ public class SearchFileBug {
                         try {
                             new VoidVisitorAdapter<Object>() {
                                 @Override
-                                    public void visit(ObjectCreationExpr n, Object arg) {
-//                                public void visit(MethodCallExpr n, Object arg) {
+//                                    public void visit(ObjectCreationExpr n, Object arg) {
+                                public void visit(MethodCallExpr n, Object arg) {
                                     super.visit(n, arg);
-                                    if(n.getTypeAsString().equals("ZipInputStream") || n.getTypeAsString().equals("GZIPOutputStream")){
-//                                    if (n.getNameAsString().equals("write") || n.getNameAsString().equals("writeToFile")) {
+//                                    if(n.getTypeAsString().equals("ZipInputStream") || n.getTypeAsString().equals("GZIPOutputStream")){
+                                    if (n.getNameAsString().equals("write") || n.getNameAsString().equals("writeToFile")) {
                                         String foundtext = n.toString();
                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();

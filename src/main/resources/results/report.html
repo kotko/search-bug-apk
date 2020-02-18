@@ -9,3 +9,466 @@
     hljs.highlightBlock(block);
   });
 });</script><body>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">com.apusapps.launcher</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=com.apusapps.launcher"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/com/apusapps/launcher/provider/UniversalUnsafeExportedFileProvider.java >>> <b>(child) openFile provider is:</b> <span style="user-select: all;" class="text-danger">/sources/com/apusapps/launcher/app/LazyCreateContentProviderWrapper.java</span></p>
+<div class="modal fade" id="id_ca9e834f3de6b24dda4b1689352b35ff" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">@Nullable
+public AssetFileDescriptor openAssetFile(@NonNull Uri uri, @NonNull String str) throws FileNotFoundException {
+    m13037a();
+    return this.f9396a.openAssetFile(uri, str);
+}</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_ca9e834f3de6b24dda4b1689352b35ff">
+  Get code
+</button><br><br>
+<div style="display:none">L3NvdXJjZXMvY29tL2FwdXNhcHBzL2xhdW5jaGVyL3Byb3ZpZGVyL1VuaXZlcnNhbFVuc2FmZUV4cG9ydGVkRmlsZVByb3ZpZGVyLmphdmEgPj4+IDxiPihjaGlsZCkgb3BlbkZpbGUgcHJvdmlkZXIgaXM6PC9iPiA8c3BhbiBzdHlsZT0idXNlci1zZWxlY3Q6IGFsbDsiIGNsYXNzPSJ0ZXh0LWRhbmdlciI+L3NvdXJjZXMvY29tL2FwdXNhcHBzL2xhdW5jaGVyL2FwcC9MYXp5Q3JlYXRlQ29udGVudFByb3ZpZGVyV3JhcHBlci5qYXZhPC9zcGFuPg==</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.apusapps.launcher.provider.UniversalUnsafeExportedFileProvider</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">com.spotify.music</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=com.spotify.music"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/com/bmwgroup/connected/car/contentprovider/AssetsProvider.java >>> <b>openFile provider is:</b> <span style="user-select: all;" class="text-danger">/sources/com/bmwgroup/connected/car/contentprovider/AssetsProvider/java</span></p>
+<div class="modal fade" id="id_dfc91e5dbf3f427b662138bc0a197915" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">/* JADX WARNING: Removed duplicated region for block: B:20:0x00cc  */
+/* JADX WARNING: Removed duplicated region for block: B:21:0x00d1  */
+/* JADX WARNING: Removed duplicated region for block: B:24:0x00e6  */
+/* JADX WARNING: Removed duplicated region for block: B:38:? A[RETURN, SYNTHETIC] */
+public AssetFileDescriptor openAssetFile(Uri uri, String str) {
+    AssetFileDescriptor assetFileDescriptor;
+    f2342a.mo19651a("openAssetFile" + uri.toString(), new Object[0]);
+    String path = uri.getPath();
+    if (path != null) {
+        byte[] bArr = null;
+        try {
+            path = "carapplications/" + path.substring(17);
+            f2342a.mo19651a("openAssetFile:  " + path, new Object[0]);
+            assetFileDescriptor = m2638a(m2642a(path));
+            try {
+                ahj ahj = f2342a;
+                StringBuilder sb = new StringBuilder("created cache file from: ");
+                sb.append(path);
+                sb.append("; AssetFileDescriptor is ");
+                sb.append(assetFileDescriptor == null ? "null" : "not null");
+                ahj.mo19651a(sb.toString(), new Object[0]);
+            } catch (FileNotFoundException e) {
+                e = e;
+                if (!(e.getMessage() + e.getLocalizedMessage() + Log.getStackTraceString(e)).contains("compressed")) {
+                    assetFileDescriptor = m2643b(path);
+                } else {
+                    f2342a.mo19653c("openAssetFile: File not found in asset folder - uri: %s", uri.toString());
+                }
+                String a = m2639a(uri);
+                if (assetFileDescriptor != null) {
+                }
+            } catch (IOException e2) {
+                e = e2;
+                f2342a.mo19651a("openAssetFile:  Cannot open file in asset folder - uri: " + uri.toString() + " - " + e.getMessage(), new Object[0]);
+                String a2 = m2639a(uri);
+                if (assetFileDescriptor != null) {
+                }
+            }
+        } catch (FileNotFoundException e3) {
+            e = e3;
+            assetFileDescriptor = null;
+            if (!(e.getMessage() + e.getLocalizedMessage() + Log.getStackTraceString(e)).contains("compressed")) {
+            }
+            String a22 = m2639a(uri);
+            if (assetFileDescriptor != null) {
+            }
+        } catch (IOException e4) {
+            e = e4;
+            assetFileDescriptor = null;
+            f2342a.mo19651a("openAssetFile:  Cannot open file in asset folder - uri: " + uri.toString() + " - " + e.getMessage(), new Object[0]);
+            String a222 = m2639a(uri);
+            if (assetFileDescriptor != null) {
+            }
+        }
+        String a2222 = m2639a(uri);
+        if (assetFileDescriptor != null) {
+            return assetFileDescriptor;
+        }
+        String lastPathSegment = uri.getLastPathSegment();
+        try {
+            if (lastPathSegment.equals("images.zip")) {
+                bArr = aez.m15796a(getContext(), a2222);
+            } else if (lastPathSegment.equals("texts.zip")) {
+                bArr = aez.m15798b(getContext(), a2222);
+            }
+            AssetFileDescriptor a3 = m2638a(bArr);
+            f2342a.mo19653c("openAssetFile: creating dynamic zip for uri %s", uri.toString());
+            return a3;
+        } catch (Exception unused) {
+            f2342a.mo19653c("openAssetFile: Cannot generate Zip files for uri %s", uri.toString());
+            return assetFileDescriptor;
+        }
+    } else {
+        throw new FileNotFoundException();
+    }
+}</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_dfc91e5dbf3f427b662138bc0a197915">
+  Get code
+</button><br><br>
+<div style="display:none">L3NvdXJjZXMvY29tL2Jtd2dyb3VwL2Nvbm5lY3RlZC9jYXIvY29udGVudHByb3ZpZGVyL0Fzc2V0c1Byb3ZpZGVyLmphdmEgPj4+IDxiPm9wZW5GaWxlIHByb3ZpZGVyIGlzOjwvYj4gPHNwYW4gc3R5bGU9InVzZXItc2VsZWN0OiBhbGw7IiBjbGFzcz0idGV4dC1kYW5nZXIiPi9zb3VyY2VzL2NvbS9ibXdncm91cC9jb25uZWN0ZWQvY2FyL2NvbnRlbnRwcm92aWRlci9Bc3NldHNQcm92aWRlci9qYXZhPC9zcGFuPg==</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.bmwgroup.connected.car.contentprovider.AssetsProvider</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">com.cleanmaster.mguard</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=com.cleanmaster.mguard"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/com/cleanmaster/notification/NotificationFileProvider.java >>> <b>openFile provider is:</b> <span style="user-select: all;" class="text-danger">/sources/com/cleanmaster/notification/NotificationFileProvider/java</span></p>
+<div class="modal fade" id="id_bd347772a626ec6ff3da6f8fa5fa0037" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">public AssetFileDescriptor openAssetFile(Uri uri, String str) throws FileNotFoundException {
+    ParcelFileDescriptor n = m18454n(uri);
+    if (n == null) {
+        return null;
+    }
+    return new AssetFileDescriptor(n, 0, -1);
+}</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_bd347772a626ec6ff3da6f8fa5fa0037">
+  Get code
+</button><br><br>
+<div style="display:none">L3NvdXJjZXMvY29tL2NsZWFubWFzdGVyL25vdGlmaWNhdGlvbi9Ob3RpZmljYXRpb25GaWxlUHJvdmlkZXIuamF2YSA+Pj4gPGI+b3BlbkZpbGUgcHJvdmlkZXIgaXM6PC9iPiA8c3BhbiBzdHlsZT0idXNlci1zZWxlY3Q6IGFsbDsiIGNsYXNzPSJ0ZXh0LWRhbmdlciI+L3NvdXJjZXMvY29tL2NsZWFubWFzdGVyL25vdGlmaWNhdGlvbi9Ob3RpZmljYXRpb25GaWxlUHJvdmlkZXIvamF2YTwvc3Bhbj4=</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.cleanmaster.notification.NotificationFileProvider</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">com.lbe.parallel.intl</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=com.lbe.parallel.intl"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/com/lbe/doubleagent/service/proxy/ContentProviderDelegate.java >>> <b>openFile provider is:</b> <span style="user-select: all;" class="text-danger">/sources/com/lbe/doubleagent/service/proxy/ContentProviderDelegate/java</span></p>
+<div class="modal fade" id="id_92a528f6b91c765d250b7b1872a20a1c" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">public AssetFileDescriptor openAssetFile(Uri uri, String str) throws FileNotFoundException {
+    return null;
+}</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_92a528f6b91c765d250b7b1872a20a1c">
+  Get code
+</button><br><br>
+<div style="display:none">L3NvdXJjZXMvY29tL2xiZS9kb3VibGVhZ2VudC9zZXJ2aWNlL3Byb3h5L0NvbnRlbnRQcm92aWRlckRlbGVnYXRlLmphdmEgPj4+IDxiPm9wZW5GaWxlIHByb3ZpZGVyIGlzOjwvYj4gPHNwYW4gc3R5bGU9InVzZXItc2VsZWN0OiBhbGw7IiBjbGFzcz0idGV4dC1kYW5nZXIiPi9zb3VyY2VzL2NvbS9sYmUvZG91YmxlYWdlbnQvc2VydmljZS9wcm94eS9Db250ZW50UHJvdmlkZXJEZWxlZ2F0ZS9qYXZhPC9zcGFuPg==</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.lbe.doubleagent.service.proxy.ContentProviderDelegate</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">com.lbe.parallel.intl</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=com.lbe.parallel.intl"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/com/lbe/doubleagent/service/proxy/ContentProviderProxy.java >>> <b>openFile provider is:</b> <span style="user-select: all;" class="text-danger">/sources/com/lbe/doubleagent/service/proxy/ContentProviderProxy/java</span></p>
+<div class="modal fade" id="id_cee4700bbf73a35754e0e668c6b2d2d1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">public AssetFileDescriptor openAssetFile(Uri uri, String str) throws FileNotFoundException {
+    ContentProviderClient a;
+    C3973a a2 = m14579a(uri);
+    if (a2 == null || (a = m14576a(a2)) == null) {
+        return null;
+    }
+    try {
+        return a.openAssetFile(a2.f10690c, str);
+    } catch (RemoteException e) {
+        e.printStackTrace();
+        return null;
+    }
+}</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_cee4700bbf73a35754e0e668c6b2d2d1">
+  Get code
+</button><br><br>
+<div style="display:none">L3NvdXJjZXMvY29tL2xiZS9kb3VibGVhZ2VudC9zZXJ2aWNlL3Byb3h5L0NvbnRlbnRQcm92aWRlclByb3h5LmphdmEgPj4+IDxiPm9wZW5GaWxlIHByb3ZpZGVyIGlzOjwvYj4gPHNwYW4gc3R5bGU9InVzZXItc2VsZWN0OiBhbGw7IiBjbGFzcz0idGV4dC1kYW5nZXIiPi9zb3VyY2VzL2NvbS9sYmUvZG91YmxlYWdlbnQvc2VydmljZS9wcm94eS9Db250ZW50UHJvdmlkZXJQcm94eS9qYXZhPC9zcGFuPg==</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.lbe.doubleagent.service.proxy.ContentProviderProxy</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">com.evernote</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=com.evernote"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/com/evernote/provider/ThirdPartyIntegrationProvider.java >>> <b>openFile provider is:</b> <span style="user-select: all;" class="text-danger">/sources/com/evernote/provider/ThirdPartyIntegrationProvider/java</span></p>
+<div class="modal fade" id="id_d4941c44dbef2b090ca75d876ac38f78" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">public AssetFileDescriptor openAssetFile(Uri uri, String str) {
+    C15467l.m53809b(uri, "uri");
+    return new AssetFileDescriptor(openFile(uri, str), 0, -1);
+}</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_d4941c44dbef2b090ca75d876ac38f78">
+  Get code
+</button><br><br>
+<div style="display:none">L3NvdXJjZXMvY29tL2V2ZXJub3RlL3Byb3ZpZGVyL1RoaXJkUGFydHlJbnRlZ3JhdGlvblByb3ZpZGVyLmphdmEgPj4+IDxiPm9wZW5GaWxlIHByb3ZpZGVyIGlzOjwvYj4gPHNwYW4gc3R5bGU9InVzZXItc2VsZWN0OiBhbGw7IiBjbGFzcz0idGV4dC1kYW5nZXIiPi9zb3VyY2VzL2NvbS9ldmVybm90ZS9wcm92aWRlci9UaGlyZFBhcnR5SW50ZWdyYXRpb25Qcm92aWRlci9qYXZhPC9zcGFuPg==</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.evernote.provider.ThirdPartyIntegrationProvider</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">in.mohalla.sharechat</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=in.mohalla.sharechat"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/p288in/mohalla/sharechat/whatsappsticker/data/StickerContentProvider.java >>> <b>openFile provider is:</b> <span style="user-select: all;" class="text-danger">/sources/p288in/mohalla/sharechat/whatsappsticker/data/StickerContentProvider/java</span></p>
+<div class="modal fade" id="id_a172e768c3fc10ddd46da5d6f59d1979" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">public AssetFileDescriptor openAssetFile(Uri uri, String str) {
+    C15819j.m59864b(uri, "uri");
+    C15819j.m59864b(str, "mode");
+    int match = MATCHER.match(uri);
+    if (match == STICKERS_ASSET_CODE) {
+        ParcelFileDescriptor fileAsset = getFileAsset(uri);
+        ParcelFileDescriptor fileAsset2 = getFileAsset(uri);
+        if (fileAsset2 != null) {
+            return new AssetFileDescriptor(fileAsset, 0, fileAsset2.getStatSize());
+        }
+        C15819j.m59858a();
+        throw null;
+    } else if (match != STICKER_PACK_TRAY_ICON_CODE) {
+        return null;
+    } else {
+        ParcelFileDescriptor trayIconFileAsset = getTrayIconFileAsset(uri);
+        return trayIconFileAsset != null ? new AssetFileDescriptor(trayIconFileAsset, 0, trayIconFileAsset.getStatSize()) : getDefaultImageAsset(uri);
+    }
+}</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_a172e768c3fc10ddd46da5d6f59d1979">
+  Get code
+</button><br><br>
+<div style="display:none">L3NvdXJjZXMvcDI4OGluL21vaGFsbGEvc2hhcmVjaGF0L3doYXRzYXBwc3RpY2tlci9kYXRhL1N0aWNrZXJDb250ZW50UHJvdmlkZXIuamF2YSA+Pj4gPGI+b3BlbkZpbGUgcHJvdmlkZXIgaXM6PC9iPiA8c3BhbiBzdHlsZT0idXNlci1zZWxlY3Q6IGFsbDsiIGNsYXNzPSJ0ZXh0LWRhbmdlciI+L3NvdXJjZXMvcDI4OGluL21vaGFsbGEvc2hhcmVjaGF0L3doYXRzYXBwc3RpY2tlci9kYXRhL1N0aWNrZXJDb250ZW50UHJvdmlkZXIvamF2YTwvc3Bhbj4=</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">p288in.mohalla.sharechat.whatsappsticker.data.StickerContentProvider</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">com.ludashi.dualspace</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=com.ludashi.dualspace"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/com/lody/virtual/client/stub/ProxyContentProvider.java >>> <b>openFile provider is:</b> <span style="user-select: all;" class="text-danger">/sources/com/lody/virtual/client/stub/ProxyContentProvider/java</span></p>
+<div class="modal fade" id="id_8de96fcb51f6125840e0d5673699f19a" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">public AssetFileDescriptor openAssetFile(Uri uri, String str) {
+    Uri a = m11673a("openAssetFile", uri);
+    if (a == null) {
+        return null;
+    }
+    try {
+        return C4971sz.m20364a(getContext(), a).openAssetFile(a, str);
+    } catch (Throwable th) {
+        return null;
+    }
+}</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_8de96fcb51f6125840e0d5673699f19a">
+  Get code
+</button><br><br>
+<div style="display:none">L3NvdXJjZXMvY29tL2xvZHkvdmlydHVhbC9jbGllbnQvc3R1Yi9Qcm94eUNvbnRlbnRQcm92aWRlci5qYXZhID4+PiA8Yj5vcGVuRmlsZSBwcm92aWRlciBpczo8L2I+IDxzcGFuIHN0eWxlPSJ1c2VyLXNlbGVjdDogYWxsOyIgY2xhc3M9InRleHQtZGFuZ2VyIj4vc291cmNlcy9jb20vbG9keS92aXJ0dWFsL2NsaWVudC9zdHViL1Byb3h5Q29udGVudFByb3ZpZGVyL2phdmE8L3NwYW4+</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.lody.virtual.client.stub.ProxyContentProvider</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">com.creativemobile.DragRacing</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=com.creativemobile.DragRacing"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/com/creativemobile/engine/crosspromo/VideoProvider.java >>> <b>openFile provider is:</b> <span style="user-select: all;" class="text-danger">/sources/com/creativemobile/engine/crosspromo/VideoProvider/java</span></p>
+<div class="modal fade" id="id_999437677ce211118d1665b7119ca189" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">public AssetFileDescriptor openAssetFile(Uri uri, String str) throws FileNotFoundException {
+    Logger.m3637d("Content Provider", "Content Provider");
+    AssetManager assets = getContext().getAssets();
+    String lastPathSegment = uri.getLastPathSegment();
+    if (lastPathSegment != null) {
+        try {
+            return assets.openFd(lastPathSegment);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    } else {
+        throw new FileNotFoundException();
+    }
+}</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_999437677ce211118d1665b7119ca189">
+  Get code
+</button><br><br>
+<div style="display:none">L3NvdXJjZXMvY29tL2NyZWF0aXZlbW9iaWxlL2VuZ2luZS9jcm9zc3Byb21vL1ZpZGVvUHJvdmlkZXIuamF2YSA+Pj4gPGI+b3BlbkZpbGUgcHJvdmlkZXIgaXM6PC9iPiA8c3BhbiBzdHlsZT0idXNlci1zZWxlY3Q6IGFsbDsiIGNsYXNzPSJ0ZXh0LWRhbmdlciI+L3NvdXJjZXMvY29tL2NyZWF0aXZlbW9iaWxlL2VuZ2luZS9jcm9zc3Byb21vL1ZpZGVvUHJvdmlkZXIvamF2YTwvc3Bhbj4=</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.creativemobile.engine.crosspromo.VideoProvider</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">vsin.t16_funny_photo</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=vsin.t16_funny_photo"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/com/vicman/photolab/wastickers/provider/WAWhatsAppStickerContentProvider.java >>> <b>openFile provider is:</b> <span style="user-select: all;" class="text-danger">/sources/com/vicman/photolab/wastickers/provider/WAWhatsAppStickerContentProvider/java</span></p>
+<div class="modal fade" id="id_118288bbbace60ffa3a846ef78a5234f" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">/* JADX WARNING: Can't wrap try/catch for region: R(3:11|12|13) */
+/* JADX WARNING: Code restructure failed: missing block: B:13:0x0045, code lost:
+        return getContext().getAssets().openFd("whatsapp_sticker.webp");
+     */
+/* JADX WARNING: Code restructure failed: missing block: B:14:0x0046, code lost:
+        r3 = move-exception;
+     */
+/* JADX WARNING: Code restructure failed: missing block: B:15:0x0047, code lost:
+        r3.printStackTrace();
+     */
+/* JADX WARNING: Code restructure failed: missing block: B:16:0x004f, code lost:
+        throw new java.lang.IllegalStateException(r3);
+     */
+/* JADX WARNING: Failed to process nested try/catch */
+/* JADX WARNING: Missing exception handler attribute for start block: B:11:0x0037 */
+public AssetFileDescriptor openAssetFile(Uri uri, String str) {
+    int match = f26972e.match(uri);
+    if (match == 5) {
+        return getContext().getAssets().openFd("whatsapp_pack_icon.png");
+    }
+    if (match == 4) {
+        return mo22176a(uri);
+    }
+    throw new IllegalArgumentException("Unknown URI: " + uri);
+}</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_118288bbbace60ffa3a846ef78a5234f">
+  Get code
+</button><br><br>
+<div style="display:none">L3NvdXJjZXMvY29tL3ZpY21hbi9waG90b2xhYi93YXN0aWNrZXJzL3Byb3ZpZGVyL1dBV2hhdHNBcHBTdGlja2VyQ29udGVudFByb3ZpZGVyLmphdmEgPj4+IDxiPm9wZW5GaWxlIHByb3ZpZGVyIGlzOjwvYj4gPHNwYW4gc3R5bGU9InVzZXItc2VsZWN0OiBhbGw7IiBjbGFzcz0idGV4dC1kYW5nZXIiPi9zb3VyY2VzL2NvbS92aWNtYW4vcGhvdG9sYWIvd2FzdGlja2Vycy9wcm92aWRlci9XQVdoYXRzQXBwU3RpY2tlckNvbnRlbnRQcm92aWRlci9qYXZhPC9zcGFuPg==</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.vicman.photolab.wastickers.provider.WAWhatsAppStickerContentProvider</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">com.viber.voip</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=com.viber.voip"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/com/viber/voip/sound/RingtoneProvider.java >>> <b>openFile provider is:</b> <span style="user-select: all;" class="text-danger">/sources/com/viber/voip/sound/RingtoneProvider/java</span></p>
+<div class="modal fade" id="id_fdb5ab9742b040124d199c005b5fadea" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">@Nullable
+public AssetFileDescriptor openAssetFile(@NonNull Uri uri, @NonNull String str) throws FileNotFoundException {
+    Log.d(LOG_TAG, "openAssetFile() called with: uri = [" + uri + "], mode = [" + str + "]");
+    ParcelFileDescriptor openFile = openFile(uri, str);
+    if (openFile != null) {
+        return new AssetFileDescriptor(openFile, 0, -1);
+    }
+    return null;
+}</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_fdb5ab9742b040124d199c005b5fadea">
+  Get code
+</button><br><br>
+<div style="display:none">L3NvdXJjZXMvY29tL3ZpYmVyL3ZvaXAvc291bmQvUmluZ3RvbmVQcm92aWRlci5qYXZhID4+PiA8Yj5vcGVuRmlsZSBwcm92aWRlciBpczo8L2I+IDxzcGFuIHN0eWxlPSJ1c2VyLXNlbGVjdDogYWxsOyIgY2xhc3M9InRleHQtZGFuZ2VyIj4vc291cmNlcy9jb20vdmliZXIvdm9pcC9zb3VuZC9SaW5ndG9uZVByb3ZpZGVyL2phdmE8L3NwYW4+</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.viber.voip.sound.RingtoneProvider</span></p>
+</div>
+</div><br>
+</body></html>

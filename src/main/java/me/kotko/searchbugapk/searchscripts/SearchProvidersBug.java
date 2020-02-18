@@ -20,6 +20,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class SearchProvidersBug {
+    Boolean parentSearch = true;
+
+
     public String MD5(String md5) {
         try {
             java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
@@ -69,27 +72,20 @@ public class SearchProvidersBug {
                                 super.visit(n, arg);
 //                                System.out.println(n.getNameAsString());
                                 if(n.getNameAsString().equals("openFile")){
+//                                if(n.getNameAsString().equals("openFile")){
                                     String foundtext = n.toString();
                                     WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                     String CurrentActivity = WorkActivity.GetCurrentActivity();
                                     String CurrentActivityName = WorkActivity.GetCurrentActivityName();
                                     String ParentActivity = "";
                                     String content = n.toString();
-//                                        System.out.println(projectDir+path);
-//                                        String content = null;
-//                                        try {
-//                                            content = Files.asCharSource(new File(projectDir+path), Charsets.UTF_8).read();
-//                                        } catch (IOException e) {
-//                                            e.printStackTrace();
-//                                        }
+
                                     String ActivityName = path;
                                     if(ActivityName.startsWith(".")){
                                         ActivityName = ActivityName.substring(1);
                                         ActivityName = id_app+"."+ActivityName;
                                     }
                                     ActivityName = ActivityName.replace(".", "/");
-//                                    ActivityName = "/sources/"+ActivityName+".java";
-//                                    arrlist.add();
                                     String text = path + " >>> " + "<b>openFile provider is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" +ActivityName + "</span>";
                                     String text1 = SearchBug.MD5(text);
                                     if (!SaveReportBug.existInFile(text1)) {
@@ -109,6 +105,77 @@ public class SearchProvidersBug {
 
                 }
             }catch (NullPointerException e){
+
+            }
+
+
+            if(parentSearch){
+                if(ActivityList.contains(path)) {
+                    SearchInNextLevel NextLevel = new SearchInNextLevel(projectDir, path, id_app, ActivityList);
+                    ArrayList list = NextLevel.getFilesList();
+
+                    if (!list.isEmpty()) {
+                        String CurrentFilepath = path;
+
+
+                        for (int i = 0; i <= list.size(); i++) {
+                            try {
+                                if (!list.get(i).toString().isEmpty()) {
+                                    String CurrentActivityFile = list.get(i).toString();
+                                    File currentFile = new File(projectDir + list.get(i).toString());
+                                    try {
+                                        new VoidVisitorAdapter<Object>() {
+                                            @Override
+                                                    public void visit(MethodDeclaration n, Object arg) {
+//                                            public void visit(MethodCallExpr n, Object arg) {
+                                                super.visit(n, arg);
+//                                                        if(n.getTypeAsString().equals("FileOutputStream")){
+                                                if(n.getNameAsString().equals("openFile") && !CurrentActivityFile.matches("/sources/androidx/core/content/FileProvider\\.java")){
+//                                                if(n.getNameAsString().equals("openFile") && !CurrentActivityFile.matches("/sources/androidx/core/content/FileProvider\\.java")){
+                                                    String foundtext = n.toString();
+                                                    WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+                                                    String CurrentActivity = WorkActivity.GetCurrentActivity();
+                                                    String CurrentActivityName = WorkActivity.GetCurrentActivityName();
+                                                    String ParentActivity = "";
+                                                    String content = n.toString();
+
+                                                    String ActivityName = path;
+                                                    if(ActivityName.startsWith(".")){
+                                                        ActivityName = ActivityName.substring(1);
+                                                        ActivityName = id_app+"."+ActivityName;
+                                                    }
+                                                    ActivityName = ActivityName.replace(".", "/");
+                                                    String text = path + " >>> " + "<b>(child) openFile provider is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" +CurrentActivityFile + "</span>";
+                                                    String text1 = SearchBug.MD5(text);
+                                                    if (!SaveReportBug.existInFile(text1)) {
+                                                        try {
+                                                            new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                        } catch (IOException e) {
+                                                            //                                                e.printStackTrace();
+                                                        }
+                                                    }
+                                                }
+
+                                            }
+                                        }.visit(StaticJavaParser.parse(currentFile), null);
+
+                                    } catch (FileNotFoundException | StackOverflowError | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
+//                                                e.printStackTrace();
+
+                                    }
+                                }
+
+                            } catch (ClassCastException | ParseProblemException | StackOverflowError | IndexOutOfBoundsException e) {
+//                                        e.printStackTrace();
+
+                            }
+
+                        }
+
+                    }
+                }
+
+
 
             }
 

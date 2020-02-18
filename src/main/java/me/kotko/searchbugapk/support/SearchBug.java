@@ -34,9 +34,72 @@ public class SearchBug {
         String runs = "1";
 
 
-        if(runs.equals("12")){
-            arrlist.add("com.yelp.android");
-            arrlist.add("com.yelp.android.biz");
+        if(runs.equals("1")){
+            arrlist.add("com.grabtaxi.passenger");
+            arrlist.add("com.airbnb.android");
+            arrlist.add("com.creditkarma.mobile");
+            arrlist.add("com.kayak.android");
+            arrlist.add("com.lyft.android.driver");
+            arrlist.add("com.motivateco.gobike");
+            arrlist.add("com.xoom.android.app");
+            arrlist.add("com.starbucks.mobilecard");
+            arrlist.add("com.quora.android");
+            arrlist.add("com.shipt.shopper");
+            arrlist.add("com.grammarly.android.keyboard");
+            arrlist.add("app.android.mewconnect");
+            arrlist.add("com.voatz.vma");
+            arrlist.add("com.fanduel.android.self");
+            arrlist.add("org.kurbo.app");
+            arrlist.add("com.weightwatchers.mobile");
+            arrlist.add("com.Hyatt.hyt");
+            arrlist.add("com.shipt.groceries");
+            arrlist.add("com.paypal.merchant.client");
+            arrlist.add("com.paypal.android.p2pmobile");
+            arrlist.add("com.venmo");
+            arrlist.add("com.paypal.here");
+            arrlist.add("com.grabtaxi.driver2");
+            arrlist.add("com.grab.merchant");
+            arrlist.add("com.grabpay.merchant");
+            arrlist.add("com.aligntech.myinvisalign");
+            arrlist.add("us.zoom.videomeetings");
+            arrlist.add("com.appian.android");
+            arrlist.add("com.box.android");
+            arrlist.add("com.airgoat.goat");
+            arrlist.add("com.skypicker.main");
+            arrlist.add("com.magisto");
+            arrlist.add("com.ecobee.athenamobile");
+            arrlist.add("com.therealreal.app");
+            arrlist.add("com.wolt.android");
+            arrlist.add("com.bigcartel.pocketshop");
+            arrlist.add("com.coupa.android.coupamobile");
+            arrlist.add("jp.eure.android.pairs");
+            arrlist.add("com.MAXgo");
+            arrlist.add("com.HBO");
+            arrlist.add("com.hbo.hbonow");
+            arrlist.add("com.urbanclap.urbanclap");
+            arrlist.add("com.urbanclap.provider");
+            arrlist.add("com.instacart.client");
+            arrlist.add("com.bankeen");
+            arrlist.add("com.robinhood.android");
+            arrlist.add("com.ubercab.jumpstarter");
+            arrlist.add("com.ubercab.eats");
+            arrlist.add("com.ubercab.driver");
+            arrlist.add("com.jumpmobility");
+            arrlist.add("com.ubercab.fleet");
+            arrlist.add("com.ubercab.uberworks.worker");
+            arrlist.add("com.ubercab.freight");
+            arrlist.add("com.deliveroo.orderapp");
+            arrlist.add("com.deliveroo.driverapp");
+            arrlist.add("com.valvesoftware.android.steam.community");
+            arrlist.add("com.flickr.android");
+            arrlist.add("com.glassdoor.app");
+            arrlist.add("com.ecobee.emsmobile");
+            arrlist.add("com.aligntech.mpu");
+            arrlist.add("com.itero.iteroscanner");
+            arrlist.add("br.aligntech.myinvisalignsmile");
+            arrlist.add("br.aligntech.consultation");
+            arrlist.add("com.aligntech.clinicalstudy");
+
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){
@@ -76,13 +139,13 @@ public class SearchBug {
 
 //        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
 
-        SearchFileBug SearchFile = new SearchFileBug(projectDir, id_app, ActivityList);
+//        SearchFileBug SearchFile = new SearchFileBug(projectDir, id_app, ActivityList);
 
 //        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
 
 //        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
 
-//        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
+        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
 
 //        SearchServicesBug SearchServices = new SearchServicesBug(projectDir, id_app, ServicesList);
     }
