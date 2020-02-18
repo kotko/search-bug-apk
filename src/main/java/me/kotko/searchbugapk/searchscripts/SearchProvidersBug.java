@@ -1,10 +1,21 @@
 package me.kotko.searchbugapk.searchscripts;
 
-import me.kotko.searchbugapk.support.SaveProvidersBug;
-import me.kotko.searchbugapk.support.SaveReportBug;
-import me.kotko.searchbugapk.support.WorkActivity;
+import com.github.javaparser.ParseProblemException;
+import com.github.javaparser.StaticJavaParser;
+import com.github.javaparser.ast.Node;
+import com.github.javaparser.ast.body.*;
+import com.github.javaparser.ast.expr.*;
+import com.github.javaparser.ast.modules.ModuleDeclaration;
+import com.github.javaparser.ast.stmt.LocalClassDeclarationStmt;
+import com.github.javaparser.ast.type.ClassOrInterfaceType;
+import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
+import com.github.javaparser.metamodel.ObjectCreationExprMetaModel;
+import com.github.javaparser.resolution.MethodUsage;
+import com.github.javaparser.symbolsolver.javaparsermodel.contexts.MethodCallExprContext;
+import me.kotko.searchbugapk.support.*;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -25,23 +36,83 @@ public class SearchProvidersBug {
     public SearchProvidersBug(File projectDir, String id_app, ArrayList ActivityList) {
 
 //        String textCheck =
-        if(!ActivityList.isEmpty()){
-            String text = "<ul>";
+//        if(!ActivityList.isEmpty()){
+//            String text = "<ul>";
+//
+//            String text1 = MD5(text.join("\n", ActivityList));
+//
+//            for (int counter = 0; counter < ActivityList.size(); counter++){
+//                text += "<li>"+ActivityList.get(counter)+"</li>";
+//            }
+//            text += "</ul>";
+//            if (!SaveProvidersBug.existInFile(text1)) {
+//                try {
+//                    new SaveProvidersBug(text1, text, "", "path", id_app, "", "");
+//                } catch (IOException e) {
+////                e.printStackTrace();
+//                }
+//            }
+//        }
 
-            String text1 = MD5(text.join("\n", ActivityList));
+        File searchDir = projectDir;
+//        System.out.println(ActivityList);
+        new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
+            try {
+//                System.out.println(path);
+                if(ActivityList.contains(path)) {
 
-            for (int counter = 0; counter < ActivityList.size(); counter++){
-                text += "<li>"+ActivityList.get(counter)+"</li>";
-            }
-            text += "</ul>";
-            if (!SaveProvidersBug.existInFile(text1)) {
-                try {
-                    new SaveProvidersBug(text1, text, "", "path", id_app, "", "");
-                } catch (IOException e) {
-//                e.printStackTrace();
+                    try {
+                        new VoidVisitorAdapter<Object>() {
+                            @Override
+                            public void visit(MethodDeclaration n, Object arg) {
+//                            public void visit(MethodCallExpr n, Object arg) {
+                                super.visit(n, arg);
+//                                System.out.println(n.getNameAsString());
+                                if(n.getNameAsString().equals("openFile")){
+                                    String foundtext = n.toString();
+                                    WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+                                    String CurrentActivity = WorkActivity.GetCurrentActivity();
+                                    String CurrentActivityName = WorkActivity.GetCurrentActivityName();
+                                    String ParentActivity = "";
+                                    String content = n.toString();
+//                                        System.out.println(projectDir+path);
+//                                        String content = null;
+//                                        try {
+//                                            content = Files.asCharSource(new File(projectDir+path), Charsets.UTF_8).read();
+//                                        } catch (IOException e) {
+//                                            e.printStackTrace();
+//                                        }
+                                    String ActivityName = path;
+                                    if(ActivityName.startsWith(".")){
+                                        ActivityName = ActivityName.substring(1);
+                                        ActivityName = id_app+"."+ActivityName;
+                                    }
+                                    ActivityName = ActivityName.replace(".", "/");
+//                                    ActivityName = "/sources/"+ActivityName+".java";
+//                                    arrlist.add();
+                                    String text = path + " >>> " + "<b>openFile provider is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" +ActivityName + "</span>";
+                                    String text1 = SearchBug.MD5(text);
+                                    if (!SaveReportBug.existInFile(text1)) {
+                                        try {
+                                            new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                        } catch (IOException e) {
+                                            //                                                e.printStackTrace();
+                                        }
+                                    }
+                                }
+                            }
+                        }.visit(StaticJavaParser.parse(file), null);
+                    } catch (IllegalStateException | ClassCastException | StackOverflowError | ParseProblemException | IndexOutOfBoundsException | IOException e) {
+                        //                        e.printStackTrace();
+                    }
+
+
                 }
+            }catch (NullPointerException e){
+
             }
-        }
+
+        }).explore(searchDir);
 
     }
 }

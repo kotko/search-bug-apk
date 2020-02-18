@@ -1,6 +1,7 @@
 package me.kotko.searchbugapk.support;
 
 
+import com.sun.org.apache.xpath.internal.operations.Bool;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -10,6 +11,7 @@ import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 
 public class ReadManifest {
 
@@ -29,14 +31,16 @@ public class ReadManifest {
 
             doc.getDocumentElement().normalize();
 
-//            System.out.println("Root element :" + doc.getDocumentElement().getNodeName());
+//
 
             NodeList nList = doc.getElementsByTagName("activity");
             NodeList nList2 = doc.getElementsByTagName("service");
+
             NodeList nList3 = doc.getElementsByTagName("receiver");
             NodeList nList4 = doc.getElementsByTagName("provider");
 
 
+            Boolean added = false;
             for (int temp = 0; temp < nList.getLength(); temp++) {
                 Node nNode = nList.item(temp);
 
@@ -45,71 +49,52 @@ public class ReadManifest {
 
                     NodeList children = eElement.getChildNodes();
                     Object exported = eElement.getAttribute("android:exported");
-                    Object exported1 = eElement.getAttribute("exported");
                     Object enabled = eElement.getAttribute("android:enabled");
-                    Object enabled1 = eElement.getAttribute("android:enabled");
                     Object permission = eElement.getAttribute("android:permission");
-                    Object permission1 = eElement.getAttribute("android:permission");
 
+
+                    added = false;
                     String ActivityName = eElement.getAttribute("android:name");
 
-                    try {
+                    if (enabled.equals("true")) {
+                        added = true;
+                    }
+                    if (permission.equals("")) {
+                        added = true;
+                    }
+                    if (enabled.equals("")) {
+                        added = true;
+                    }
+                    if (!eElement.getTagName().equals("intent-filter")) {
+                        added = false;
+                    }
+                    if (exported.equals("false")) {
+                        added = false;
+                    }
+                    if (!permission.equals("")) {
+                        added = false;
+                    }
+                    if (enabled.equals("false")) {
+                        added = false;
+                    }
+                    if (eElement.getTagName().equals("intent-filter")) {
+                        added = true;
+                    }
 
-                        Node current = null;
-                        int count = children.getLength();
-                        for (int i = 0; i < count; i++) {
-                            current = children.item(i);
-                            if (current.getNodeType() == Node.ELEMENT_NODE) {
-                                Element element = (Element) current;
-                                if(getAll){
-                                    if(!arrlist.contains(ActivityName)) {
-                                        if (ActivityName.startsWith(".")) {
-                                            ActivityName = ActivityName.substring(1);
-                                            ActivityName = id_app + "." + ActivityName;
-                                        }
-                                        ActivityName = ActivityName.replace(".", "/");
-                                        ActivityName = "/sources/" + ActivityName + ".java";
-                                        arrlist.add(ActivityName);
-                                    }
-                                }else{
-                                    Boolean added = false;
-                                    if (element.getTagName().equals("intent-filter")) {
-                                        added = true;
-                                    }
-                                    if(enabled.equals("")){
-                                        added = true;
-                                    }
-                                    if(enabled.equals("true")) {
-                                        added = true;
-                                    }
-                                    if(permission.equals("")){
-                                        added = true;
-                                    }
-                                    if(exported.equals("false")) {
-                                        added = false;
-                                    }
-                                    if(!permission.equals("")){
-                                        added = false;
-                                    }
-                                    if(enabled.equals("false")) {
-                                        added = false;
-                                    }
+                    if (exported.equals("true")) {
+                        added = true;
+                    }
 
-                                    if(!arrlist.contains(ActivityName) && added.booleanValue()){
-                                        if(ActivityName.startsWith(".")){
-                                            ActivityName = ActivityName.substring(1);
-                                            ActivityName = id_app+"."+ActivityName;
-                                        }
-                                        ActivityName = ActivityName.replace(".", "/");
-                                        ActivityName = "/sources/"+ActivityName+".java";
-                                        //                                                arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
-                                        arrlist.add(ActivityName);
-
-                                    }
-                                }
-                            }
+                    if (!arrlist.contains(ActivityName) && added.booleanValue()) {
+                        if (ActivityName.startsWith(".")) {
+                            ActivityName = ActivityName.substring(1);
+                            ActivityName = id_app + "." + ActivityName;
                         }
-                    }catch (Exception e) {
+                        ActivityName = ActivityName.replace(".", "/");
+                        ActivityName = "/sources/" + ActivityName + ".java";
+                        //                                                arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
+                        arrlist.add(ActivityName);
+
 
                     }
                 }
@@ -124,3 +109,4 @@ public class ReadManifest {
     }
 
 }
+

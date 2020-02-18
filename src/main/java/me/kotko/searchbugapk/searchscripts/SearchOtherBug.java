@@ -71,7 +71,7 @@ public class SearchOtherBug {
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
                                         String ParentActivity = "";
-                                        String block = n.toString();
+                                        String block = "<span class=\"text-danger\">" + n.toString()+"</span";
 
 
 //                                        if(n.toString().matches(".*(getSerializable|getSerializableExtra|getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
@@ -87,8 +87,10 @@ public class SearchOtherBug {
 
 //                                        System.out.println();
                                         if(n.getParentNode().get().getParentNode().get().getParentNode().toString().matches(".*startActivity.*")){
-                                            block = "CHECK!!!: " + n.toString();
+                                            block = "<span class=\"text-danger\">startActivity > CHECK!!!: " + n.toString()+"</span";
                                         }
+
+//                                        text = CurrentActivityFile+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
 
 
                                         String text1 = SearchBug.MD5(block);

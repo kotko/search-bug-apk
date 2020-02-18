@@ -25,7 +25,9 @@ import java.util.regex.Pattern;
 
 public class SearchFileBug {
     Boolean parentSearch = false;
+    Boolean withoutParentSearch = false;
     ArrayList<String> CallMethods = new ArrayList<String>();
+    ArrayList<String> CallObjects = new ArrayList<String>();
     ArrayList<String> excludeFields = new ArrayList<String>();
     //    String excludeFields;
     ArrayList<String> NextLevelList = new ArrayList<String>();
@@ -35,7 +37,11 @@ public class SearchFileBug {
 
 
     public void SetOptionsSearch(){
-        this.CallMethods.add("openFileOutput");
+        this.CallMethods.add("fromjson");
+        this.CallMethods.add("writeToFile");
+        this.CallObjects.add("File");
+
+
 //        this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
     }
 
@@ -49,30 +55,33 @@ public class SearchFileBug {
 //        searchDir = new File(projectDir.getPath()+"/sources/"+firstFolder+"/");
 
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
-            try {
-                if(ActivityList.contains(path)) {
 
-                    try {
-                        new VoidVisitorAdapter<Object>() {
-                            @Override
-                            public void visit(ObjectCreationExpr n, Object arg) {
-                                super.visit(n, arg);
-//                                    System.out.println(n.getTypeAsString());
-                                    if(n.getTypeAsString().equals("File")){
+            try {
+                if(!withoutParentSearch) {
+                    if (ActivityList.contains(path)) {
+
+                        try {
+                            new VoidVisitorAdapter<Object>() {
+                                @Override
+                                    public void visit(ObjectCreationExpr n, Object arg) {
+//                                public void visit(MethodCallExpr n, Object arg) {
+                                    super.visit(n, arg);
+                                    if(n.getTypeAsString().equals("ZipInputStream") || n.getTypeAsString().equals("GZIPOutputStream")){
+//                                    if (n.getNameAsString().equals("write") || n.getNameAsString().equals("writeToFile")) {
                                         String foundtext = n.toString();
                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
                                         String ParentActivity = "";
-                                        String content = n.getParentNode().toString().replace("Optional[", "");
-//                                        System.out.println(projectDir+path);
-//                                        String content = null;
-//                                        try {
-//                                            content = Files.asCharSource(new File(projectDir+path), Charsets.UTF_8).read();
-//                                        } catch (IOException e) {
-//                                            e.printStackTrace();
-//                                        }
-                                        String text = path + " >>> " + "<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" +foundtext + "</span>";
+                                        String content = n.toString();
+                                        //                                        System.out.println(projectDir+path);
+                                        //                                        String content = null;
+                                        //                                        try {
+                                        //                                            content = Files.asCharSource(new File(projectDir+path), Charsets.UTF_8).read();
+                                        //                                        } catch (IOException e) {
+                                        //                                            e.printStackTrace();
+                                        //                                        }
+                                        String text = path + " >>> " + "<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" + foundtext + "</span>";
                                         String text1 = SearchBug.MD5(text);
                                         if (!SaveReportBug.existInFile(text1)) {
                                             try {
@@ -82,11 +91,13 @@ public class SearchFileBug {
                                             }
                                         }
                                     }
-                            }
-                        }.visit(StaticJavaParser.parse(file), null);
-                    } catch (IllegalStateException | ClassCastException | StackOverflowError | ParseProblemException | IndexOutOfBoundsException | IOException e) {
-    //                        e.printStackTrace();
+                                }
+                            }.visit(StaticJavaParser.parse(file), null);
+                        } catch (IllegalStateException | ClassCastException | StackOverflowError | ParseProblemException | IndexOutOfBoundsException | IOException e) {
+                            //                        e.printStackTrace();
+                        }
                     }
+                }
 
                     if(parentSearch){
                         if(ActivityList.contains(path)) {
@@ -105,30 +116,45 @@ public class SearchFileBug {
                                             try {
                                                 new VoidVisitorAdapter<Object>() {
                                                     @Override
-                                                    public void visit(ObjectCreationExpr n, Object arg) {
+//                                                    public void visit(ObjectCreationExpr n, Object arg) {
+                                                        public void visit(MethodCallExpr n, Object arg) {
                                                         super.visit(n, arg);
-
-                                                        if(n.getTypeAsString().equals("File")){
-                                                            String foundtext = n.toString();
-                                                            //                                   System.out.println(Action);
-                                                            //                                if(!excludeFields.contains(Action) && !Action.matches(".*com\\.huawei\\.android.*") && !Action.matches(".*appmonet-broadcast.*") && !Action.matches(".*com\\.appboy.*") && !Action.matches(".*com\\.facebook.*") && !Action.matches(".*com\\.google\\.firebase.*") && !Action.matches(".*android\\.intent\\.action\\.(DIAL|MAIN|GET_CONTENT|INSERT|VIEW|PICK|SEND|EDIT).*") && !Action.matches(".*com\\.google\\.android.*")){
-                                                            WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
-                                                            String CurrentActivity = WorkActivity.GetCurrentActivity();
-                                                            String CurrentActivityName = WorkActivity.GetCurrentActivityName();
+//                                                        if(n.getTypeAsString().equals("FileOutputStream")){
+                                                            if(n.getNameAsString().equals("write") || n.getNameAsString().equals("writeToFile")){
 
 
-//                                                            String text1 = MD5(n.toString());
-                                                            String content = n.getParentNode().toString().replace("Optional[", "");;
-                                                            String ParentActivity = CurrentFilepath.replace(".java", "").replace("/", ".").replace(".sources.", "");
-                                                            String text = CurrentActivityFile+" >>> "+"<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+foundtext+"</span>";
-                                                            String text1 = SearchBug.MD5(text);
-                                                            if (!SaveReportBug.existInFile(text1)) {
-                                                                try {
-                                                                    new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
-                                                                } catch (IOException e) {
-                                                                    //                                                e.printStackTrace();
-                                                                }
-                                                            }
+//                                                                try {
+//                                                                    new VoidVisitorAdapter<Object>() {
+//                                                                        @Override
+//                                                                        public void visit(MethodCallExpr nn, Object arg) {
+//                                                                            super.visit(nn, arg);
+//                                                                            if(nn.getNameAsString().equals("getIntent") || nn.getNameAsString().equals("getStringExtra") || nn.getNameAsString().equals("getString")){
+                                                                                String foundtext = n.toString();
+                                                                                WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
+                                                                                String CurrentActivity = WorkActivity.GetCurrentActivity();
+                                                                                String CurrentActivityName = WorkActivity.GetCurrentActivityName();
+
+                                                                                String content = n.getParentNode().toString().replace("Optional[", "");;
+                                                                                String ParentActivity = CurrentFilepath.replace(".java", "").replace("/", ".").replace(".sources.", "");
+                                                                                String text = CurrentActivityFile+" >>> "+"<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+foundtext+"</span>";
+                                                                                String text1 = SearchBug.MD5(text);
+                                                                                if (!SaveReportBug.existInFile(text1)) {
+                                                                                    try {
+                                                                                        new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
+                                                                                    } catch (IOException e) {
+                                                                                        //                                                e.printStackTrace();
+                                                                                    }
+                                                                                }
+//                                                                            }
+//                                                                        }
+//                                                                    }.visit(StaticJavaParser.parse(currentFile), null);
+//
+//                                                                } catch (FileNotFoundException | StackOverflowError | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
+////                                                                  e.printStackTrace();
+//                                                                }
+
+
+
                                                         }
 
                                                     }
@@ -146,7 +172,6 @@ public class SearchFileBug {
                                     }
 
                                 }
-                            }
 
                         }
                     }

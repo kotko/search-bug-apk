@@ -54,76 +54,57 @@ public class ReadManifestProviders {
                     Element eElement = (Element) nNode;
 
                     NodeList children = eElement.getChildNodes();
+//                    System.out.println(children);
                     Object exported = eElement.getAttribute("android:exported");
-                    Object exported1 = eElement.getAttribute("exported");
                     Object enabled = eElement.getAttribute("android:enabled");
-                    Object enabled1 = eElement.getAttribute("android:enabled");
                     Object permission = eElement.getAttribute("android:permission");
-                    Object permission1 = eElement.getAttribute("android:permission");
 
                     String ActivityName = eElement.getAttribute("android:name");
                     String authorities = eElement.getAttribute("android:authorities");
 
-                    try {
 
-                        Node current = null;
-                        int count = children.getLength();
-                        for (int i = 0; i < count; i++) {
-                            current = children.item(i);
-                            if (current.getNodeType() == Node.ELEMENT_NODE) {
-                                Element element = (Element) current;
-                                if(getAll){
-                                    if(!arrlist.contains(ActivityName)) {
-                                        if (ActivityName.startsWith(".")) {
-                                            ActivityName = ActivityName.substring(1);
-                                            ActivityName = id_app + "." + ActivityName;
-                                        }
-                                        ActivityName = ActivityName.replace(".", "/");
-                                        ActivityName = "/sources/" + ActivityName + ".java";
-                                        arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
-                                    }
-                                }else{
+                    Boolean added = false;
+                    if(enabled.equals("true")){
+                        added = true;
+                    }
+                    if(permission.equals("")){
+                        added = true;
+                    }
+                    if(enabled.equals("")){
+                        added = true;
+                    }
+                    if (!eElement.getTagName().equals("intent-filter")) {
+                        added = false;
+                    }
+                    if(exported.equals("false")) {
+                        added = false;
+                    }
+                    if(!permission.equals("")){
+                        added = false;
+                    }
+                    if(enabled.equals("false")) {
+                        added = false;
+                    }
+                    if (eElement.getTagName().equals("intent-filter")) {
+                        added = true;
+                    }
 
-                                    Boolean added = false;
-                                    if (element.getTagName().equals("intent-filter")) {
-                                        added = true;
-                                    }
-                                    if(enabled.equals("")){
-                                        added = true;
-                                    }
-                                    if(enabled.equals("true")) {
-                                        added = true;
-                                    }
-                                    if(permission.equals("")){
-                                        added = true;
-                                    }
-                                    if(exported.equals("false")) {
-                                        added = false;
-                                    }
-                                    if(!permission.equals("")){
-                                        added = false;
-                                    }
-                                    if(enabled.equals("false")) {
-                                        added = false;
-                                    }
-
-                                    if(!arrlist.contains(ActivityName) && added.booleanValue()){
-                                        if(ActivityName.startsWith(".")){
-                                            ActivityName = ActivityName.substring(1);
-                                            ActivityName = id_app+"."+ActivityName;
-                                        }
-                                        ActivityName = ActivityName.replace(".", "/");
-                                        ActivityName = "/sources/"+ActivityName+".java";
-                                        arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
-
-                                    }
+                    if(exported.equals("true")) {
+                        added = true;
+                    }
 
 
-                                }
-                            }
+                    if(!arrlist.contains(ActivityName) && added.booleanValue()){
+                        if(ActivityName.startsWith(".")){
+                            ActivityName = ActivityName.substring(1);
+                            ActivityName = id_app+"."+ActivityName;
                         }
-                    }catch (Exception e) {
-
+                        ActivityName = ActivityName.replace(".", "/");
+                        ActivityName = "/sources/"+ActivityName+".java";
+//                                        arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
+//                        System.out.println(ActivityName);
+                        arrlist.add(ActivityName);
+//                                        added = false;
                     }
                 }
             }

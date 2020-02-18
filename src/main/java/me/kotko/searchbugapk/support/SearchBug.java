@@ -35,7 +35,8 @@ public class SearchBug {
 
 
         if(runs.equals("12")){
-            arrlist.add("com.jb.gokeyboard");
+            arrlist.add("com.yelp.android");
+            arrlist.add("com.yelp.android.biz");
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){
@@ -52,7 +53,7 @@ public class SearchBug {
         SaveReportBug.start();
         for (int counter = 0; counter < arrlist.size(); counter++) {
 
-//            if(counter > 130 && counter <= 140) {
+//            if(counter >= 0 && counter <= 50) {
                 String id_app = arrlist.get(counter);
                 System.out.println(counter+" >>>  "+id_app);
                 File AppDir = new File(Sources+id_app+"/");
@@ -70,20 +71,19 @@ public class SearchBug {
 
         String ManifestFile = projectDir+"/resources/AndroidManifest.xml";
         ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app, false);
+        ArrayList ServicesList = ReadManifestServices.main(ManifestFile, id_app, false);
+        ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
 
 //        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
-//        SearchFileBug SearchFile = new SearchFileBug(projectDir, id_app, ActivityList);
+
+        SearchFileBug SearchFile = new SearchFileBug(projectDir, id_app, ActivityList);
 
 //        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
 
 //        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
 
-//        ArrayList ActivityListAll = ReadManifest.main(ManifestFile, id_app, true);
-
-//        ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
 //        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
 
-        ArrayList ServicesList = ReadManifestServices.main(ManifestFile, id_app, false);
-        SearchServicesBug SearchServices = new SearchServicesBug(projectDir, id_app, ServicesList);
+//        SearchServicesBug SearchServices = new SearchServicesBug(projectDir, id_app, ServicesList);
     }
 }

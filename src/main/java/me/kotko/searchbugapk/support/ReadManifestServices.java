@@ -44,49 +44,35 @@ public class ReadManifestServices {
 
                     String ActivityName = eElement.getAttribute("android:name");
 
-                    try {
+                    Boolean added = false;
+                    if(enabled.equals("true")){
+                        added = true;
+                    }
+                    if(permission.equals("")){
+                        added = true;
+                    }
+                    if(enabled.equals("")){
+                        added = true;
+                    }
+                    if (!eElement.getTagName().equals("intent-filter")) {
+                        added = false;
+                    }
+                    if(exported.equals("false")) {
+                        added = false;
+                    }
+                    if(!permission.equals("")){
+                        added = false;
+                    }
+                    if(enabled.equals("false")) {
+                        added = false;
+                    }
+                    if (eElement.getTagName().equals("intent-filter")) {
+                        added = true;
+                    }
 
-                        Node current = null;
-                        int count = children.getLength();
-                        for (int i = 0; i < count; i++) {
-                            current = children.item(i);
-                            if (current.getNodeType() == Node.ELEMENT_NODE) {
-                                Element element = (Element) current;
-                                if(getAll){
-                                    if(!arrlist.contains(ActivityName)) {
-                                        if (ActivityName.startsWith(".")) {
-                                            ActivityName = ActivityName.substring(1);
-                                            ActivityName = id_app + "." + ActivityName;
-                                        }
-                                        ActivityName = ActivityName.replace(".", "/");
-                                        ActivityName = "/sources/" + ActivityName + ".java";
-//                                        arrlist.add(ActivityName + " >> " + "<span class=\"text-danger\" style=\"user-select:all;\">"+authorities+"</span>");
-                                        arrlist.add(ActivityName);
-                                    }
-                                }else{
-
-                                    Boolean added = false;
-                                    if (element.getTagName().equals("intent-filter")) {
-                                        added = true;
-                                    }
-                                    if(enabled.equals("")){
-                                        added = true;
-                                    }
-                                    if(enabled.equals("true")) {
-                                        added = true;
-                                    }
-                                    if(permission.equals("")){
-                                        added = true;
-                                    }
-                                    if(exported.equals("false")) {
-                                        added = false;
-                                    }
-                                    if(!permission.equals("")){
-                                        added = false;
-                                    }
-                                    if(enabled.equals("false")) {
-                                        added = false;
-                                    }
+                    if(exported.equals("true")) {
+                        added = true;
+                    }
 
                                     if(!arrlist.contains(ActivityName) && added.booleanValue()){
                                         if(ActivityName.startsWith(".")){
@@ -99,13 +85,9 @@ public class ReadManifestServices {
                                         arrlist.add(ActivityName);
 
                                     }
-                                }
-                            }
-                        }
-                    }catch (Exception e) {
 
-                    }
-                }
+                        }
+
             }
 
 
