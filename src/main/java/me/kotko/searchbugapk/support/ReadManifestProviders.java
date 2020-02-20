@@ -64,33 +64,37 @@ public class ReadManifestProviders {
 
 
                     Boolean added = false;
-//                    if(enabled.equals("true")){
-//                        added = true;
-//                    }
-//                    if(permission.equals("")){
-//                        added = true;
-//                    }
-//                    if(enabled.equals("")){
-//                        added = true;
-//                    }
-//                    if (!eElement.getTagName().equals("intent-filter")) {
-//                        added = false;
-//                    }
-//                    if(exported.equals("false")) {
-//                        added = false;
-//                    }
-//                    if(!permission.equals("")){
-//                        added = false;
-//                    }
-//                    if(enabled.equals("false")) {
-//                        added = false;
-//                    }
-//                    if (eElement.getTagName().equals("intent-filter")) {
-//                        added = true;
-//                    }
-//                    if(exported.equals("true")) {
-//                        added = true;
-//                    }
+                    if(enabled.equals("true")){
+                        added = true;
+                    }
+                    if(permission.equals("")){
+                        added = true;
+                    }
+                    if(enabled.equals("")){
+                        added = true;
+                    }
+                    if (!eElement.getTagName().equals("intent-filter")) {
+                        added = false;
+                    }
+                    if(exported.equals("false")) {
+                        added = false;
+                    }
+                    if(enabled.equals("false")) {
+                        added = false;
+                    }
+                    if (eElement.getTagName().equals("intent-filter")) {
+                        added = true;
+                    }
+                    if(exported.equals("true")) {
+                        added = true;
+                    }
+                    if(!permission.equals("")){
+                        added = false;
+                    }
+                    if (permission.equals("") && exported.equals("") && (enabled.equals("") || enabled.equals("")) && eElement.getTagName().equals("intent-filter")) {
+                        added = true;
+                    }
+
                     if(exported.equals("true") && permission.equals("") && (enabled.equals("true") || enabled.equals(""))) {
                         added = true;
                     }

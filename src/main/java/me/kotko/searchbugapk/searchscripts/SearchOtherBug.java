@@ -2,6 +2,8 @@ package me.kotko.searchbugapk.searchscripts;
 
 import com.github.javaparser.ParseProblemException;
 import com.github.javaparser.StaticJavaParser;
+import com.github.javaparser.ast.CompilationUnit;
+import com.github.javaparser.ast.body.FieldDeclaration;
 import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
 import me.kotko.searchbugapk.support.*;
@@ -10,6 +12,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Optional;
 
 public class SearchOtherBug {
     Boolean parentSearch = false;
@@ -39,9 +42,10 @@ public class SearchOtherBug {
 //        this.CallMethods.add("getBundleExtra");
 //        this.CallMethods.add("getExtras");
 //        this.CallMethods.add("openURL");
-        this.CallMethods.add("getData");
-        this.CallMethods.add("getDataString");
-//        this.CallMethods.add("uploadFile");
+//        this.CallMethods.add("getData");
+//        this.CallMethods.add("getDataString");
+        this.CallMethods.add("uploadFile");
+        this.CallMethods.add("forName");
 
         this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
     }
@@ -60,6 +64,11 @@ public class SearchOtherBug {
                                 super.visit(n, arg);
 
                                 if(CallMethods.contains(n.getNameAsString())){
+
+//                                    Optional<CompilationUnit> source_code = n.findCompilationUnit();
+
+//                                    source_code.get().findAll(FieldDeclaration.class).stream().forEach(f -> System.out.println("Check" + f.getRange().map(r ->r.begin.line).orElse(-1)));
+
                                     String field = "";
                                     if(!n.getArguments().isEmpty()){
                                         field = n.getArguments().get(0).toString();
@@ -78,8 +87,11 @@ public class SearchOtherBug {
                                         if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
                                             block = "<span class=\"text-danger\">Intent > CHECK!!!: " + n.toString()+"</span";
                                         }
-                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Parcelable|Uri")){
-                                            block = "<span class=\"text-danger\">Uri AND Parcelable > CHECK!!!: " + n.toString()+"</span";
+                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Parcelable")){
+                                            block = "<span class=\"text-danger\">Parcelable > CHECK!!!: " + n.toString()+"</span";
+                                        }
+                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Uri")){
+                                            block = "<span class=\"text-danger\">Uri > CHECK!!!: " + n.toString()+"</span";
                                         }
                                         if(n.toString().matches(".*(getSerializableExtra|getSerializable).*")){
                                             block = "<span class=\"text-danger\">Serializable > CHECK!!!: " + n.toString()+"</span";
@@ -89,13 +101,17 @@ public class SearchOtherBug {
                                         if(n.getParentNode().get().getParentNode().get().getParentNode().toString().matches(".*startActivity.*")){
                                             block = "<span class=\"text-danger\">startActivity > CHECK!!!: " + n.toString()+"</span";
                                         }
+                                        if(n.getParentNode().get().getChildNodes().get(0).toString().matches(".*startActivity.*")){
+                                            block = "<span class=\"text-danger\">startActivity > CHECK!!!: " + n.toString()+"</span";
+                                        }
 
 //                                        text = CurrentActivityFile+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
 
 
                                         String text1 = SearchBug.MD5(block);
                                         String text = path+" >>> "+block;
-                                        String content = n.getParentNode().toString();
+//                                        String content = n.getParentNode().toString();
+                                        String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().toString();
                                         if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text1) && !block.equals("")) {
                                             try {
                                                 new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);

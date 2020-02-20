@@ -14,6 +14,7 @@ import com.github.javaparser.resolution.MethodUsage;
 import com.github.javaparser.symbolsolver.javaparsermodel.contexts.MethodCallExprContext;
 import me.kotko.searchbugapk.support.*;
 
+import javax.management.RuntimeErrorException;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -21,7 +22,7 @@ import java.util.ArrayList;
 
 public class SearchProvidersBug {
     Boolean parentSearch = true;
-
+    String SearchFunc = "query";
 
     public String MD5(String md5) {
         try {
@@ -39,29 +40,31 @@ public class SearchProvidersBug {
     public SearchProvidersBug(File projectDir, String id_app, ArrayList ActivityList) {
 
 //        String textCheck =
-//        if(!ActivityList.isEmpty()){
-//            String text = "<ul>";
-//
-//            String text1 = MD5(text.join("\n", ActivityList));
-//
-//            for (int counter = 0; counter < ActivityList.size(); counter++){
-//                text += "<li>"+ActivityList.get(counter)+"</li>";
-//            }
-//            text += "</ul>";
-//            if (!SaveProvidersBug.existInFile(text1)) {
-//                try {
-//                    new SaveProvidersBug(text1, text, "", "path", id_app, "", "");
-//                } catch (IOException e) {
-////                e.printStackTrace();
-//                }
-//            }
-//        }
+        if(!ActivityList.isEmpty()){
+            String text = "<ul>";
+
+            String text1 = MD5(text.join("\n", ActivityList));
+
+            for (int counter = 0; counter < ActivityList.size(); counter++){
+                text += "<li>"+ActivityList.get(counter)+"</li>";
+            }
+            text += "</ul>";
+            String text1s = SearchBug.MD5(text);
+            if (!SaveProvidersBug.existInFile(text1)) {
+                try {
+//                    new SaveProvidersBug(text1s, text1s, text, "", "path", id_app, "", "");
+                    new SaveReportBug("content", text1, text, "", "", id_app, "", "");
+                } catch (IOException e) {
+//                e.printStackTrace();
+                }
+            }
+        }
 
         File searchDir = projectDir;
 //        System.out.println(ActivityList);
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
-            try {
-//                System.out.println(path);
+
+
                 if(ActivityList.contains(path)) {
 
                     try {
@@ -70,8 +73,7 @@ public class SearchProvidersBug {
                             public void visit(MethodDeclaration n, Object arg) {
 //                            public void visit(MethodCallExpr n, Object arg) {
                                 super.visit(n, arg);
-//                                System.out.println(n.getNameAsString());
-                                if(n.getNameAsString().equals("openFile")){
+                                if(n.getNameAsString().equals(SearchFunc)){
 //                                if(n.getNameAsString().equals("openFile")){
                                     String foundtext = n.toString();
                                     WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
@@ -99,14 +101,13 @@ public class SearchProvidersBug {
                             }
                         }.visit(StaticJavaParser.parse(file), null);
                     } catch (IllegalStateException | ClassCastException | StackOverflowError | ParseProblemException | IndexOutOfBoundsException | IOException e) {
-                        //                        e.printStackTrace();
+                        if(e.toString().matches("com\\.github\\.javaparser\\.ParseProblemException.*")){
+                            System.out.println(path);
+                            e.printStackTrace();
+                        }
                     }
-
-
                 }
-            }catch (NullPointerException e){
 
-            }
 
 
             if(parentSearch){
@@ -130,7 +131,7 @@ public class SearchProvidersBug {
 //                                            public void visit(MethodCallExpr n, Object arg) {
                                                 super.visit(n, arg);
 //                                                        if(n.getTypeAsString().equals("FileOutputStream")){
-                                                if(n.getNameAsString().equals("openFile") && !CurrentActivityFile.matches("/sources/androidx/core/content/FileProvider\\.java")){
+                                                if(n.getNameAsString().equals(SearchFunc) && !CurrentActivityFile.matches("/sources/androidx/core/content/FileProvider\\.java")){
 //                                                if(n.getNameAsString().equals("openFile") && !CurrentActivityFile.matches("/sources/androidx/core/content/FileProvider\\.java")){
                                                     String foundtext = n.toString();
                                                     WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
@@ -160,8 +161,10 @@ public class SearchProvidersBug {
                                         }.visit(StaticJavaParser.parse(currentFile), null);
 
                                     } catch (FileNotFoundException | StackOverflowError | ClassCastException | ParseProblemException | IndexOutOfBoundsException e) {
-//                                                e.printStackTrace();
-
+                                        if(e.toString().matches("com\\.github\\.javaparser\\.ParseProblemException.*")){
+                                            System.out.println(currentFile);
+                                            e.printStackTrace();
+                                        }
                                     }
                                 }
 

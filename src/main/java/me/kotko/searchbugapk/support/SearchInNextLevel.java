@@ -37,25 +37,30 @@ public class SearchInNextLevel {
                         public void visit(ImportDeclaration n, Object arg) {
                             super.visit(n, arg);
 
-//                            System.out.println(path);
 
-                            String act = n.toString();
-                            act = act.replace("import ", "");
-                            act = act.replace(";", "");
-                            act = act.replace(" ", "");
-                            act = act.replace("\n", "");
+//                            if(!n.getNameAsString().matches(".*"+id_app+"/sources/android/.*")) {
 
-                            act = act.replace(".", "/");
+//                            }
+                            String act = n.getNameAsString();
+                            if(!act.startsWith("android.") && !act.startsWith("java.") && !act.startsWith("javax.")){
 
-                            String libPath = "/sources/"+act;
-                            libPath = libPath.replace(".", "/")+".java";
+                                act = act.replace(".", "/");
+
+                                String libPath = "/sources/"+act;
+                                libPath = libPath.replace(".", "/")+".java";
 
 //
 
-                            String paths = path;
-                            if(!NextLevelList.contains(libPath)) {
-                                NextLevelList.add(libPath);
+                                String paths = path;
+                                if(!NextLevelList.contains(libPath)) {
+                                    NextLevelList.add(libPath);
+                                }
                             }
+//                            act = act.replace("import ", "");
+//                            act = act.replace(";", "");
+//                            act = act.replace(" ", "");
+//                            act = act.replace("\n", "");
+
 
 
                         }

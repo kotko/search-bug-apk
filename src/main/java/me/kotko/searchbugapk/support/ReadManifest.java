@@ -34,10 +34,6 @@ public class ReadManifest {
 //
 
             NodeList nList = doc.getElementsByTagName("activity");
-            NodeList nList2 = doc.getElementsByTagName("service");
-
-            NodeList nList3 = doc.getElementsByTagName("receiver");
-            NodeList nList4 = doc.getElementsByTagName("provider");
 
 
             Boolean added = false;
@@ -71,9 +67,7 @@ public class ReadManifest {
                     if (exported.equals("false")) {
                         added = false;
                     }
-                    if (!permission.equals("")) {
-                        added = false;
-                    }
+
                     if (enabled.equals("false")) {
                         added = false;
                     }
@@ -82,6 +76,28 @@ public class ReadManifest {
                     }
 
                     if (exported.equals("true")) {
+                        added = true;
+                    }
+                    if (!permission.equals("")) {
+                        added = false;
+                    }
+                    if (permission.equals("") && exported.equals("") && (enabled.equals("") || enabled.equals("")) && eElement.getTagName().equals("intent-filter")) {
+                        added = true;
+                    }
+
+                    if(exported.equals("true") && permission.equals("") && (enabled.equals("true") || enabled.equals(""))) {
+                        added = true;
+                    }
+                    if(exported.equals("true") && permission.equals("")) {
+                        added = true;
+                    }
+                    if((enabled.equals("true") && permission.equals("")) && (exported.equals("true") || eElement.getTagName().equals("intent-filter"))) {
+                        added = true;
+                    }
+                    if(eElement.getTagName().equals("intent-filter") && (exported.equals("true") || exported.equals("")) && permission.equals("") && (enabled.equals("") || enabled.equals("true"))) {
+                        added = true;
+                    }
+                    if(!eElement.getTagName().equals("intent-filter") && exported.equals("true") && permission.equals("") && (enabled.equals("") || enabled.equals("true"))) {
                         added = true;
                     }
 
