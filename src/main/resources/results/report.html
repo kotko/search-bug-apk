@@ -1,6 +1,4 @@
-<html><head><title>REPORT bugs</title><script
- charset="UTF-8"
- src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/languages/go.min.js"></script><link rel="stylesheet"
+<html><head><title>REPORT bugs</title><link rel="stylesheet"
       href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/styles/default.min.css">
 <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js"></script><script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
@@ -8,11 +6,11 @@
   document.querySelectorAll('pre code').forEach((block) => {
     hljs.highlightBlock(block);
   });
-});</script><body>
+});</script><script charset="UTF-8" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/languages/go.min.js"></script><body>
 <div class="card">
 <div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">com.cyberlink.youcammakeup</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=com.cyberlink.youcammakeup"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
-<div class="card-body"><p>/sources/com/cyberlink/youcammakeup/activity/NoticeActivity.java >>> <span class="text-danger">Serializable > CHECK!!!: getIntent().getSerializableExtra(getResources().getString(R.string.BACK_TARGET_CLASS))</span</p>
-<div class="modal fade" id="id_d130667e0abbfd0d88e3c61d66147679" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+<div class="card-body"><p>/sources/com/cyberlink/youcammakeup/activity/NoticeActivity.java >>> <span class="text-danger">Serializable Intent > CHECK!!!: getIntent().getSerializableExtra(getResources().getString(R.string.BACK_TARGET_CLASS))</span</p>
+<div class="modal fade" id="id_935765dc4928cdb6598fea9d14de9bb8" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
@@ -21,17 +19,17 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[Class cls = (Class) getIntent().getSerializableExtra(getResources().getString(R.string.BACK_TARGET_CLASS));]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(Class) getIntent().getSerializableExtra(getResources().getString(R.string.BACK_TARGET_CLASS))</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
       </div>
     </div>
   </div>
-</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_d130667e0abbfd0d88e3c61d66147679">
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_935765dc4928cdb6598fea9d14de9bb8">
   Get code
 </button><br><br>
-<div style="display:none">PHNwYW4gY2xhc3M9InRleHQtZGFuZ2VyIj5TZXJpYWxpemFibGUgPiBDSEVDSyEhITogZ2V0SW50ZW50KCkuZ2V0U2VyaWFsaXphYmxlRXh0cmEoZ2V0UmVzb3VyY2VzKCkuZ2V0U3RyaW5nKFIuc3RyaW5nLkJBQ0tfVEFSR0VUX0NMQVNTKSk8L3NwYW4=</div>
+<div style="display:none">PHNwYW4gY2xhc3M9InRleHQtZGFuZ2VyIj5TZXJpYWxpemFibGUgSW50ZW50ID4gQ0hFQ0shISE6IGdldEludGVudCgpLmdldFNlcmlhbGl6YWJsZUV4dHJhKGdldFJlc291cmNlcygpLmdldFN0cmluZyhSLnN0cmluZy5CQUNLX1RBUkdFVF9DTEFTUykpPC9zcGFu</div>
 <p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.cyberlink.youcammakeup.activity.NoticeActivity</span></p>
 </div>
 </div><br>
@@ -47,7 +45,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[C6380p.C6381a aVar = (C6380p.C6381a) getIntent().getSerializableExtra("EXTRA_STARTING_TAB");]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(C6380p.C6381a) getIntent().getSerializableExtra("EXTRA_STARTING_TAB")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -73,7 +71,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[AppliedFilters appliedFilters = (AppliedFilters) intent.getParcelableExtra("EXTRA_SEARCH_TAB_PREACTIVATED_FILTER");]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(AppliedFilters) intent.getParcelableExtra("EXTRA_SEARCH_TAB_PREACTIVATED_FILTER")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -99,7 +97,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[C6706a aVar2 = (C6706a) intent.getSerializableExtra("EXTRA_DISCOVERY_TAB");]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(C6706a) intent.getSerializableExtra("EXTRA_DISCOVERY_TAB")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -125,7 +123,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[m15011b(this.f12530c.mo23288a((C6380p.C6381a) intent.getSerializableExtra("EXTRA_STARTING_TAB")), intent.getIntExtra("EXTRA_USER_TAB_START_POSITION", 0));]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(C6380p.C6381a) intent.getSerializableExtra("EXTRA_STARTING_TAB")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -151,7 +149,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[context2 = (Context) Class.forName("org.mbte.dialmyapp.util.ProdFlavorBehavior").getDeclaredMethod("getCurrentLangLocale", new Class[] { Context.class }).invoke((Object) null, new Object[] { context })]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">Class.forName("org.mbte.dialmyapp.util.ProdFlavorBehavior").getDeclaredMethod("getCurrentLangLocale", new Class[] { Context.class })</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -177,7 +175,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[Theme theme = (Theme) getIntent().getParcelableExtra("key_theme");]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(Theme) getIntent().getParcelableExtra("key_theme")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -203,13 +201,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    super.onCreate(bundle);
-    int intExtra = getIntent().getIntExtra("extra_security_level", -1);
-    this.f41699j = (ApkSecurityState) getIntent().getParcelableExtra("extra_security_data");
-    m49976a(intExtra);
-    m49981d();
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(ApkSecurityState) getIntent().getParcelableExtra("extra_security_data")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -235,7 +227,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[(datasBean = (InternalDataBean.DatasBean) getIntent().getParcelableExtra("internal_data")) != null]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(InternalDataBean.DatasBean) getIntent().getParcelableExtra("internal_data")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -251,8 +243,8 @@
 </div><br>
 <div class="card">
 <div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">com.steam.photoeditor</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=com.steam.photoeditor"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
-<div class="card-body"><p>/sources/com/p011cs/p012bd/infoflow/sdk/core/activity/base/ProxyActivity.java >>> <span class="text-danger">Serializable > CHECK!!!: intent.getSerializableExtra("activity_proxy_class")</span</p>
-<div class="modal fade" id="id_1060525c53f78c614f5ae393d6a4fb23" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+<div class="card-body"><p>/sources/com/p011cs/p012bd/infoflow/sdk/core/activity/base/ProxyActivity.java >>> <span class="text-danger">Serializable Intent > CHECK!!!: intent.getSerializableExtra("activity_proxy_class")</span</p>
+<div class="modal fade" id="id_c7a763aa6d2b36173f82beb001cf89fc" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
@@ -261,17 +253,17 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[Class cls = (Class) intent.getSerializableExtra("activity_proxy_class");]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(Class) intent.getSerializableExtra("activity_proxy_class")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
       </div>
     </div>
   </div>
-</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_1060525c53f78c614f5ae393d6a4fb23">
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_c7a763aa6d2b36173f82beb001cf89fc">
   Get code
 </button><br><br>
-<div style="display:none">PHNwYW4gY2xhc3M9InRleHQtZGFuZ2VyIj5TZXJpYWxpemFibGUgPiBDSEVDSyEhITogaW50ZW50LmdldFNlcmlhbGl6YWJsZUV4dHJhKCJhY3Rpdml0eV9wcm94eV9jbGFzcyIpPC9zcGFu</div>
+<div style="display:none">PHNwYW4gY2xhc3M9InRleHQtZGFuZ2VyIj5TZXJpYWxpemFibGUgSW50ZW50ID4gQ0hFQ0shISE6IGludGVudC5nZXRTZXJpYWxpemFibGVFeHRyYSgiYWN0aXZpdHlfcHJveHlfY2xhc3MiKTwvc3Bhbg==</div>
 <p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.p011cs.p012bd.infoflow.sdk.core.activity.base.ProxyActivity</span></p>
 </div>
 </div><br>
@@ -287,25 +279,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    if (intent == null) {
-        return null;
-    }
-    Class cls = (Class) intent.getSerializableExtra("activity_proxy_class");
-    if (cls != null) {
-        return cls;
-    }
-    String a = m5995a(intent);
-    if (TextUtils.isEmpty(a)) {
-        return cls;
-    }
-    try {
-        return Class.forName(a);
-    } catch (Throwable th) {
-        C4042zb.m13796a(TAG, "findProxy: \u53cd\u5c04\u83b7\u53d6\u88ab\u4ee3\u7406\u7c7b\u5931\u8d25\uff1a", th);
-        return cls;
-    }
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">return Class.forName(a);</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -331,11 +305,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    Class<?> cls = Class.forName(resolveInfo.activityInfo.name);
-    this.f25376m = resolveInfo.activityInfo.loadLabel(getPackageManager()).toString();
-    this.f25377n = new Intent(this, cls);
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">cls = Class.forName(resolveInfo.activityInfo.name)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -361,14 +331,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    this.f8163F = (MediaDatabase) intent.getSerializableExtra(MediaDatabase.SERIALIZABLE_EXTRA);
-    this.f8163F.isVideosMute = intent.getBooleanExtra("isVideosMute", false);
-    Message message = new Message();
-    message.what = 44;
-    this.f8268y.sendMessage(message);
-    return;
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(MediaDatabase) intent.getSerializableExtra(MediaDatabase.SERIALIZABLE_EXTRA)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -394,7 +357,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[SoundEntity soundEntity = (SoundEntity) intent.getSerializableExtra("item");]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(SoundEntity) intent.getSerializableExtra("item")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -420,7 +383,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[HashMap unused3 = AJRRechargePaymentActivity.this.mPgParamsFromSdk = (HashMap) bundle.getSerializable(SDKConstants.WEB_VIEW_PARAMS)]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(HashMap) bundle.getSerializable(SDKConstants.WEB_VIEW_PARAMS)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -446,7 +409,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[CJRRechargePayment cJRRechargePayment = (CJRRechargePayment) getIntent().getSerializableExtra("Recharge_Payment_info");]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(CJRRechargePayment) getIntent().getSerializableExtra("Recharge_Payment_info")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -472,17 +435,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    if (getIntent() == null) {
-        return "";
-    }
-    if (!getIntent().hasExtra(CJRConstants.INTENT_CART) || !TextUtils.isEmpty("")) {
-        return (!getIntent().hasExtra("price") || !TextUtils.isEmpty("")) ? "" : getIntent().getStringExtra("price");
-    }
-    this.mCart = (CJRRechargeCart) getIntent().getSerializableExtra(CJRConstants.INTENT_CART);
-    CJRRechargeCart cJRRechargeCart = this.mCart;
-    return (cJRRechargeCart == null || cJRRechargeCart.getCart() == null) ? "" : this.mCart.getCart().getOrderTotal();
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(CJRRechargeCart) getIntent().getSerializableExtra(CJRConstants.INTENT_CART)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -508,15 +461,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[private void launchBankOrderSummaryActivity(String str) {
-    Intent intent = new Intent();
-    intent.putExtra("From", "Payment");
-    intent.putExtra("order_id", str);
-    intent.putExtra("redirectTo", "manage_debit");
-    intent.putExtra(CJRConstants.EXTRA_CUST_PRODUCT, getIntent().getSerializableExtra(CJRConstants.EXTRA_CUST_PRODUCT));
-    setResult(-1, intent);
-    finish();
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">intent.putExtra(CJRConstants.EXTRA_CUST_PRODUCT, getIntent().getSerializableExtra(CJRConstants.EXTRA_CUST_PRODUCT))</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -542,204 +487,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    try {
-        jSONObject = new JSONObject(getIntent().getStringExtra("verify"));
-    } catch (JSONException e) {
-        e.printStackTrace();
-    }
-    this.mRechargePayment = (CJRRechargePayment) getIntent().getSerializableExtra("Recharge_Payment_info");
-    this.parcelTrackingInfo = (CJRParcelTrackingInfo) getIntent().getParcelableExtra(CJRConstants.GTM_TRACKING_INFO);
-    this.mTrackingInfo = getIntent().getStringExtra("tracking_info_string");
-    this.mRefferalSource = getIntent().getStringExtra(CJRConstants.EXTRA_INTENT_REFERRAL_SOURCE);
-    intent = getIntent();
-    if (intent != null) {
-        if (intent.hasExtra(CJRConstants.INTENT_CART)) {
-            this.mCart = (CJRRechargeCart) intent.getSerializableExtra(CJRConstants.INTENT_CART);
-            str2 = this.mCart.getCart().getOrderTotal();
-            if (TextUtils.isEmpty(str2)) {
-                Toast.makeText(this, C11444R.string.error_in_payment, 0).show();
-                finish();
-                return;
-            }
-            if (getIntent() != null && getIntent().hasExtra(CJRConstants.ENABLE_PAYTM_INVOKE)) {
-                this.isAppInvoke = getIntent().getBooleanExtra(CJRConstants.ENABLE_PAYTM_INVOKE, false);
-            }
-            String stringExtra = (getIntent() == null || !getIntent().hasExtra("merchant_id")) ? "" : getIntent().getStringExtra("merchant_id");
-            String stringExtra2 = getIntent().getStringExtra("orderid");
-            JSONObject jSONObject3 = new JSONObject();
-            jSONObject3.put("txnToken", getIntent().getStringExtra("txnToken"));
-            jSONObject3.put(CJRConstants.WX_AUTHENTICATE_KEY, true);
-            JSONObject jSONObject4 = new JSONObject();
-            jSONObject4.put("body", jSONObject3);
-            jSONObject4.put("head", new JSONObject());
-            String stringExtra3 = intent.getStringExtra("From");
-            JSONObject jSONObject5 = jSONObject4;
-            StringBuilder sb = new StringBuilder("vertical-: ");
-            sb.append(stringExtra3);
-            sb.append(" AddMoney GTM: ");
-            C4414b.m24793a();
-            sb.append(C4414b.m24795a("isToUseDeferedFlowForAddMoney", true));
-            C4482y.m25751a("AJRRechargePaymentActivity", sb.toString());
-            this.isFromRechargeVertical = intent.getBooleanExtra(CJRConstants.EXTRA_INTENT_STARTED_FROM_RECHARGE, false);
-            if ("Shopping_cart".equalsIgnoreCase(stringExtra3)) {
-                paytmSDK = getPaytmSDKForDeferredCheckout(str2, stringExtra);
-                paytmSDK.setRequestClient(C4439b.m25388o());
-                paytmSDK.setSubventionProvider(C4439b.m25389p());
-                HashMap hashMap = new HashMap();
-                C4414b.m24793a();
-                hashMap.put("emi_tenures_info", C4414b.m24791a("emi_tenures_info", ""));
-                paytmSDK.setGTMStringValues(hashMap);
-                paytmSDK.setTotalCashBackAmount(getIntent().getDoubleExtra(CJRConstants.CASHBACK, 0.0d));
-            } else {
-                if (this.isFromRechargeVertical) {
-                    C15839y yVar = C15839y.f47594a;
-                    if (C15839y.m49313b(this, C15839y.m49308a(jSONObject), this.mCart)) {
-                        paytmSDK = getPaytmSDKForDeferredCheckout(str2, stringExtra);
-                        paytmSDK.setRequestClient(C16697c.m51779a(this, jSONObject, this.mCart));
-                    }
-                }
-                if (PaytmSDK.getCheckoutCallbackListener() != null) {
-                    paytmSDK = getPaytmSDKForDeferredCheckout(str2, stringExtra);
-                } else {
-                    this.myPaytmSDKCallbackListener = new C11366c(stringExtra2);
-                    boolean booleanExtra = (getIntent() == null || !getIntent().hasExtra("isDeferredCheckoutEnable")) ? false : getIntent().getBooleanExtra("isDeferredCheckoutEnable", false);
-                    C4414b.m24793a();
-                    if (!C4414b.m24795a("isToUseDeferedFlowForAddMoney", true) || !CJRConstants.ADD_TO_PAYTM_CASH.equalsIgnoreCase(intent.getStringExtra("From"))) {
-                        PaytmSDKRequestClient paytmSDKRequestClient3 = paytmSDKRequestClient;
-                        if (booleanExtra) {
-                            paytmSDK = getPaytmSDKForDefferedOrder(str2);
-                            if (paytmSDKRequestClient3 != null) {
-                                paytmSDK.setRequestClient(paytmSDKRequestClient3);
-                            }
-                        } else {
-                            paytmSDK = new PaytmSDK(this.isAppInvoke, this, jSONObject5.toString(), this.myPaytmSDKCallbackListener, Double.valueOf(str2).doubleValue(), getIntent().getStringExtra("mid"), stringExtra2, CJRConstants.CST_ISSUE_DEATIL_IMAGE_DIRECTORY_NAME, 0, Server.PRODUCTION);
-                        }
-                    } else {
-                        paytmSDK = getPaytmSDKForDefferedOrder(str2);
-                        C4482y.m25751a("AJRRechargePaymentActivity", "addmoney:setting deferred client ".concat(String.valueOf(paytmSDKRequestClient)));
-                        PaytmSDKRequestClient paytmSDKRequestClient4 = paytmSDKRequestClient;
-                        if (paytmSDKRequestClient4 != null) {
-                            paytmSDK.setRequestClient(paytmSDKRequestClient4);
-                            C4482y.m25751a("AJRRechargePaymentActivity", "addmoney:deferred client set");
-                        }
-                    }
-                }
-            }
-            paytmSDK.setUpiPushCallBackListener(new UpiPushCallbackListener() {
-
-                public final void checkBalance(final Activity activity, String str, int i, final UpiPushCallbackListener.CheckBalanceListener checkBalanceListener) {
-                    new UPICheckBalanceHelper.UPICheckBalanceBuilder(activity, new C12303r.C12312c() {
-
-                        public final void onError(C12303r.C12305b bVar) {
-                            String errorMessage = bVar.getErrorMessage(activity);
-                            if (bVar.getErrorCode() == 4) {
-                                errorMessage = "Something went wrong, please try again.";
-                            }
-                            checkBalanceListener.onError(bVar.getErrorCode(), errorMessage, true);
-                        }
-
-                        public final void onFetchBalanceSuccess(String str, String str2, String str3) {
-                            checkBalanceListener.onFetchBalanceSuccess(str2);
-                        }
-
-                        public final void onRequestEnd() {
-                            checkBalanceListener.onRequestEnd();
-                        }
-
-                        public final void onRequestStart() {
-                            checkBalanceListener.onRequestStart();
-                        }
-                    }).setDeviceBindingRequestCode(Integer.valueOf(i)).setOnActivityResultRecieverAfterDeviceBinding(activity).build().getUpiAccountBalance((UpiProfileDefaultBank) new C3933f().mo18247a(str, UpiProfileDefaultBank.class));
-                }
-
-                public final void onUpiPushTxnFailure(String str, CustomVolleyError customVolleyError) {
-                    if (!TextUtils.isEmpty(AJRRechargePaymentActivity.this.seqNo) && !TextUtils.isEmpty(str) && !TextUtils.isEmpty(AJRRechargePaymentActivity.this.payerVpa) && !TextUtils.isEmpty(AJRRechargePaymentActivity.this.payeeVpa)) {
-                        HashMap hashMap = new HashMap();
-                        hashMap.put(CLConstants.INPUT_KEY_TRUST, GetCredentialsApiBuilder.getTrust(AJRRechargePaymentActivity.this));
-                        hashMap.put("deviceToken", C13550a.m44726a(AJRRechargePaymentActivity.this).mo56013c());
-                        C18038h.m54615a(AJRRechargePaymentActivity.this).mo72547a("U66", AJRRechargePaymentActivity.this.seqNo, str, AJRRechargePaymentActivity.this.payerVpa, AJRRechargePaymentActivity.this.payeeVpa, (HashMap<String, String>) hashMap);
-                        C13719m.m45206a((Context) AJRRechargePaymentActivity.this);
-                    }
-                }
-
-                public final void openMPINScreen(Context context, Bundle bundle) {
-                    String string = bundle.getString("payee_name", "");
-                    String string2 = bundle.getString("payee_vpa");
-                    String string3 = bundle.getString("merchant_code");
-                    String string4 = bundle.getString("user_upi_details");
-                    String string5 = bundle.getString("amount");
-                    String string6 = bundle.getString(SDKConstants.EXTRA_PUSH_TYPE);
-                    String unused = AJRRechargePaymentActivity.this.payeeVpa = string2;
-                    String unused2 = AJRRechargePaymentActivity.this.payerVpa = ((UpiProfileDefaultBank) new C3933f().mo18247a(string4, UpiProfileDefaultBank.class)).getVirtualAddress();
-                    AJRRechargePaymentActivity.this.getUpiMpin(context, string5, string4, string2, string, string3, string6);
-                }
-
-                public final void setUpiPin(Activity activity, String str, int i) {
-                    new UPICheckBalanceHelper.UPICheckBalanceBuilder(activity, new C12303r.C12312c() {
-
-                        public final void onError(C12303r.C12305b bVar) {
-                        }
-
-                        public final void onFetchBalanceSuccess(String str, String str2, String str3) {
-                        }
-
-                        public final void onRequestEnd() {
-                        }
-
-                        public final void onRequestStart() {
-                        }
-                    }).setDeviceBindingRequestCode(Integer.valueOf(i)).setOnActivityResultRecieverAfterDeviceBinding(activity).build().startSetMpinScreen((UpiProfileDefaultBank) new C3933f().mo18247a(str, UpiProfileDefaultBank.class), i);
-                }
-            });
-            String k = C4202a.m23623k((Context) this);
-            if (TextUtils.isEmpty(k)) {
-                k = C4202a.m23522ai(this);
-            }
-            paytmSDK.setTransparentAppInvoke(this.isNewAppInvoke);
-            paytmSDK.disableRecording(!C4202a.m23536aw(this));
-            paytmSDK.setBankParams("63uxcxggq6kqjjsgwagub2k877w562v0qnqgkzrki7203cjfr2fwnwuofewsnq5wjv4603cnhwz8dj14mujzmirehg6ysfjuyoua6qjlvnivcxhjk5xes68umpp4mmprs369wb7i4ifp212hvl", "Basic bWFya2V0LWFwcDo5YTA3MTc2Mi1hNDk5LTRiZDktOTE0YS00MzYxZTdjM2Y0YmM=", "market-app", k, C5332c.m27943a(this));
-            paytmSDK.enablePushUpi(C5332c.m27943a(this), k);
-            paytmSDK.setDeviceId(getDeviceId());
-            C4414b.m24793a();
-            paytmSDK.enablePPBViaUpi(C4414b.m24795a("native_pg_switch_ppbl_to_upi", false));
-            C4207f a = C4207f.m23691a(getApplicationContext());
-            if (shouldEnablePaytmAssist()) {
-                paytmSDK.setEnablePaytmAssist(a.getBoolean(CJRConstants.PREF_KEY_EASY_PAY, true));
-            } else {
-                paytmSDK.setEnablePaytmAssist(false);
-            }
-            if (CJRConstants.ADD_TO_PAYTM_CASH.equalsIgnoreCase(intent.getStringExtra("From"))) {
-                paytmSDK.setHeaderLabelText(getString(C11444R.string.sdk_add_money_wallet_title));
-            }
-            paytmSDK.setDeferredCheckoutCallbackListener(new DeferredCheckoutCallbackListener() {
-
-                public final void finishActivity() {
-                    AJRRechargePaymentActivity.this.finish();
-                }
-            });
-            paytmSDK.setIsRetryTransaction(z);
-            paytmSDK.setRetryErrorMsg(str);
-            PaytmSDK.setServer(Server.PRODUCTION);
-            if (this.isBankOffer) {
-                paytmSDK.setOrFlowCallbackListener(new OrFlowCallbackListener() {
-
-                    public final void finishActivity() {
-                        AJRRechargePaymentActivity.this.finish();
-                    }
-                });
-                paytmSDK.startTransactionOrFlow();
-            } else {
-                paytmSDK.startTransaction();
-            }
-            C4326a.m24747c("/payment-gateway", "wallet", (Context) this);
-            return;
-        }
-    }
-    str2 = (intent == null || !intent.hasExtra("price")) ? "" : intent.getStringExtra("price");
-    if (TextUtils.isEmpty(str2)) {
-    }
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(CJRParcelTrackingInfo) getIntent().getParcelableExtra(CJRConstants.GTM_TRACKING_INFO)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -765,187 +513,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    this.mCart = (CJRRechargeCart) intent.getSerializableExtra(CJRConstants.INTENT_CART);
-    str2 = this.mCart.getCart().getOrderTotal();
-    if (TextUtils.isEmpty(str2)) {
-        Toast.makeText(this, C11444R.string.error_in_payment, 0).show();
-        finish();
-        return;
-    }
-    if (getIntent() != null && getIntent().hasExtra(CJRConstants.ENABLE_PAYTM_INVOKE)) {
-        this.isAppInvoke = getIntent().getBooleanExtra(CJRConstants.ENABLE_PAYTM_INVOKE, false);
-    }
-    String stringExtra = (getIntent() == null || !getIntent().hasExtra("merchant_id")) ? "" : getIntent().getStringExtra("merchant_id");
-    String stringExtra2 = getIntent().getStringExtra("orderid");
-    JSONObject jSONObject3 = new JSONObject();
-    jSONObject3.put("txnToken", getIntent().getStringExtra("txnToken"));
-    jSONObject3.put(CJRConstants.WX_AUTHENTICATE_KEY, true);
-    JSONObject jSONObject4 = new JSONObject();
-    jSONObject4.put("body", jSONObject3);
-    jSONObject4.put("head", new JSONObject());
-    String stringExtra3 = intent.getStringExtra("From");
-    JSONObject jSONObject5 = jSONObject4;
-    StringBuilder sb = new StringBuilder("vertical-: ");
-    sb.append(stringExtra3);
-    sb.append(" AddMoney GTM: ");
-    C4414b.m24793a();
-    sb.append(C4414b.m24795a("isToUseDeferedFlowForAddMoney", true));
-    C4482y.m25751a("AJRRechargePaymentActivity", sb.toString());
-    this.isFromRechargeVertical = intent.getBooleanExtra(CJRConstants.EXTRA_INTENT_STARTED_FROM_RECHARGE, false);
-    if ("Shopping_cart".equalsIgnoreCase(stringExtra3)) {
-        paytmSDK = getPaytmSDKForDeferredCheckout(str2, stringExtra);
-        paytmSDK.setRequestClient(C4439b.m25388o());
-        paytmSDK.setSubventionProvider(C4439b.m25389p());
-        HashMap hashMap = new HashMap();
-        C4414b.m24793a();
-        hashMap.put("emi_tenures_info", C4414b.m24791a("emi_tenures_info", ""));
-        paytmSDK.setGTMStringValues(hashMap);
-        paytmSDK.setTotalCashBackAmount(getIntent().getDoubleExtra(CJRConstants.CASHBACK, 0.0d));
-    } else {
-        if (this.isFromRechargeVertical) {
-            C15839y yVar = C15839y.f47594a;
-            if (C15839y.m49313b(this, C15839y.m49308a(jSONObject), this.mCart)) {
-                paytmSDK = getPaytmSDKForDeferredCheckout(str2, stringExtra);
-                paytmSDK.setRequestClient(C16697c.m51779a(this, jSONObject, this.mCart));
-            }
-        }
-        if (PaytmSDK.getCheckoutCallbackListener() != null) {
-            paytmSDK = getPaytmSDKForDeferredCheckout(str2, stringExtra);
-        } else {
-            this.myPaytmSDKCallbackListener = new C11366c(stringExtra2);
-            boolean booleanExtra = (getIntent() == null || !getIntent().hasExtra("isDeferredCheckoutEnable")) ? false : getIntent().getBooleanExtra("isDeferredCheckoutEnable", false);
-            C4414b.m24793a();
-            if (!C4414b.m24795a("isToUseDeferedFlowForAddMoney", true) || !CJRConstants.ADD_TO_PAYTM_CASH.equalsIgnoreCase(intent.getStringExtra("From"))) {
-                PaytmSDKRequestClient paytmSDKRequestClient3 = paytmSDKRequestClient;
-                if (booleanExtra) {
-                    paytmSDK = getPaytmSDKForDefferedOrder(str2);
-                    if (paytmSDKRequestClient3 != null) {
-                        paytmSDK.setRequestClient(paytmSDKRequestClient3);
-                    }
-                } else {
-                    paytmSDK = new PaytmSDK(this.isAppInvoke, this, jSONObject5.toString(), this.myPaytmSDKCallbackListener, Double.valueOf(str2).doubleValue(), getIntent().getStringExtra("mid"), stringExtra2, CJRConstants.CST_ISSUE_DEATIL_IMAGE_DIRECTORY_NAME, 0, Server.PRODUCTION);
-                }
-            } else {
-                paytmSDK = getPaytmSDKForDefferedOrder(str2);
-                C4482y.m25751a("AJRRechargePaymentActivity", "addmoney:setting deferred client ".concat(String.valueOf(paytmSDKRequestClient)));
-                PaytmSDKRequestClient paytmSDKRequestClient4 = paytmSDKRequestClient;
-                if (paytmSDKRequestClient4 != null) {
-                    paytmSDK.setRequestClient(paytmSDKRequestClient4);
-                    C4482y.m25751a("AJRRechargePaymentActivity", "addmoney:deferred client set");
-                }
-            }
-        }
-    }
-    paytmSDK.setUpiPushCallBackListener(new UpiPushCallbackListener() {
-
-        public final void checkBalance(final Activity activity, String str, int i, final UpiPushCallbackListener.CheckBalanceListener checkBalanceListener) {
-            new UPICheckBalanceHelper.UPICheckBalanceBuilder(activity, new C12303r.C12312c() {
-
-                public final void onError(C12303r.C12305b bVar) {
-                    String errorMessage = bVar.getErrorMessage(activity);
-                    if (bVar.getErrorCode() == 4) {
-                        errorMessage = "Something went wrong, please try again.";
-                    }
-                    checkBalanceListener.onError(bVar.getErrorCode(), errorMessage, true);
-                }
-
-                public final void onFetchBalanceSuccess(String str, String str2, String str3) {
-                    checkBalanceListener.onFetchBalanceSuccess(str2);
-                }
-
-                public final void onRequestEnd() {
-                    checkBalanceListener.onRequestEnd();
-                }
-
-                public final void onRequestStart() {
-                    checkBalanceListener.onRequestStart();
-                }
-            }).setDeviceBindingRequestCode(Integer.valueOf(i)).setOnActivityResultRecieverAfterDeviceBinding(activity).build().getUpiAccountBalance((UpiProfileDefaultBank) new C3933f().mo18247a(str, UpiProfileDefaultBank.class));
-        }
-
-        public final void onUpiPushTxnFailure(String str, CustomVolleyError customVolleyError) {
-            if (!TextUtils.isEmpty(AJRRechargePaymentActivity.this.seqNo) && !TextUtils.isEmpty(str) && !TextUtils.isEmpty(AJRRechargePaymentActivity.this.payerVpa) && !TextUtils.isEmpty(AJRRechargePaymentActivity.this.payeeVpa)) {
-                HashMap hashMap = new HashMap();
-                hashMap.put(CLConstants.INPUT_KEY_TRUST, GetCredentialsApiBuilder.getTrust(AJRRechargePaymentActivity.this));
-                hashMap.put("deviceToken", C13550a.m44726a(AJRRechargePaymentActivity.this).mo56013c());
-                C18038h.m54615a(AJRRechargePaymentActivity.this).mo72547a("U66", AJRRechargePaymentActivity.this.seqNo, str, AJRRechargePaymentActivity.this.payerVpa, AJRRechargePaymentActivity.this.payeeVpa, (HashMap<String, String>) hashMap);
-                C13719m.m45206a((Context) AJRRechargePaymentActivity.this);
-            }
-        }
-
-        public final void openMPINScreen(Context context, Bundle bundle) {
-            String string = bundle.getString("payee_name", "");
-            String string2 = bundle.getString("payee_vpa");
-            String string3 = bundle.getString("merchant_code");
-            String string4 = bundle.getString("user_upi_details");
-            String string5 = bundle.getString("amount");
-            String string6 = bundle.getString(SDKConstants.EXTRA_PUSH_TYPE);
-            String unused = AJRRechargePaymentActivity.this.payeeVpa = string2;
-            String unused2 = AJRRechargePaymentActivity.this.payerVpa = ((UpiProfileDefaultBank) new C3933f().mo18247a(string4, UpiProfileDefaultBank.class)).getVirtualAddress();
-            AJRRechargePaymentActivity.this.getUpiMpin(context, string5, string4, string2, string, string3, string6);
-        }
-
-        public final void setUpiPin(Activity activity, String str, int i) {
-            new UPICheckBalanceHelper.UPICheckBalanceBuilder(activity, new C12303r.C12312c() {
-
-                public final void onError(C12303r.C12305b bVar) {
-                }
-
-                public final void onFetchBalanceSuccess(String str, String str2, String str3) {
-                }
-
-                public final void onRequestEnd() {
-                }
-
-                public final void onRequestStart() {
-                }
-            }).setDeviceBindingRequestCode(Integer.valueOf(i)).setOnActivityResultRecieverAfterDeviceBinding(activity).build().startSetMpinScreen((UpiProfileDefaultBank) new C3933f().mo18247a(str, UpiProfileDefaultBank.class), i);
-        }
-    });
-    String k = C4202a.m23623k((Context) this);
-    if (TextUtils.isEmpty(k)) {
-        k = C4202a.m23522ai(this);
-    }
-    paytmSDK.setTransparentAppInvoke(this.isNewAppInvoke);
-    paytmSDK.disableRecording(!C4202a.m23536aw(this));
-    paytmSDK.setBankParams("63uxcxggq6kqjjsgwagub2k877w562v0qnqgkzrki7203cjfr2fwnwuofewsnq5wjv4603cnhwz8dj14mujzmirehg6ysfjuyoua6qjlvnivcxhjk5xes68umpp4mmprs369wb7i4ifp212hvl", "Basic bWFya2V0LWFwcDo5YTA3MTc2Mi1hNDk5LTRiZDktOTE0YS00MzYxZTdjM2Y0YmM=", "market-app", k, C5332c.m27943a(this));
-    paytmSDK.enablePushUpi(C5332c.m27943a(this), k);
-    paytmSDK.setDeviceId(getDeviceId());
-    C4414b.m24793a();
-    paytmSDK.enablePPBViaUpi(C4414b.m24795a("native_pg_switch_ppbl_to_upi", false));
-    C4207f a = C4207f.m23691a(getApplicationContext());
-    if (shouldEnablePaytmAssist()) {
-        paytmSDK.setEnablePaytmAssist(a.getBoolean(CJRConstants.PREF_KEY_EASY_PAY, true));
-    } else {
-        paytmSDK.setEnablePaytmAssist(false);
-    }
-    if (CJRConstants.ADD_TO_PAYTM_CASH.equalsIgnoreCase(intent.getStringExtra("From"))) {
-        paytmSDK.setHeaderLabelText(getString(C11444R.string.sdk_add_money_wallet_title));
-    }
-    paytmSDK.setDeferredCheckoutCallbackListener(new DeferredCheckoutCallbackListener() {
-
-        public final void finishActivity() {
-            AJRRechargePaymentActivity.this.finish();
-        }
-    });
-    paytmSDK.setIsRetryTransaction(z);
-    paytmSDK.setRetryErrorMsg(str);
-    PaytmSDK.setServer(Server.PRODUCTION);
-    if (this.isBankOffer) {
-        paytmSDK.setOrFlowCallbackListener(new OrFlowCallbackListener() {
-
-            public final void finishActivity() {
-                AJRRechargePaymentActivity.this.finish();
-            }
-        });
-        paytmSDK.startTransactionOrFlow();
-    } else {
-        paytmSDK.startTransaction();
-    }
-    C4326a.m24747c("/payment-gateway", "wallet", (Context) this);
-    return;
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(CJRRechargeCart) intent.getSerializableExtra(CJRConstants.INTENT_CART)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -971,9 +539,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    this.mTransactionId = (String) getIntent().getSerializableExtra("transaction_id");
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(String) getIntent().getSerializableExtra("transaction_id")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -999,234 +565,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    C4202a.m23590e((Activity) this);
-    if (bundle == null) {
-        if (getIntent() == null || !getIntent().getBooleanExtra(CJRConstants.NATIVE_SDK_ENABLED, false)) {
-            setTheme(C11444R.style.JarvisAppBaseTheme);
-        } else {
-            this.isBankOffer = getIntent().getBooleanExtra(SDKConstants.IS_BANK_OFFER, false);
-            this.isAppInvoke = getIntent().getBooleanExtra(CJRConstants.ENABLE_PAYTM_INVOKE, false);
-            this.isNewAppInvoke = getIntent().getBooleanExtra("paytm_invoke", false);
-            if (transparentActivity()) {
-                setTheme(2131952000);
-            }
-            goForNativeSdkFlow();
-        }
-    }
-    super.onCreate(bundle);
-    if (bundle != null) {
-        finish();
-        return;
-    }
-    if (Build.VERSION.SDK_INT == 26) {
-        setRequestedOrientation(-1);
-    } else {
-        setRequestedOrientation(1);
-    }
-    this.webViewFileCache = new C20178g(getApplicationContext());
-    this.mFrameLayout = (FrameLayout) findViewById(C11444R.C11446id.content_frame);
-    this.mFrameLayout.addView(getLayoutInflater().inflate(C11444R.C11448layout.recharge_payment_view, (ViewGroup) null));
-    if (getIntent() != null && !getIntent().getBooleanExtra(CJRConstants.NATIVE_SDK_ENABLED, false) && !getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_OFFLINE_PG, false) && !getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_FROM_AUTO_ADD_MONEY, false) && !getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_FROM_UAM_ADD_MONEY, false)) {
-        handleHeader();
-        this.mFrameLayout.post(new Runnable() {
-
-            public final void run() {
-                AJRRechargePaymentActivity.this.showHideShimmer(true);
-                boolean unused = AJRRechargePaymentActivity.this.isShimmerVisible = true;
-            }
-        });
-    }
-    if (getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_OFFLINE_PG, false) || getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_FROM_AUTO_ADD_MONEY, false) || getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_FROM_UAM_ADD_MONEY, false)) {
-        showHideShimmer(false);
-        showLoaderView();
-    }
-    this.mFrom = getIntent().getStringExtra("From");
-    if (getIntent().hasExtra(CJRConstants.TYPE_GOLD_IS_BUY_FLOW)) {
-        this.isBuyFlow = getIntent().getBooleanExtra(CJRConstants.TYPE_GOLD_IS_BUY_FLOW, false);
-    }
-    if (getIntent().hasExtra("vertical_id")) {
-        this.mVerticalId = getIntent().getStringExtra("vertical_id");
-    }
-    String str = this.mFrom;
-    this.isHotel = str != null && str.equals(CJRConstants.FS_NAME_HOTELS);
-    String str2 = this.mFrom;
-    this.isUnreservedBus = str2 != null && str2.equals(CJRConstants.FS_NAME_BUS_TICKETS);
-    String str3 = this.mFrom;
-    if (str3 != null && str3.equalsIgnoreCase(CJRConstants.FS_NAME_TOURIST_BUS_PASS)) {
-        this.isHoHoPass = true;
-    }
-    this.parcelTrackingInfo = (CJRParcelTrackingInfo) getIntent().getParcelableExtra(CJRConstants.GTM_TRACKING_INFO);
-    this.mTrackingInfo = getIntent().getStringExtra("tracking_info_string");
-    if (getIntent().hasExtra(CJRConstants.REPLACEMENT_PARENT_ORDER)) {
-        this.parentOrderId = getIntent().getStringExtra(CJRConstants.REPLACEMENT_PARENT_ORDER);
-    }
-    this.hasExtraParameter = getIntent().getBooleanExtra(CJRConstants.ADD_MONEY_EXTRA_PARAMETER, false);
-    if (getIntent() != null && getIntent().hasExtra(CJRConstants.PARAM_TAB_NAME)) {
-        this.tabName = getIntent().getStringExtra(CJRConstants.PARAM_TAB_NAME);
-    }
-    if (getIntent() != null && getIntent().hasExtra("origin")) {
-        this.origin = getIntent().getStringExtra("origin");
-    }
-    if (getIntent() != null && getIntent().hasExtra("product_id")) {
-        this.productId = getIntent().getStringExtra("product_id");
-    }
-    if (getIntent() != null && getIntent().hasExtra(CJRConstants.ENABLE_PAYTM_INVOKE)) {
-        this.isAppInvoke = getIntent().getBooleanExtra(CJRConstants.ENABLE_PAYTM_INVOKE, false);
-    }
-    if (getIntent() != null && getIntent().hasExtra(CJRConstants.EXTRA_INTENT_STARTED_FROM_RECHARGE)) {
-        this.isFromRechargeVertical = getIntent().getBooleanExtra(CJRConstants.EXTRA_INTENT_STARTED_FROM_RECHARGE, false);
-    }
-    if (getIntent() != null && getIntent().hasExtra(INTENT_EXTRA_IS_FROM_TRAVEL_PASS)) {
-        this.isTravelPass = getIntent().getBooleanExtra(INTENT_EXTRA_IS_FROM_TRAVEL_PASS, false);
-    }
-    sendGTMOrderConformationEvent(this.mFrom);
-    String stringExtra = getIntent().getStringExtra("add_money_title_key");
-    if (TextUtils.isEmpty(stringExtra)) {
-        stringExtra = getResources().getString(C11444R.string.payment);
-    }
-    setTitle(stringExtra);
-    setBackButtonEnabled(true);
-    if (transparentActivity()) {
-        findViewById(C11444R.C11446id.parentLayout).setVisibility(8);
-    } else {
-        setHomeIconEnabled(false);
-    }
-    handleHeader();
-    if ("release".equals(Boolean.valueOf(C4202a.f17162v))) {
-        showDebugInfo();
-    }
-    if ("Shopping_cart".equalsIgnoreCase(this.mFrom)) {
-        C4326a.m24747c("/payment", "marketplace", (Context) this);
-        C4326a.m24676a("screen_loaded_marketplace_payment", "/payment", (Context) this);
-    }
-    if (getIntent() != null) {
-        this.fromSendMoneyInsufficientBalanceError = getIntent().getBooleanExtra("intent_extra_wallet_send_money_insufficient_balance_error", false);
-        if (getIntent().hasExtra("IS_FROM_NEW_SCREEN")) {
-            this.isFromNewScreen = getIntent().getBooleanExtra("IS_FROM_NEW_SCREEN", false);
-        } else {
-            this.isFromNewScreen = false;
-        }
-        if (getIntent().hasExtra(CJRConstants.INTENT_EXTRA_IS_FLIGHT_TICKET)) {
-            this.isFlightTicket = getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_FLIGHT_TICKET, false);
-        } else {
-            this.isFlightTicket = false;
-        }
-        if (getIntent().hasExtra("IS_FROM_EVENT")) {
-            this.isOfTypeEvent = getIntent().getBooleanExtra("IS_FROM_EVENT", false);
-        } else {
-            this.isOfTypeEvent = false;
-        }
-        if (getIntent().hasExtra(CJRConstants.INTENT_EXTRA_IS_OFFLINE_PG)) {
-            this.isOfflinePG = getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_OFFLINE_PG, false);
-        } else {
-            this.isOfflinePG = false;
-        }
-        if (getIntent().hasExtra(CJRConstants.INTENT_EXTRA_IS_TRAIN_TICKET)) {
-            this.isTrainTicket = getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_TRAIN_TICKET, false);
-        } else {
-            this.isTrainTicket = false;
-        }
-        if (getIntent().hasExtra(CJRConstants.FROM_TRAIN_MODULE)) {
-            this.isFromTrain = getIntent().getBooleanExtra(CJRConstants.FROM_TRAIN_MODULE, false);
-        } else {
-            this.isFromTrain = false;
-        }
-        if (getIntent().hasExtra("transaction_id")) {
-            this.mTransactionId = (String) getIntent().getSerializableExtra("transaction_id");
-        }
-        if (getIntent().hasExtra(CJRConstants.INTENT_EXTRA_IS_MOVIE_TICKET)) {
-            this.isMovieTicket = getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_MOVIE_TICKET, false);
-        } else {
-            this.isMovieTicket = false;
-        }
-        if (getIntent().hasExtra(CJRConstants.INTENT_EXTRA_IS_RECHARGE)) {
-            this.isRecharge = getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_RECHARGE, false);
-        } else {
-            this.isRecharge = false;
-        }
-        if (getIntent().hasExtra(CJRConstants.INTENT_EXTRA_IS_BUS_TICKET)) {
-            this.isBusTicket = getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_BUS_TICKET, false);
-        } else {
-            this.isBusTicket = false;
-        }
-        if (getIntent().hasExtra(CJRConstants.INTENT_EXTRA_IS_BANK_PDC)) {
-            this.isBankPdc = getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_BANK_PDC, false);
-        } else {
-            this.isBankPdc = false;
-        }
-        if (getIntent().hasExtra(CJRConstants.INTENT_EXTRA_IS_FROM_UAM_ADD_MONEY)) {
-            this.isUAMAddMoney = getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_FROM_UAM_ADD_MONEY, false);
-        } else {
-            this.isUAMAddMoney = false;
-        }
-        if (getIntent().hasExtra(CJRConstants.INTENT_EXTRA_IS_FROM_ADD_MONEY_TO_GV)) {
-            this.isAddMoneyToGv = getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_FROM_ADD_MONEY_TO_GV, false);
-        } else {
-            this.isAddMoneyToGv = false;
-        }
-        if (getIntent().hasExtra(CJRConstants.INTENT_EXTRA_IS_FROM_AUTO_ADD_MONEY)) {
-            this.isAutoAddMoney = getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_FROM_AUTO_ADD_MONEY, false);
-        }
-        if (getIntent().hasExtra(CJRConstants.INTENT_EXTRA_IS_FASTAG_BUY)) {
-            this.isFastagBuy = getIntent().getBooleanExtra(CJRConstants.INTENT_EXTRA_IS_FASTAG_BUY, false);
-        } else {
-            this.isFastagBuy = false;
-        }
-        if (getIntent().hasExtra("IS_FROM_AMPARK")) {
-            this.isOfTypeAmPark = getIntent().getBooleanExtra("IS_FROM_AMPARK", false);
-        } else {
-            this.isOfTypeAmPark = false;
-        }
-        if (getIntent().hasExtra("IS_FROM_GIFTCARD")) {
-            this.isOfTypeGiftCard = getIntent().getBooleanExtra("IS_FROM_GIFTCARD", false);
-        } else {
-            this.isOfTypeGiftCard = false;
-        }
-        if (getIntent().hasExtra("IS_FROM_DEALS")) {
-            this.isOfTypeDeals = getIntent().getBooleanExtra("IS_FROM_DEALS", false);
-        }
-        if (getIntent().hasExtra(CJRConstants.FROM_INSURANCE_SCREEN)) {
-            this.isInsurance = getIntent().getBooleanExtra(CJRConstants.FROM_INSURANCE_SCREEN, false);
-        } else {
-            this.isInsurance = false;
-        }
-        if (getIntent().hasExtra(CJRConstants.FROM_FOREX_MODULE)) {
-            this.isForexModule = getIntent().getBooleanExtra(CJRConstants.FROM_FOREX_MODULE, false);
-        }
-        if (getIntent().hasExtra(C12285f.f36776at)) {
-            this.isPaytmPrime = getIntent().getBooleanExtra(C12285f.f36776at, false);
-        } else {
-            this.isPaytmPrime = false;
-        }
-        if (getIntent().hasExtra("is_from_p2b_via_cc")) {
-            this.isP2BViaCC = getIntent().getBooleanExtra("is_from_p2b_via_cc", false);
-        } else {
-            this.isP2BViaCC = false;
-        }
-        if (getIntent().hasExtra(INTENT_EXTRA_IS_FROM_EDUFORM)) {
-            this.isEduforms = getIntent().getBooleanExtra(INTENT_EXTRA_IS_FROM_EDUFORM, false);
-        } else {
-            this.isEduforms = false;
-        }
-        if (getIntent().hasExtra(INTENT_EXTRA_IS_FROM_EDU_PREDICTOR)) {
-            this.isEduPredictor = getIntent().getBooleanExtra(INTENT_EXTRA_IS_FROM_EDU_PREDICTOR, false);
-        } else {
-            this.isEduPredictor = false;
-        }
-        this.isEduMerchant = getIntent().getBooleanExtra("intent_extra_is_from_edu_merchant", false);
-        if (getIntent().hasExtra("intent_extra_edu_redirect_url")) {
-            this.eduRedirectUrl = getIntent().getStringExtra("intent_extra_edu_redirect_url");
-        }
-        if (getIntent().hasExtra("intent_extra_edu_callback")) {
-            this.isEduCallback = getIntent().getBooleanExtra("intent_extra_edu_callback", false);
-        }
-    }
-    C4202a.m23626k();
-    this.mRechargeEventForSummaryPage = (Map) getIntent().getSerializableExtra(CJRConstants.RECHARGE_GA_DATA_FOR_SUMMARY);
-    C1040a.m3589a(getApplicationContext()).mo3952a(this.mOrderReceiver, new IntentFilter(CJRConstants.EXTRA_ACTION_UPI_SELF_ORDER));
-    fetchGAClientId();
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(Map) getIntent().getSerializableExtra(CJRConstants.RECHARGE_GA_DATA_FOR_SUMMARY)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1252,9 +591,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    this.euz.setCommonBean((CommonBean) extras.getSerializable("cn.wps.moffice.main.push.wanderful.show.bottom.commonbean"));
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(CommonBean) extras.getSerializable("cn.wps.moffice.main.push.wanderful.show.bottom.commonbean")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1280,7 +617,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[PushBean pushBean = (PushBean) intent.getSerializableExtra("EXPLORE_PUSH_KEY");]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(PushBean) intent.getSerializableExtra("EXPLORE_PUSH_KEY")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1306,13 +643,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    this.bHB = (HomeActivityModel) getIntent().getParcelableExtra(C4147a.bMJ.mo29996Zq());
-    if (this.bHB == null) {
-        this.bHB = m7973XB();
-    }
-    m7991iL(this.bHB.mo30112Zy());
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(HomeActivityModel) getIntent().getParcelableExtra(C4147a.bMJ.mo29996Zq())</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1338,7 +669,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[(subscriptionWebResponse = (SubscriptionWebResponse) intent.getParcelableExtra(C4147a.bMJ.mo29996Zq())) != null]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(SubscriptionWebResponse) intent.getParcelableExtra(C4147a.bMJ.mo29996Zq())</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1364,7 +695,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[final LocationScreenResult locationScreenResult = (LocationScreenResult) intent.getParcelableExtra("key_location_activity_result");]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(LocationScreenResult) intent.getParcelableExtra("key_location_activity_result")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1390,7 +721,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[RemoteDeviceKey remoteDeviceKey = (RemoteDeviceKey) intent.getParcelableExtra(IntentKey.REMOTE_DEVICE_KEY.getName());]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(RemoteDeviceKey) intent.getParcelableExtra(IntentKey.REMOTE_DEVICE_KEY.getName())</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1416,7 +747,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[RemoteDeviceKey remoteDeviceKey = (RemoteDeviceKey) transformIntent.getParcelableExtra(IntentKey.REMOTE_DEVICE_KEY.getName());]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(RemoteDeviceKey) transformIntent.getParcelableExtra(IntentKey.REMOTE_DEVICE_KEY.getName())</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1442,35 +773,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    setContentView(C0520R.C0523layout.activity_find_page);
-    Toolbar toolbar = (Toolbar) ViewUtils.findViewById((Activity) this, C0520R.C0522id.find_page_toolbar, Toolbar.class);
-    toolbar.setVisibility(0);
-    SearchInputView searchInputView = (SearchInputView) ViewUtils.findViewById((Activity) this, C0520R.C0522id.find_page_search_input, SearchInputView.class);
-    ListView listView = (ListView) ViewUtils.findViewById((Activity) this, C0520R.C0522id.find_page_search_results_list, ListView.class);
-    TextView textView = (TextView) ViewUtils.findViewById((Activity) this, C0520R.C0522id.find_page_search_list_empty_messaging, TextView.class);
-    RecyclerView recyclerView = (RecyclerView) ViewUtils.findViewById((Activity) this, C0520R.C0522id.find_page_results, RecyclerView.class);
-    FrameLayout frameLayout = (FrameLayout) ViewUtils.findViewById((Activity) this, C0520R.C0522id.search_results_root_view, FrameLayout.class);
-    setSupportActionBar(toolbar);
-    ActionBar supportActionBar = getSupportActionBar();
-    if (supportActionBar != null) {
-        supportActionBar.setDisplayHomeAsUpEnabled(false);
-        supportActionBar.setHomeButtonEnabled(false);
-    }
-    this.mFindPageController = Optional.m2881of(new FindPageController(this, recyclerView, frameLayout, this.mActivityLoadtimeTracker));
-    this.mSearchInputViewController = new SearchQueryController(this, searchInputView, listView, textView);
-    searchInputView.setSearchBoxListeners(ImmutableList.m2909of(this.mSearchInputViewController, this.mFindPageController.get()));
-    getLoadingSpinner().hide();
-    FindPageController findPageController = this.mFindPageController.get();
-    findPageController.mExecutor.submit(new FindPageController.FindPageRunnable(findPageController.mFindPageCache, findPageController.mActivity, findPageController.mFindPageView, findPageController.mActivityUiExecutor, findPageController.mActivityLoadTimeTracker));
-    Serializable serializableExtra = findPageController.mActivity.getIntent().getSerializableExtra("pageState");
-    findPageController.mPageState = (serializableExtra == null || !(serializableExtra instanceof FindPageController.PageState)) ? FindPageController.PageState.FIND_PAGE : (FindPageController.PageState) serializableExtra;
-    if (findPageController.mPageState.equals(FindPageController.PageState.SEARCH_SUGGESTIONS)) {
-        ViewUtils.setViewVisibility(findPageController.mFindPageView, false);
-    } else {
-        ViewUtils.setViewVisibility(findPageController.mSearchResultsRootView, false);
-    }
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">serializableExtra = findPageController.mActivity.getIntent().getSerializableExtra("pageState")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1496,29 +799,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    super.onCreate(bundle);
-    setContentView(R.layout.activity_existing_line_confirmation);
-    this.mExistingLineDeviceDetails = (ExistingLineDeviceDetails) getIntent().getParcelableExtra(INTENT_EXTRA_SELECTED_DEVICE);
-    this.mExistingLineDeviceList = getIntent().getParcelableArrayListExtra(ExistingLineOptions.INTENT_EXTRA_EXISTING_DEVICES_LIST);
-    String str = TAG;
-    EsimLog.m15589d(str, "Selected Device Mdn = " + this.mExistingLineDeviceDetails.getDeviceMdn());
-    String str2 = TAG;
-    EsimLog.m15589d(str2, "mExistingLineDeviceList = " + this.mExistingLineDeviceList);
-    this.mMessageText = (TextView) findViewById(R.id.msg_text);
-    this.mStartActivating = (Button) findViewById(R.id.start_activating);
-    this.mUseDifferentNumber = (Button) findViewById(R.id.use_diff_num);
-    this.mCancel = (Button) findViewById(R.id.cancel);
-    this.mStartActivating.setOnClickListener(this);
-    this.mUseDifferentNumber.setOnClickListener(this);
-    this.mCancel.setOnClickListener(this);
-    String phonePageMessage = PageManager.getInstance().getPhonePageMessage("confirm_available_number");
-    if (!TextUtils.isEmpty(phonePageMessage)) {
-        String replaceAll = phonePageMessage.replaceAll("#number", this.mExistingLineDeviceDetails.getDeviceMdn());
-        Html.fromHtml(replaceAll);
-        this.mMessageText.setText(replaceAll);
-    }
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(ExistingLineDeviceDetails) getIntent().getParcelableExtra(INTENT_EXTRA_SELECTED_DEVICE)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1544,7 +825,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[HashMap hashMap = (HashMap) getIntent().getBundleExtra(SetUpActivity.EXTRAPARAM).getSerializable("map");]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(HashMap) getIntent().getBundleExtra(SetUpActivity.EXTRAPARAM).getSerializable("map")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1570,246 +851,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    String str;
-    HashMap hashMap = new HashMap();
-    efe.m40267d(TAG, "Inside getPostData()...");
-    if (!eem.gMP || (str = testMDN) == null || str.equalsIgnoreCase("")) {
-        if (mdn == null) {
-            mdn = efa.getMDN(context);
-        }
-        if (mdn != null) {
-            efe.m40267d(TAG, "####### getRequestParams mdn " + mdn + " length " + mdn.length());
-            hashMap.put("mdn", mdn);
-            mvmSettings.mo98854c(SupportConstants.MDN, mdn, true);
-        }
-    } else {
-        hashMap.put("mdn", testMDN);
-    }
-    efe.m40267d(TAG, "apnRetrievalTime " + apnRetrievalTime);
-    long j = apnRetrievalTime;
-    if (j < 0) {
-        efe.m40267d(TAG, "apnRetrievalTime " + apnRetrievalTime);
-        hashMap.put("APN_Retrieval_Time", "APN_failed");
-    } else {
-        hashMap.put("APN_Retrieval_Time", Long.toString(j));
-    }
-    apnStartTime = 0;
-    apnRetrievalTime = 0;
-    hashMap.put("language", mvmSettings.mo98848bB("language", "english"));
-    hashMap.put("mvs_avaibility", efa.m40177aH(context, "com.verizon.mips.services") ? "true" : "false");
-    if (isLteHardware) {
-        hashMap.put("deviceId", efa.m40237km(this));
-        efe.m40267d(TAG, "deviceMode is 4G");
-    } else {
-        String eS = efa.m40197eS(this);
-        if (eS != null) {
-            hashMap.put("deviceId", eew.encodeString(eS));
-        } else {
-            hashMap.put("deviceId", "");
-        }
-    }
-    efe.m40267d(TAG, "Adding WSMS params for logging: ");
-    if (!(mvmSettings.mo98843U(een.KEY_RM_INT_COUNTER, 0) == 0 && mvmSettings.mo98843U(een.KEY_WELCOME_INT_COUNTER, 0) == 0)) {
-        hashMap.put(een.KEY_RM_INT_COUNTER, String.valueOf(mvmSettings.mo98843U(een.KEY_RM_INT_COUNTER, 0)));
-        hashMap.put(een.KEY_WELCOME_INT_COUNTER, String.valueOf(mvmSettings.mo98843U(een.KEY_WELCOME_INT_COUNTER, 0)));
-        hashMap.put(een.KEY_RM_CT, String.valueOf(mvmSettings.mo98843U(een.KEY_RM_CT, 0)));
-        hashMap.put(een.KEY_WELCOME_CT, String.valueOf(mvmSettings.mo98843U(een.KEY_WELCOME_CT, 0)));
-    }
-    hashMap.put(een.KEY_IS_611_ENABLED, mvmSettings.mo98848bB(een.KEY_IS_611_ENABLED, "false"));
-    hashMap.put(een.KEY_TOGGLE_PREF, mvmSettings.mo98848bB(een.KEY_TOGGLE_PREF, "false"));
-    hashMap.put(een.KEY_IS_WHITELIST_MDN, mvmSettings.mo98848bB(een.KEY_IS_WHITELIST_MDN, ""));
-    hashMap.put("sim_operator_code", efa.m40225ka(this));
-    hashMap.put("network_operator_code", efa.m40226kb(this));
-    efe.m40267d(TAG, "Adding HASH for Remember ME");
-    String str2 = efa.m40197eS(this) + efa.getMDN(this);
-    efe.m40267d(TAG, "SIM SWAP TEST DEVICE COMPARE" + str2);
-    if (!mvmSettings.mo98848bB(een.KEY_MDNSPECIFIC_HASH, "12345").equalsIgnoreCase(str2)) {
-        efe.m40267d(TAG, "HASH" + str2);
-        mvmSettings.mo98854c("h", "", true);
-        mvmSettings.mo98854c("u", "", true);
-        mvmSettings.mo98854c("m", "", true);
-    }
-    if (mvmSettings.mo98848bB(een.KEY_DEVICEH, (String) null) != null) {
-        hashMap.put(een.KEY_DEVICEH, mvmSettings.mo98848bB(een.KEY_DEVICEH, (String) null));
-        efe.m40267d(TAG, "DEVICEH --> " + mvmSettings.mo98848bB(een.KEY_DEVICEH, (String) null));
-    }
-    if (mvmSettings.mo98848bB(een.KEY_DEVICEM, (String) null) != null) {
-        hashMap.put(een.KEY_DEVICEM, mvmSettings.mo98848bB(een.KEY_DEVICEM, (String) null));
-        efe.m40267d(TAG, "DEVICEM --> " + mvmSettings.mo98848bB(een.KEY_DEVICEM, (String) null));
-    }
-    if (mvmSettings.mo98848bB(een.KEY_DEVICETIMESTAMP, (String) null) != null) {
-        hashMap.put(een.KEY_DEVICETIMESTAMP, mvmSettings.mo98848bB(een.KEY_DEVICETIMESTAMP, (String) null));
-        efe.m40267d(TAG, "DEVICETIMESTAMP --> " + mvmSettings.mo98848bB(een.KEY_DEVICETIMESTAMP, (String) null));
-    }
-    try {
-        if (mvmSettings.mo98848bB("h", "") == null || mvmSettings.mo98848bB("h", "") == "") {
-            hashMap.put("h", mvmSettings.mo98848bB("h", ""));
-        } else {
-            hashMap.put("h", eew.decodeString(mvmSettings.mo98848bB("h", "")));
-        }
-        if (mvmSettings.mo98848bB("u", "") == null || mvmSettings.mo98848bB("u", "") == "") {
-            hashMap.put("u", mvmSettings.mo98848bB("u", ""));
-        } else {
-            hashMap.put("u", eew.decodeString(mvmSettings.mo98848bB("u", "")));
-        }
-        if (mvmSettings.mo98848bB("m", "") == null || mvmSettings.mo98848bB("m", "") == "") {
-            hashMap.put("m", mvmSettings.mo98848bB("m", ""));
-        } else {
-            hashMap.put("m", eew.decodeString(mvmSettings.mo98848bB("m", "")));
-        }
-    } catch (Exception unused) {
-        mvmSettings.mo98854c("h", "", true);
-        mvmSettings.mo98854c("u", "", true);
-        mvmSettings.mo98854c("m", "", true);
-        hashMap.put("h", "");
-        hashMap.put("u", "");
-        hashMap.put("m", "");
-    }
-    hashMap.put("current_app_version", version);
-    hashMap.put("model", Build.MODEL);
-    hashMap.put("firmware_version", Build.ID);
-    hashMap.put("device_name", Build.DEVICE);
-    hashMap.put("os_version", Build.VERSION.RELEASE);
-    hashMap.put("api_version", Build.VERSION.SDK);
-    hashMap.put("os_name", "Android");
-    hashMap.put("brand", Build.BRAND);
-    hashMap.put("fingerprint", Build.FINGERPRINT);
-    hashMap.put("newClient", "true");
-    hashMap.put("DM_Installed", "false");
-    if (isTablet) {
-        hashMap.put("formfactor", "tablet");
-    } else {
-        hashMap.put("formfactor", "handset");
-    }
-    String str3 = userName;
-    if (!(str3 == null || passWord == null)) {
-        hashMap.put("username", str3);
-        hashMap.put("password", passWord);
-    }
-    String kg = efa.m40231kg(context);
-    if (kg.equalsIgnoreCase("LTE")) {
-        kg = "4G";
-    }
-    hashMap.put("network_mode", kg);
-    efe.m40267d(TAG, "token when passing params " + ssoToken);
-    String str4 = ssoToken;
-    if (str4 == null || poundValue != null || deeplinkValue != null || bypassSSOCheck) {
-        hashMap.put("Token_Retrieval_Time", "no_token");
-    } else {
-        hashMap.put("SSOToken", str4);
-        hashMap.put("Token_Retrieval_Time", Long.toString(ssoRetrievalTime));
-    }
-    ssoStartTime = 0;
-    ssoRetrievalTime = 0;
-    if (isLteHardware) {
-        hashMap.put("deviceIdType", "IMSI");
-        efe.m40267d(TAG, "deviceMode is 4G");
-        hashMap.put("iccid", efa.getSimSerialNumber(this));
-    } else {
-        hashMap.put("deviceIdType", "MEID");
-    }
-    if (isAMRegistered) {
-        hashMap.put("AM_registered", "true");
-    } else {
-        hashMap.put("AM_registered", "false");
-    }
-    if (isSilentSSOAvail) {
-        hashMap.put("isSSOSilent", "true");
-    } else {
-        hashMap.put("isSSOSilent", "false");
-    }
-    if (z) {
-        String str5 = poundValue;
-        if (str5 != null) {
-            if (str5.equalsIgnoreCase("#225") || poundValue.equalsIgnoreCase("8006142000")) {
-                hashMap.put("sourceID", "PoundInterceptBAL");
-            } else if (poundValue.equalsIgnoreCase("#3282") || poundValue.equalsIgnoreCase("8887829687")) {
-                hashMap.put("sourceID", "PoundInterceptDATA");
-            } else if (poundValue.equalsIgnoreCase("#874") || poundValue.equalsIgnoreCase("8664729075")) {
-                hashMap.put("sourceID", "PoundInterceptUPG");
-            } else if (poundValue.equalsIgnoreCase("#646") || poundValue.equalsIgnoreCase("8005142001")) {
-                hashMap.put("sourceID", "PoundInterceptMIN");
-            } else if (poundValue.equalsIgnoreCase("*611") || poundValue.equalsIgnoreCase("611") || poundValue.equalsIgnoreCase("8009220204") || poundValue.equalsIgnoreCase("8667388609")) {
-                hashMap.put("sourceID", "PoundInterceptIVR");
-            }
-            hashMap.put("poundValue", poundValue);
-        } else if (deeplinkValue != null) {
-            hashMap.put("sourceID", "DeepLink_" + deeplinkValue);
-        } else {
-            Activity activity2 = (Activity) context;
-            if (activity2.getIntent().getAction() != null && activity2.getIntent().getAction().equalsIgnoreCase("android.nfc.action.NDEF_DISCOVERED")) {
-                hashMap.put("sourceID", "mvm_nfc_keychain");
-            } else if (activity2.getIntent().hasExtra("sourceID")) {
-                hashMap.put("sourceID", activity2.getIntent().getStringExtra("sourceID"));
-                if (activity2.getIntent().hasExtra("id")) {
-                    hashMap.put("id", activity2.getIntent().getStringExtra("id"));
-                    efe.m40267d(TAG, "reset id is " + activity2.getIntent().getStringExtra("id"));
-                } else {
-                    efe.m40267d(TAG, "no reset id");
-                }
-                if (activity2.getIntent().hasExtra("hybridMsg")) {
-                    hashMap.put("hybridMsg", activity2.getIntent().getStringExtra("hybridMsg"));
-                    efe.m40267d(TAG, "reset hybrid message is " + activity2.getIntent().getStringExtra("hybridMsg"));
-                } else {
-                    efe.m40267d(TAG, "no reset hybrid message");
-                }
-            } else {
-                hashMap.put("sourceID", "mvm");
-            }
-        }
-        Activity activity3 = (Activity) context;
-        if (activity3.getIntent().hasExtra("pageName")) {
-            hashMap.put("pageName", activity3.getIntent().getStringExtra("pageName"));
-        }
-        String stringExtra = getIntent().getStringExtra(MVMRCConstants.KEY_SOURCE_ID);
-        if (stringExtra == null || (!stringExtra.equals("DataMeter") && !stringExtra.equals("DataMeterLTE") && !stringExtra.equals("mvmrcdm"))) {
-            MMGReceiver.m15810c(context, 200000, mvmSettings.mo98848bB("experience", "Legacy"));
-        } else {
-            int i = 500000;
-            if (mvmSettings.mo98865tw("retryCounter") == 5) {
-                een een = mvmSettings;
-                een.mo98855d("retryCounter", een.mo98865tw("retryCounter") - 1, true);
-                i = GeofenceRegistrationService.LOCATION_OUTDATED_WHEN_OLDER_MS;
-            }
-            MMGReceiver.m15810c(context, i, mvmSettings.mo98848bB("experience", "Legacy"));
-        }
-        hashMap.put("appName", "MVM");
-        if (eeq.m40142jz(context)) {
-            efe.m40267d(TAG, "DataMeter Widget is currently installed.");
-            hashMap.put("isWidgetInstalled", "true");
-            switch(eeq.m40139jE(context)) {
-                case BAR_STYLE:
-                    hashMap.put("widgetuistyle", "bar");
-                    break;
-                case TEXT_STYLE:
-                    hashMap.put("widgetuistyle", "text");
-                    break;
-                case HALF_PIE_STYLE:
-                    hashMap.put("widgetuistyle", "pai");
-                    break;
-            }
-        } else {
-            efe.m40267d(TAG, "DataMeter Widget is not currently installed.");
-            hashMap.put("isWidgetInstalled", "false");
-        }
-        if (!efa.m40177aH(context, "com.verizon.mips.services")) {
-            hashMap.put("isSelfDiagnosticAvailable", efa.btD());
-        }
-    }
-    try {
-        Class.forName("com.google.android.maps.MapActivity");
-        hashMap.put("maps_supported", "true");
-    } catch (Exception e) {
-        efe.m40264L(e);
-        hashMap.put("maps_supported", "false");
-    }
-    hashMap.put(een.KEY_CACHE_VERSION, mvmSettings.mo98848bB(een.KEY_CACHE_VERSION, een.VALUE_CACHE_VERSION_DEFAULT));
-    hashMap.put("redirectedFromServer", "" + redirectedFromServer);
-    hashMap.put("source_server", mvmSettings.mo98848bB(een.KEY_CUSTOMER_TYPE, "None"));
-    addParamsFromMF(hashMap);
-    return hashMap;
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">Class.forName("com.google.android.maps.MapActivity");</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1835,9 +877,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    Class.forName("android.webkit.WebView").getMethod("onPause", (Class[]) null).invoke(this.f9751b.getWebView(), (Object[]) null);
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">Class.forName("android.webkit.WebView").getMethod("onPause", (Class[]) null)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1863,10 +903,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[try {
-    serializable = mainActivity.getIntent().getSerializableExtra("key_message");
-} catch (Exception unused) {
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">serializable = mainActivity.getIntent().getSerializableExtra("key_message")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1892,10 +929,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    Class<?> cls = Class.forName("com.pinguo.camera360.camera.peanut.controller.k");
-    return (String) cls.getDeclaredMethod("generate", new Class[0]).invoke(cls.newInstance(), new Object[0]);
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">cls = Class.forName("com.pinguo.camera360.camera.peanut.controller.k")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1921,28 +955,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    Intent intent = getIntent();
-    this.mSaveVideo = intent.getBooleanExtra("save_video", false);
-    this.mVideoType = intent.getIntExtra("publish_video_type", 0);
-    this.mInspireTask = (InspireTask) intent.getParcelableExtra("task");
-    if (this.mInspireTask != null && !TextUtils.isEmpty(this.mInspireTask.taskName)) {
-        this.mTitleTxt.setText(this.mInspireTask.taskName);
-    }
-    this.mRecordBgMusic = (VideoMusic) intent.getParcelableExtra(C5372a.f15452e);
-    if ((this.mInspireTask.bgMusicType == 3 && this.mInspireTask.fixedMusic != null && this.mInspireTask.fixedMusic.size() <= 1) || this.mInspireTask.bgMusicType == 2) {
-        this.mMusicLock.setVisibility(0);
-    }
-    if (this.mInspireTask == null || this.mInspireTask.bgMusicType != 2) {
-        setCoverAndStartRotation(this.mRecordBgMusic == null ? null : this.mRecordBgMusic.getCover());
-    } else {
-        this.mMusicAnim.setVisibility(8);
-    }
-    if (this.mRecordBgMusic != null) {
-        this.mOriVolume = 30;
-        this.mMusicVolume = 70;
-    }
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(InspireTask) intent.getParcelableExtra("task")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -1968,28 +981,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    Intent intent = getIntent();
-    this.mSaveVideo = intent.getBooleanExtra("save_video", false);
-    this.mVideoType = intent.getIntExtra("publish_video_type", 0);
-    this.mInspireTask = (InspireTask) intent.getParcelableExtra("task");
-    if (this.mInspireTask != null && !TextUtils.isEmpty(this.mInspireTask.taskName)) {
-        this.mTitleTxt.setText(this.mInspireTask.taskName);
-    }
-    this.mRecordBgMusic = (VideoMusic) intent.getParcelableExtra(C5372a.f15452e);
-    if ((this.mInspireTask.bgMusicType == 3 && this.mInspireTask.fixedMusic != null && this.mInspireTask.fixedMusic.size() <= 1) || this.mInspireTask.bgMusicType == 2) {
-        this.mMusicLock.setVisibility(0);
-    }
-    if (this.mInspireTask == null || this.mInspireTask.bgMusicType != 2) {
-        setCoverAndStartRotation(this.mRecordBgMusic == null ? null : this.mRecordBgMusic.getCover());
-    } else {
-        this.mMusicAnim.setVisibility(8);
-    }
-    if (this.mRecordBgMusic != null) {
-        this.mOriVolume = 30;
-        this.mMusicVolume = 70;
-    }
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(VideoMusic) intent.getParcelableExtra(C5372a.f15452e)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -2015,7 +1007,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[VideoMusic videoMusic = (VideoMusic) intent.getParcelableExtra("music_select");]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(VideoMusic) intent.getParcelableExtra("music_select")</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -2041,7 +1033,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[Method method = Class.forName("com.pinguo.camera360.DataCollectUtils").getMethod("enableDataCollect", new Class[0]);]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">Class.forName("com.pinguo.camera360.DataCollectUtils").getMethod("enableDataCollect", new Class[0])</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -2067,10 +1059,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    this.client = new GGPayClient();
-    this.request = (GGPayRequest) getIntent().getSerializableExtra(SDKConstants.GG_EXTRA_PAY_REQUEST);
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(GGPayRequest) getIntent().getSerializableExtra(SDKConstants.GG_EXTRA_PAY_REQUEST)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -2096,10 +1085,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    this.client = (GGPayClient) bundle.getSerializable(SDKConstants.GG_EXTRA_PAY_CLIENT);
-    this.request = (GGPayRequest) bundle.getSerializable(SDKConstants.GG_EXTRA_PAY_REQUEST);
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(GGPayClient) bundle.getSerializable(SDKConstants.GG_EXTRA_PAY_CLIENT)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -2125,10 +1111,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body"><pre><code class="java">Optional[{
-    this.client = (GGPayClient) bundle.getSerializable(SDKConstants.GG_EXTRA_PAY_CLIENT);
-    this.request = (GGPayRequest) bundle.getSerializable(SDKConstants.GG_EXTRA_PAY_REQUEST);
-}]</code></pre></div>
+      <div class="modal-body"><pre><code class="java">(GGPayRequest) bundle.getSerializable(SDKConstants.GG_EXTRA_PAY_REQUEST)</code></pre></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
@@ -2140,5 +1123,83 @@
 </button><br><br>
 <div style="display:none">PHNwYW4gY2xhc3M9InRleHQtZGFuZ2VyIj5TZXJpYWxpemFibGUgPiBDSEVDSyEhITogYnVuZGxlLmdldFNlcmlhbGl6YWJsZShTREtDb25zdGFudHMuR0dfRVhUUkFfUEFZX1JFUVVFU1QpPC9zcGFu</div>
 <p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">com.garena.pay.android.GGPayActivity</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">jp.naver.line.android</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=jp.naver.line.android"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/p096jp/naver/line/android/activity/SplashActivity.java >>> <span class="text-danger">Class.forName(String.format("jp.naver.line.android.upgrade.task.UpgradeTaskV%1$d", new Object[] { Integer.valueOf(i2) }))</span</p>
+<div class="modal fade" id="id_60e3d0b1141cc2af1ddb32ec2bce32c2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">Class.forName(String.format("jp.naver.line.android.upgrade.task.UpgradeTaskV%1$d", new Object[] { Integer.valueOf(i2) })).newInstance()</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_60e3d0b1141cc2af1ddb32ec2bce32c2">
+  Get code
+</button><br><br>
+<div style="display:none">PHNwYW4gY2xhc3M9InRleHQtZGFuZ2VyIj5DbGFzcy5mb3JOYW1lKFN0cmluZy5mb3JtYXQoImpwLm5hdmVyLmxpbmUuYW5kcm9pZC51cGdyYWRlLnRhc2suVXBncmFkZVRhc2tWJTEkZCIsIG5ldyBPYmplY3RbXSB7IEludGVnZXIudmFsdWVPZihpMikgfSkpPC9zcGFu</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">p096jp.naver.line.android.activity.SplashActivity</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">jp.naver.line.android</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=jp.naver.line.android"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/p096jp/naver/line/android/activity/selectchat/SelectChatActivityLaunchActivity.java >>> <span class="text-danger">intent.getParcelableExtra(str7)</span</p>
+<div class="modal fade" id="id_ae5bf9c1f6b745c9fd9ec7bcf52396f2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">aVar2.mo64153a(intent2, str7, intent.getParcelableExtra(str7))</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_ae5bf9c1f6b745c9fd9ec7bcf52396f2">
+  Get code
+</button><br><br>
+<div style="display:none">PHNwYW4gY2xhc3M9InRleHQtZGFuZ2VyIj5pbnRlbnQuZ2V0UGFyY2VsYWJsZUV4dHJhKHN0cjcpPC9zcGFu</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">p096jp.naver.line.android.activity.selectchat.SelectChatActivityLaunchActivity</span></p>
+</div>
+</div><br>
+<div class="card">
+<div class="card-header"><strong>APP ID: </strong><span style="user-select: all;">jp.naver.line.android</span>   <a target="_blank"  href="https://play.google.com/store/apps/details?id=jp.naver.line.android"><em class="badge badge-info">Google Play</em></a> <input type="checkbox"></div>
+<div class="card-body"><p>/sources/p096jp/naver/line/android/activity/selectchat/SelectChatActivityLaunchActivity.java >>> <span class="text-danger">Uri > CHECK!!!: intent.getParcelableExtra("android.intent.extra.STREAM")</span</p>
+<div class="modal fade" id="id_a1ae13ac03462fc2c15984fb84c179de" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"><pre><code class="java">(Uri) intent.getParcelableExtra("android.intent.extra.STREAM")</code></pre></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div><button type="button" class="btn btn-primary" data-toggle="modal" data-target="#id_a1ae13ac03462fc2c15984fb84c179de">
+  Get code
+</button><br><br>
+<div style="display:none">PHNwYW4gY2xhc3M9InRleHQtZGFuZ2VyIj5VcmkgPiBDSEVDSyEhITogaW50ZW50LmdldFBhcmNlbGFibGVFeHRyYSgiYW5kcm9pZC5pbnRlbnQuZXh0cmEuU1RSRUFNIik8L3NwYW4=</div>
+<p class="text-info"><b>Activity name</b> >> <span style="user-select: all;">p096jp.naver.line.android.activity.selectchat.SelectChatActivityLaunchActivity</span></p>
 </div>
 </div><br>

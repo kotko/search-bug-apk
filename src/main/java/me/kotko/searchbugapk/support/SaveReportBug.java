@@ -110,9 +110,7 @@ public class SaveReportBug {
         writer.close();
     }
     public static void start() throws IOException {
-        writeFile("<html><head><title>REPORT bugs</title><script\n" +
-                " charset=\"UTF-8\"\n" +
-                " src=\"https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/languages/go.min.js\"></script><link rel=\"stylesheet\"\n" +
+        writeFile("<html><head><title>REPORT bugs</title><link rel=\"stylesheet\"\n" +
                 "      href=\"//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/styles/default.min.css\">\n" +
                 "<script src=\"//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js\"></script><script src=\"https://code.jquery.com/jquery-3.4.1.slim.min.js\" integrity=\"sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n\" crossorigin=\"anonymous\"></script>\n" +
                 "<script src=\"https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js\" integrity=\"sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo\" crossorigin=\"anonymous\"></script>\n" +
@@ -123,7 +121,7 @@ public class SaveReportBug {
                 "    hljs.highlightBlock(block);\n" +
                 "  });\n" +
                 "});" +
-                "</script>" +
+                "</script><script charset=\"UTF-8\" src=\"https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/languages/go.min.js\"></script>" +
                 "<body>");
     }
     public static void finish() throws IOException {
