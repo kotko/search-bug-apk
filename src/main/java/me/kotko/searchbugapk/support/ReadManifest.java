@@ -44,11 +44,17 @@ public class ReadManifest {
                     Element eElement = (Element) nNode;
 
                     NodeList children = eElement.getChildNodes();
+
                     Object exported = eElement.getAttribute("android:exported");
                     Object enabled = eElement.getAttribute("android:enabled");
                     Object permission = eElement.getAttribute("android:permission");
 
-
+                    Node current_i = null;
+                    current_i = children.item(1);
+                    Element intent_filter = null;
+                    if (current_i != null) {
+                        intent_filter = (Element) current_i;
+                    }
                     added = false;
                     String ActivityName = eElement.getAttribute("android:name");
 
@@ -61,19 +67,25 @@ public class ReadManifest {
                     if (enabled.equals("")) {
                         added = true;
                     }
-                    if (!eElement.getTagName().equals("intent-filter")) {
+                    if (intent_filter == null) {
                         added = false;
+                    }
+                    if (permission.equals("")) {
+                        added = true;
                     }
                     if (exported.equals("false")) {
                         added = false;
                     }
-
+                    if (exported.equals("")) {
+                        added = false;
+                    }
                     if (enabled.equals("false")) {
                         added = false;
                     }
-                    if (eElement.getTagName().equals("intent-filter")) {
+                    if (intent_filter != null  && intent_filter.getTagName().equals("intent-filter")) {
                         added = true;
                     }
+
 
                     if (exported.equals("true")) {
                         added = true;
@@ -81,23 +93,24 @@ public class ReadManifest {
                     if (!permission.equals("")) {
                         added = false;
                     }
-                    if (permission.equals("") && exported.equals("") && (enabled.equals("") || enabled.equals("")) && eElement.getTagName().equals("intent-filter")) {
+
+                    if (permission.equals("") && exported.equals("") && (enabled.equals("") || enabled.equals("")) && intent_filter != null  && intent_filter.getTagName().equals("intent-filter")) {
                         added = true;
                     }
 
                     if(exported.equals("true") && permission.equals("") && (enabled.equals("true") || enabled.equals(""))) {
                         added = true;
                     }
-                    if(exported.equals("true") && permission.equals("")) {
+                    if(exported.equals("true") && permission.equals("") && intent_filter != null  && intent_filter.getTagName().equals("intent-filter")) {
                         added = true;
                     }
-                    if((enabled.equals("true") && permission.equals("")) && (exported.equals("true") || eElement.getTagName().equals("intent-filter"))) {
+                    if((enabled.equals("true") && permission.equals("")) && (exported.equals("true") || (intent_filter != null  && intent_filter.getTagName().equals("intent-filter")))) {
                         added = true;
                     }
-                    if(eElement.getTagName().equals("intent-filter") && (exported.equals("true") || exported.equals("")) && permission.equals("") && (enabled.equals("") || enabled.equals("true"))) {
+                    if(intent_filter != null  && intent_filter.getTagName().equals("intent-filter") && (exported.equals("true") || exported.equals("")) && permission.equals("") && (enabled.equals("") || enabled.equals("true"))) {
                         added = true;
                     }
-                    if(!eElement.getTagName().equals("intent-filter") && exported.equals("true") && permission.equals("") && (enabled.equals("") || enabled.equals("true"))) {
+                    if(intent_filter == null && exported.equals("true") && permission.equals("") && (enabled.equals("") || enabled.equals("true"))) {
                         added = true;
                     }
 

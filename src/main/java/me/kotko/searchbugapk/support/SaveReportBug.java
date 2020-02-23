@@ -61,7 +61,7 @@ public class SaveReportBug {
                 "  <div class=\"modal-dialog\" role=\"document\">\n" +
                 "    <div class=\"modal-content\">\n" +
                 "      <div class=\"modal-header\">\n" +
-                "        <h5 class=\"modal-title\" id=\"exampleModalLongTitle\">Modal title</h5>\n" +
+                "        <h5 class=\"modal-title\" id=\"exampleModalLongTitle\">Code</h5>\n" +
                 "        <button type=\"button\" class=\"close\" data-dismiss=\"modal\" aria-label=\"Close\">\n" +
                 "          <span aria-hidden=\"true\">&times;</span>\n" +
                 "        </button>\n" +
@@ -111,17 +111,11 @@ public class SaveReportBug {
     }
     public static void start() throws IOException {
         writeFile("<html><head><title>REPORT bugs</title><link rel=\"stylesheet\"\n" +
-                "      href=\"//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/styles/default.min.css\">\n" +
+                "      href=\"https://highlightjs.org/static/demo/styles/agate.css\">\n" +
                 "<script src=\"//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js\"></script><script src=\"https://code.jquery.com/jquery-3.4.1.slim.min.js\" integrity=\"sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n\" crossorigin=\"anonymous\"></script>\n" +
                 "<script src=\"https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js\" integrity=\"sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo\" crossorigin=\"anonymous\"></script>\n" +
                 "<script src=\"https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js\" integrity=\"sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6\" crossorigin=\"anonymous\"></script><link rel=\"stylesheet\" href=\"https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css\" integrity=\"sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh\" crossorigin=\"anonymous\">" +
-                "<style>.modal-dialog{max-width:880px;}</style><script>" +
-                "document.addEventListener('DOMContentLoaded', (event) => {\n" +
-                "  document.querySelectorAll('pre code').forEach((block) => {\n" +
-                "    hljs.highlightBlock(block);\n" +
-                "  });\n" +
-                "});" +
-                "</script><script charset=\"UTF-8\" src=\"https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/languages/go.min.js\"></script>" +
+                "<style>.modal-dialog{max-width:1280px;width:100%;}</style><script>hljs.initHighlightingOnLoad();</script>" +
                 "<body>");
     }
     public static void finish() throws IOException {

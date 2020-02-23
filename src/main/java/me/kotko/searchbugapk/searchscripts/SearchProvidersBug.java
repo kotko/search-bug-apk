@@ -22,7 +22,7 @@ import java.util.ArrayList;
 
 public class SearchProvidersBug {
     Boolean parentSearch = true;
-    String SearchFunc = "query";
+    String SearchFunc = "openFile";
 
     public String MD5(String md5) {
         try {
@@ -40,25 +40,25 @@ public class SearchProvidersBug {
     public SearchProvidersBug(File projectDir, String id_app, ArrayList ActivityList) {
 
 //        String textCheck =
-        if(!ActivityList.isEmpty()){
-            String text = "<ul>";
-
-            String text1 = MD5(text.join("\n", ActivityList));
-
-            for (int counter = 0; counter < ActivityList.size(); counter++){
-                text += "<li>"+ActivityList.get(counter)+"</li>";
-            }
-            text += "</ul>";
-            String text1s = SearchBug.MD5(text);
-            if (!SaveProvidersBug.existInFile(text1)) {
-                try {
-//                    new SaveProvidersBug(text1s, text1s, text, "", "path", id_app, "", "");
-                    new SaveReportBug("content", text1, text, "", "", id_app, "", "");
-                } catch (IOException e) {
-//                e.printStackTrace();
-                }
-            }
-        }
+//        if(!ActivityList.isEmpty()){
+//            String text = "<ul>";
+//
+//            String text1 = MD5(text.join("\n", ActivityList));
+//
+//            for (int counter = 0; counter < ActivityList.size(); counter++){
+//                text += "<li>"+ActivityList.get(counter)+"</li>";
+//            }
+//            text += "</ul>";
+//            String text1s = SearchBug.MD5(text);
+//            if (!SaveProvidersBug.existInFile(text1)) {
+//                try {
+////                    new SaveProvidersBug(text1s, text1s, text, "", "path", id_app, "", "");
+//                    new SaveReportBug("content", text1, text, "", "", id_app, "", "");
+//                } catch (IOException e) {
+////                e.printStackTrace();
+//                }
+//            }
+//        }
 
         File searchDir = projectDir;
 //        System.out.println(ActivityList);
@@ -80,7 +80,6 @@ public class SearchProvidersBug {
                                     String CurrentActivity = WorkActivity.GetCurrentActivity();
                                     String CurrentActivityName = WorkActivity.GetCurrentActivityName();
                                     String ParentActivity = "";
-                                    String content = n.toString();
 
                                     String ActivityName = path;
                                     if(ActivityName.startsWith(".")){
@@ -90,6 +89,7 @@ public class SearchProvidersBug {
                                     ActivityName = ActivityName.replace(".", "/");
                                     String text = path + " >>> " + "<b>openFile provider is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" +ActivityName + "</span>";
                                     String text1 = SearchBug.MD5(text);
+                                    String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
                                     if (!SaveReportBug.existInFile(text1)) {
                                         try {
                                             new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
@@ -138,8 +138,7 @@ public class SearchProvidersBug {
                                                     String CurrentActivity = WorkActivity.GetCurrentActivity();
                                                     String CurrentActivityName = WorkActivity.GetCurrentActivityName();
                                                     String ParentActivity = "";
-                                                    String content = n.toString();
-
+                                                    String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
                                                     String ActivityName = path;
                                                     if(ActivityName.startsWith(".")){
                                                         ActivityName = ActivityName.substring(1);

@@ -63,17 +63,19 @@ public class SearchFileBug {
                         try {
                             new VoidVisitorAdapter<Object>() {
                                 @Override
-//                                    public void visit(ObjectCreationExpr n, Object arg) {
-                                public void visit(MethodCallExpr n, Object arg) {
+                                    public void visit(ObjectCreationExpr n, Object arg) {
+//                                public void visit(MethodCallExpr n, Object arg) {
                                     super.visit(n, arg);
-//                                    if(n.getTypeAsString().equals("ZipInputStream") || n.getTypeAsString().equals("GZIPOutputStream")){
-                                    if (n.getNameAsString().equals("write") || n.getNameAsString().equals("writeToFile")) {
+//                                    System.out.println("sss");
+                                    if(n.getTypeAsString().equals("File")){
+//                                    if (n.getNameAsString().equals("write") || n.getNameAsString().equals("writeToFile")) {
+//                                    if (n.getNameAsString().equals("FileInputStream")) {
                                         String foundtext = n.toString();
                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
                                         String ParentActivity = "";
-                                        String content = n.toString();
+                                        String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
                                         //                                        System.out.println(projectDir+path);
                                         //                                        String content = null;
                                         //                                        try {
@@ -134,7 +136,7 @@ public class SearchFileBug {
                                                                                 String CurrentActivity = WorkActivity.GetCurrentActivity();
                                                                                 String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
-                                                                                String content = n.getParentNode().toString().replace("Optional[", "");;
+                                                                                 String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
                                                                                 String ParentActivity = CurrentFilepath.replace(".java", "").replace("/", ".").replace(".sources.", "");
                                                                                 String text = CurrentActivityFile+" >>> "+"<b>new File is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+foundtext+"</span>";
                                                                                 String text1 = SearchBug.MD5(text);

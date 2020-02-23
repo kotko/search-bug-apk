@@ -72,7 +72,7 @@ public class SearchServicesBug {
                                 String CurrentActivity = WorkActivity.GetCurrentActivity();
                                 String CurrentActivityName = WorkActivity.GetCurrentActivityName();
                                 String ParentActivity = "";
-                                String content = n.toString();
+                                String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
 
                                 String ActivityName = path;
                                 if(ActivityName.startsWith(".")){
@@ -130,7 +130,7 @@ public class SearchServicesBug {
                                                     String CurrentActivity = WorkActivity.GetCurrentActivity();
                                                     String CurrentActivityName = WorkActivity.GetCurrentActivityName();
                                                     String ParentActivity = "";
-                                                    String content = n.toString();
+                                                    String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
 
                                                     String ActivityName = path;
                                                     if(ActivityName.startsWith(".")){

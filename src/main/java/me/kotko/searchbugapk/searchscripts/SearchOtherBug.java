@@ -18,6 +18,7 @@ public class SearchOtherBug {
     Boolean parentSearch = false;
     ArrayList<String> CallMethods = new ArrayList<String>();
     String excludeFields;
+    String  AcceptFields;
     ArrayList<String> NextLevelList = new ArrayList<String>();
     public String MD5(String md5) {
         try {
@@ -34,19 +35,40 @@ public class SearchOtherBug {
     }
     public void SetOptionsSearch(){
         this.CallMethods.add("getParcelableExtra");
-        this.CallMethods.add("getSerializableExtra");
+//        this.CallMethods.add("getSerializableExtra");
         this.CallMethods.add("getParcelable");
-        this.CallMethods.add("getSerializable");
+//        this.CallMethods.add("getSerializable");
+        this.CallMethods.add("getStringExtra");
+        this.CallMethods.add("getQueryParameter");
+//        this.CallMethods.add("get");
+        this.CallMethods.add("getString");
+
+
 //        this.CallMethods.add("launchUrl");
 //        this.CallMethods.add("loadUrl");
 //        this.CallMethods.add("getBundleExtra");
 //        this.CallMethods.add("getExtras");
 //        this.CallMethods.add("openURL");
-//        this.CallMethods.add("getData");
-//        this.CallMethods.add("getDataString");
-        this.CallMethods.add("uploadFile");
-        this.CallMethods.add("forName");
+        this.CallMethods.add("getData");
+        this.CallMethods.add("getDataString");
 
+//        this.CallMethods.add("loadLibrary");
+//        this.CallMethods.add("createNewFile");
+//        this.CallMethods.add("forName");
+//        this.CallMethods.add("write");
+//        this.CallMethods.add("openFileDescriptor");
+//        this.CallMethods.add("fromFile");
+//        this.CallMethods.add("getContentResolver");
+//        this.CallMethods.add("call");
+//        this.CallMethods.add("query");
+//        this.CallMethods.add("openFile");
+//        this.CallMethods.add("exec");
+
+
+
+//        this.CallMethods.add("uploadFile");
+//        this.CallMethods.add("forName");
+        this.AcceptFields = ".*thumb.*|.*photo.*|.*upload.*|.*img.*|.*download.*|.*thumbnail.*|.*avatar.*|.*back.*|.*text.*|.*json.*|.*data.*|.*host.*|.*server.*|.*window.*|.*redirect.*|.*site.*|.*suite.*|.*landing.*|.*html.*|.*page.*|.*content.*|.*adress.*|.*http.*|.*img.*|.*uri.*|.*webview.*|.*web.*|.*browser.*|.*link.*|.*deeplink.*|.*url.*|.*path.*|.*file.*|.*intent.*|.*next.*|.*image.*|.*src.*";
         this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
     }
 
@@ -72,8 +94,12 @@ public class SearchOtherBug {
                                     String field = "";
                                     if(!n.getArguments().isEmpty()){
                                         field = n.getArguments().get(0).toString();
+                                    }else{
+//                                        field = n.toString();
                                     }
-                                    if(field.isEmpty() || !field.matches(".*("+excludeFields+").*")){
+
+                                    if(field.isEmpty() || field.matches(".*(?i)("+AcceptFields+").*") && !field.matches(".*("+excludeFields+").*")){
+//                                    if(field.isEmpty() || !field.matches(".*("+excludeFields+").*")){
 
                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
@@ -85,37 +111,43 @@ public class SearchOtherBug {
 
 //                                        if(n.toString().matches(".*(getSerializable|getSerializableExtra|getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
 
-                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Parcelable")){
-                                            block = "<span class=\"text-danger\">Parcelable > CHECK!!!: " + n.toString()+"</span";
-                                        }
-                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Uri")){
-                                            block = "<span class=\"text-danger\">Uri > CHECK!!!: " + n.toString()+"</span";
-                                        }
-                                        if(n.toString().matches(".*(getSerializableExtra|getSerializable).*")){
-                                            block = "<span class=\"text-danger\">Serializable > CHECK!!!: " + n.toString()+"</span";
-                                        }
-                                        if(n.toString().matches(".*(getSerializableExtra|getSerializable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
-                                            block = "<span class=\"text-danger\">Serializable Intent > CHECK!!!: " + n.toString()+"</span";
-                                        }
-                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
-                                            block = "<span class=\"text-danger\">Parcelable Intent > CHECK!!!: " + n.toString()+"</span";
-                                        }
-
-                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("PendingIntent") || n.getParentNode().get().getParentNode().get().getParentNode().toString().matches(".*PendingIntent.*")){
-                                            block = "<span class=\"text-danger\">PendingIntent > CHECK!!!: " + n.toString()+"</span";
-                                        }
-//                                        System.out.println();
-                                        if(n.getParentNode().get().getParentNode().get().getParentNode().toString().matches(".*startActivity.*") || n.getParentNode().get().getChildNodes().get(0).toString().matches(".*startActivity.*")){
-                                            block = "<span class=\"text-danger\">startActivity > CHECK!!!: " + n.toString()+"</span";
-                                        }
+//                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Parcelable")){
+//                                            block = "<span class=\"text-danger\">Parcelable > CHECK!!!: " + n.toString()+"</span";
+//                                        }
+//                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Uri")){
+//                                            block = "<span class=\"text-danger\">Uri > CHECK!!!: " + n.toString()+"</span";
+//                                        }
+//                                        if(n.toString().matches(".*(getSerializableExtra|getSerializable).*")){
+//                                            block = "<span class=\"text-danger\">Serializable > CHECK!!!: " + n.toString()+"</span";
+//                                        }
+//                                        if(n.toString().matches(".*(getSerializableExtra|getSerializable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
+//                                            block = "<span class=\"text-danger\">Serializable Intent > CHECK!!!: " + n.toString()+"</span";
+//                                        }
+//                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
+//                                            block = "<span class=\"text-danger\">Parcelable Intent > CHECK!!!: " + n.toString()+"</span";
+//                                        }
+//
+//                                        if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("PendingIntent") || n.getParentNode().get().getParentNode().get().getParentNode().toString().matches(".*PendingIntent.*")){
+//                                            block = "<span class=\"text-danger\">PendingIntent > CHECK!!!: " + n.toString()+"</span";
+//                                        }
+////                                        System.out.println();
+//                                        if(n.getParentNode().get().getParentNode().get().getParentNode().toString().matches(".*startActivity.*") || n.getParentNode().get().getChildNodes().get(0).toString().matches(".*startActivity.*")){
+//                                            block = "<span class=\"text-danger\">startActivity > CHECK!!!: " + n.toString()+"</span";
+//                                        }
 
 //                                        text = CurrentActivityFile+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
 
 
                                         String text1 = SearchBug.MD5(block);
                                         String text = path+" >>> "+block;
+                                        String content = "";
 //                                        String content = n.getParentNode().toString();
-                                        String content = n.getParentNode().get().getParentNodeForChildren().toString();
+//                                        if(n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString().equals("")){
+//                                            content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
+//                                        }else{
+//                                            content = n.getParentNode().get().getParentNodeForChildren().toString();
+//                                        }
+
                                         if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text1) && !block.equals("")) {
                                             try {
                                                 new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
@@ -162,10 +194,42 @@ public class SearchOtherBug {
                                                                 String CurrentActivityName = WorkActivity.GetCurrentActivityName();
 
                                                                 String ParentActivity = CurrentFilepath;
-                                                                String text = CurrentActivityFile+" >>> "+n.toString();
+//                                                                String text = CurrentActivityFile+" >>> "+n.toString();
 
-                                                                String text1 = MD5(text);
-                                                                String content = n.getParentNode().toString();
+
+                                                                String block = "<span class=\"text-danger\">" + n.toString()+"</span";
+
+
+//                                        if(n.toString().matches(".*(getSerializable|getSerializableExtra|getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
+
+                                                                if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Parcelable")){
+                                                                    block = "<span class=\"text-danger\">Parcelable > CHECK!!!: " + n.toString()+"</span";
+                                                                }
+                                                                if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Uri")){
+                                                                    block = "<span class=\"text-danger\">Uri > CHECK!!!: " + n.toString()+"</span";
+                                                                }
+                                                                if(n.toString().matches(".*(getSerializableExtra|getSerializable).*")){
+                                                                    block = "<span class=\"text-danger\">Serializable > CHECK!!!: " + n.toString()+"</span";
+                                                                }
+                                                                if(n.toString().matches(".*(getSerializableExtra|getSerializable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
+                                                                    block = "<span class=\"text-danger\">Serializable Intent > CHECK!!!: " + n.toString()+"</span";
+                                                                }
+                                                                if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("Intent|Class|Object")){
+                                                                    block = "<span class=\"text-danger\">Parcelable Intent > CHECK!!!: " + n.toString()+"</span";
+                                                                }
+
+                                                                if(n.toString().matches(".*(getParcelableExtra|getParcelable).*") && n.getParentNode().get().getChildNodes().get(0).toString().matches("PendingIntent") || n.getParentNode().get().getParentNode().get().getParentNode().toString().matches(".*PendingIntent.*")){
+                                                                    block = "<span class=\"text-danger\">PendingIntent > CHECK!!!: " + n.toString()+"</span";
+                                                                }
+//                                        System.out.println();
+                                                                if(n.getParentNode().get().getParentNode().get().getParentNode().toString().matches(".*startActivity.*") || n.getParentNode().get().getChildNodes().get(0).toString().matches(".*startActivity.*")){
+                                                                    block = "<span class=\"text-danger\">startActivity > CHECK!!!: " + n.toString()+"</span";
+                                                                }
+
+                                                                String text = CurrentActivityFile+" >>> "+block;
+
+                                                                String text1 = MD5(block);
+                                                                String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
                                                                 if(!SaveReportBug.existInFile(text1)){
                                                                     try {
                                                                         new SaveReportBug(content, text1, text, CurrentActivity, CurrentActivityFile, id_app, CurrentActivityName, ParentActivity);
