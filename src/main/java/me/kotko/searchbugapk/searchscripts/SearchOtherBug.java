@@ -138,7 +138,7 @@ public class SearchOtherBug {
 //                                        text = CurrentActivityFile+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
 
 
-                                        String text1 = SearchBug.MD5(block);
+                                        String text1 = SearchBug.MD5(path+block);
                                         String text = path+" >>> "+block;
                                         String content = "";
 //                                        String content = n.getParentNode().toString();
@@ -148,7 +148,7 @@ public class SearchOtherBug {
 //                                            content = n.getParentNode().get().getParentNodeForChildren().toString();
 //                                        }
 
-                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text1) && !block.equals("")) {
+                                        if (!SaveReportBug.existInFile(text1) && !block.equals("")) {
                                             try {
                                                 new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
                                             } catch (IOException e) {

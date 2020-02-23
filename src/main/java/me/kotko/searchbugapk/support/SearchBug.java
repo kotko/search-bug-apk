@@ -36,6 +36,7 @@ public class SearchBug {
 
         if(runs.equals("12")){
             arrlist.add("all.video.downloader.allvideodownloader");
+            arrlist.add("com.adobe.reader");
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){
@@ -53,12 +54,12 @@ public class SearchBug {
 
         for (int counter = 0; counter < arrlist.size(); counter++) {
 
-//            if(counter >= 0 && counter <= 50) {
+            if(counter >= 0 && counter <= 50) {
                 String id_app = arrlist.get(counter);
                 System.out.println(counter+" >>>  "+id_app);
                 File AppDir = new File(Sources+id_app+"/");
                 Search(AppDir, id_app, counter+":"+id_app);
-//            }
+            }
         }
         SaveReportBug.finish();
 
