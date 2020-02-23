@@ -34,9 +34,9 @@ public class SearchBug {
         String runs = "1";
 
 
-        if(runs.equals("12")){
+        if(runs.equals("1")){
             arrlist.add("all.video.downloader.allvideodownloader");
-            arrlist.add("com.adobe.reader");
+//            arrlist.add("com.adobe.reader");
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){
@@ -54,12 +54,12 @@ public class SearchBug {
 
         for (int counter = 0; counter < arrlist.size(); counter++) {
 
-            if(counter >= 0 && counter <= 50) {
+//            if(counter >= 0 && counter <= 30) {
                 String id_app = arrlist.get(counter);
                 System.out.println(counter+" >>>  "+id_app);
                 File AppDir = new File(Sources+id_app+"/");
                 Search(AppDir, id_app, counter+":"+id_app);
-            }
+//            }
         }
         SaveReportBug.finish();
 
@@ -74,7 +74,7 @@ public class SearchBug {
         ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app, false);
         ArrayList ServicesList = ReadManifestServices.main(ManifestFile, id_app, false);
         ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
-
+        System.out.println(ActivityList);
 //        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ServicesList);
 
 //        SearchFileBug SearchFile = new SearchFileBug(projectDir, id_app, ActivityList);

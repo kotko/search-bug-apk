@@ -70,59 +70,11 @@ public class ReadManifestProviders {
                     }
                     added = false;
 
-                    if (enabled.equals("true")) {
-                        added = true;
-                    }
-                    if (permission.equals("")) {
-                        added = true;
-                    }
-                    if (enabled.equals("")) {
-                        added = true;
-                    }
-                    if (intent_filter == null) {
-                        added = false;
-                    }
-                    if (permission.equals("")) {
-                        added = true;
-                    }
-                    if (exported.equals("false")) {
-                        added = false;
-                    }
-                    if (exported.equals("")) {
-                        added = false;
-                    }
-                    if (enabled.equals("false")) {
-                        added = false;
-                    }
-                    if (intent_filter != null  && intent_filter.getTagName().equals("intent-filter")) {
-                        added = true;
-                    }
 
-
-                    if (exported.equals("true")) {
+                    if (exported.equals("true") && permission.equals("") && (enabled.equals("true") || enabled.equals("")) ) {
                         added = true;
                     }
-                    if (!permission.equals("")) {
-                        added = false;
-                    }
-
-                    if (permission.equals("") && exported.equals("") && (enabled.equals("") || enabled.equals("")) && intent_filter != null  && intent_filter.getTagName().equals("intent-filter")) {
-                        added = true;
-                    }
-
-                    if(exported.equals("true") && permission.equals("") && (enabled.equals("true") || enabled.equals(""))) {
-                        added = true;
-                    }
-                    if(exported.equals("true") && permission.equals("") && intent_filter != null  && intent_filter.getTagName().equals("intent-filter")) {
-                        added = true;
-                    }
-                    if((enabled.equals("true") && permission.equals("")) && (exported.equals("true") || (intent_filter != null  && intent_filter.getTagName().equals("intent-filter")))) {
-                        added = true;
-                    }
-                    if(intent_filter != null  && intent_filter.getTagName().equals("intent-filter") && (exported.equals("true") || exported.equals("")) && permission.equals("") && (enabled.equals("") || enabled.equals("true"))) {
-                        added = true;
-                    }
-                    if(intent_filter == null && exported.equals("true") && permission.equals("") && (enabled.equals("") || enabled.equals("true"))) {
+                    if ((intent_filter != null  && intent_filter.getTagName().equals("intent-filter")) && (exported.equals("true") || exported.equals("")) && (enabled.equals("true") || enabled.equals("")) && permission.equals("")) {
                         added = true;
                     }
 
