@@ -23,22 +23,32 @@ import java.util.ArrayList;
 public class SearchProvidersBug {
     Boolean parentSearch = true;
     String SearchFunc = "openFile";
-
-    public String MD5(String md5) {
-        try {
-            java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
-            byte[] array = md.digest(md5.getBytes());
-            StringBuffer sb = new StringBuffer();
-            for (int i = 0; i < array.length; ++i) {
-                sb.append(Integer.toHexString((array[i] & 0xFF) | 0x100).substring(1,3));
-            }
-            return sb.toString();
-        } catch (java.security.NoSuchAlgorithmException e) {
-        }
-        return null;
+    ArrayList<String> CallMethods = new ArrayList<String>();
+//    public String MD5(String md5) {
+//        try {
+//            java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
+//            byte[] array = md.digest(md5.getBytes());
+//            StringBuffer sb = new StringBuffer();
+//            for (int i = 0; i < array.length; ++i) {
+//                sb.append(Integer.toHexString((array[i] & 0xFF) | 0x100).substring(1,3));
+//            }
+//            return sb.toString();
+//        } catch (java.security.NoSuchAlgorithmException e) {
+//        }
+//        return null;
+//    }
+    public void SetOptionsSearch() {
+        this.CallMethods.add("openFile");
+        this.CallMethods.add("openAssetFile");
+        this.CallMethods.add("openAssetFileDescriptor");
+        this.CallMethods.add("openFileDescriptor");
+        this.CallMethods.add("openOutputStream");
+        this.CallMethods.add("openInputStream");
+        this.CallMethods.add("openTypedAssetFileDescriptor");
+        this.CallMethods.add("openTypedAssetFile");
     }
     public SearchProvidersBug(File projectDir, String id_app, ArrayList ActivityList) {
-
+        SetOptionsSearch();
 //        String textCheck =
 //        if(!ActivityList.isEmpty()){
 //            String text = "<ul>";
@@ -73,7 +83,8 @@ public class SearchProvidersBug {
                             public void visit(MethodDeclaration n, Object arg) {
 //                            public void visit(MethodCallExpr n, Object arg) {
                                 super.visit(n, arg);
-                                if(n.getNameAsString().equals(SearchFunc)){
+//                                if(n.getNameAsString().equals(SearchFunc)){
+                                    if(CallMethods.contains(n.getNameAsString())){
 //                                if(n.getNameAsString().equals("openFile")){
                                     String foundtext = n.toString();
                                     WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
@@ -87,9 +98,14 @@ public class SearchProvidersBug {
                                         ActivityName = id_app+"."+ActivityName;
                                     }
                                     ActivityName = ActivityName.replace(".", "/");
-                                    String text = path + " >>> " + "<b>openFile provider is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" +ActivityName + "</span>";
+                                    String text = path + " >>> " + "<b>Function "+n.getNameAsString()+":</b> <span style=\"user-select: all;\" class=\"text-danger\">" +ActivityName + "</span>";
                                     String text1 = SearchBug.MD5(text);
-                                    String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
+                                    String content = "";
+//                                    if(n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString().equals("")){
+//                                        content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
+//                                    }else{
+//                                        content = n.getParentNode().get().getParentNodeForChildren().toString();
+//                                    }
                                     if (!SaveReportBug.existInFile(text1)) {
                                         try {
                                             new SaveReportBug(content, text1, text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
@@ -131,21 +147,26 @@ public class SearchProvidersBug {
 //                                            public void visit(MethodCallExpr n, Object arg) {
                                                 super.visit(n, arg);
 //                                                        if(n.getTypeAsString().equals("FileOutputStream")){
-                                                if(n.getNameAsString().equals(SearchFunc) && !CurrentActivityFile.matches("/sources/androidx/core/content/FileProvider\\.java")){
+                                                if(CallMethods.contains(n.getNameAsString()) && !CurrentActivityFile.matches("/sources/androidx/core/content/FileProvider\\.java")){
 //                                                if(n.getNameAsString().equals("openFile") && !CurrentActivityFile.matches("/sources/androidx/core/content/FileProvider\\.java")){
                                                     String foundtext = n.toString();
                                                     WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                                     String CurrentActivity = WorkActivity.GetCurrentActivity();
                                                     String CurrentActivityName = WorkActivity.GetCurrentActivityName();
                                                     String ParentActivity = "";
-                                                    String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
+                                                    String content = "";
+//                                                    if(n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString().equals("")){
+//                                                        content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
+//                                                    }else{
+//                                                        content = n.getParentNode().get().getParentNodeForChildren().toString();
+//                                                    }
                                                     String ActivityName = path;
                                                     if(ActivityName.startsWith(".")){
                                                         ActivityName = ActivityName.substring(1);
                                                         ActivityName = id_app+"."+ActivityName;
                                                     }
                                                     ActivityName = ActivityName.replace(".", "/");
-                                                    String text = path + " >>> " + "<b>(child) openFile provider is:</b> <span style=\"user-select: all;\" class=\"text-danger\">" +CurrentActivityFile + "</span>";
+                                                    String text = path + " >>> " + "<b>(child) Function "+n.getNameAsString()+":</b> <span style=\"user-select: all;\" class=\"text-danger\">" +CurrentActivityFile + "</span>";
                                                     String text1 = SearchBug.MD5(text);
                                                     if (!SaveReportBug.existInFile(text1)) {
                                                         try {

@@ -34,8 +34,9 @@ public class SearchBug {
         String runs = "1";
 
 
-        if(runs.equals("1")){
-            arrlist.add("all.video.downloader.allvideodownloader");
+        if(runs.equals("12")){
+            arrlist.add("com.Slack");
+            arrlist.add("com.salesforce.chatter");
 //            arrlist.add("com.adobe.reader");
         }else{
             File file = new File(Sources);
@@ -54,7 +55,7 @@ public class SearchBug {
 
         for (int counter = 0; counter < arrlist.size(); counter++) {
 
-//            if(counter >= 0 && counter <= 30) {
+//            if(counter >= 61 && counter <= 90) {
                 String id_app = arrlist.get(counter);
                 System.out.println(counter+" >>>  "+id_app);
                 File AppDir = new File(Sources+id_app+"/");
@@ -74,17 +75,17 @@ public class SearchBug {
         ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app, false);
         ArrayList ServicesList = ReadManifestServices.main(ManifestFile, id_app, false);
         ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
-        System.out.println(ActivityList);
+//        System.out.println(ActivityList.size());
 //        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ServicesList);
 
 //        SearchFileBug SearchFile = new SearchFileBug(projectDir, id_app, ActivityList);
 
-        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
+//        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
 //        SearchZipBug SearchZip = new SearchZipBug(projectDir, id_app);
 
 //        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
 
-//        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
+        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
 
 //        SearchServicesBug SearchServices = new SearchServicesBug(projectDir, id_app, ServicesList);
     }

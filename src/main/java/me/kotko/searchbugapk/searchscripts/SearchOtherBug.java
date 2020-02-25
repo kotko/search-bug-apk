@@ -142,11 +142,11 @@ public class SearchOtherBug {
                                         String text = path+" >>> "+block;
                                         String content = "";
 //                                        String content = n.getParentNode().toString();
-//                                        if(n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString().equals("")){
-//                                            content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
-//                                        }else{
-//                                            content = n.getParentNode().get().getParentNodeForChildren().toString();
-//                                        }
+                                        if(n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString().equals("")){
+                                            content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
+                                        }else{
+                                            content = n.getParentNode().get().getParentNodeForChildren().toString();
+                                        }
 
                                         if (!SaveReportBug.existInFile(text1) && !block.equals("")) {
                                             try {
