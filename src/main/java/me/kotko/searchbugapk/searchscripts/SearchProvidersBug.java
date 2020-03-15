@@ -38,14 +38,18 @@ public class SearchProvidersBug {
 //        return null;
 //    }
     public void SetOptionsSearch() {
+        this.CallMethods.add("call");
+        this.CallMethods.add("query");
+        this.CallMethods.add("insert");
+        this.CallMethods.add("update");
         this.CallMethods.add("openFile");
-        this.CallMethods.add("openAssetFile");
-        this.CallMethods.add("openAssetFileDescriptor");
-        this.CallMethods.add("openFileDescriptor");
-        this.CallMethods.add("openOutputStream");
-        this.CallMethods.add("openInputStream");
-        this.CallMethods.add("openTypedAssetFileDescriptor");
-        this.CallMethods.add("openTypedAssetFile");
+//        this.CallMethods.add("openAssetFile");
+//        this.CallMethods.add("openAssetFileDescriptor");
+//        this.CallMethods.add("openFileDescriptor");
+//        this.CallMethods.add("openOutputStream");
+//        this.CallMethods.add("openInputStream");
+//        this.CallMethods.add("openTypedAssetFileDescriptor");
+//        this.CallMethods.add("openTypedAssetFile");
     }
     public SearchProvidersBug(File projectDir, String id_app, ArrayList ActivityList) {
         SetOptionsSearch();

@@ -49,12 +49,23 @@ public class ReadManifest {
                     Object enabled = eElement.getAttribute("android:enabled");
                     Object permission = eElement.getAttribute("android:permission");
 
-                    Node current_i = null;
-                    current_i = children.item(1);
                     Element intent_filter = null;
-                    if (current_i != null) {
-                        intent_filter = (Element) current_i;
+//
+                    Node current_i = null;
+                    int count = children.getLength();
+                    for (int i = 0; i < count; i++) {
+                        current_i = children.item(i);
+                        if (current_i.getNodeType() == Node.ELEMENT_NODE) {
+                            Element element = (Element) current_i;
+                            if (element.getTagName().equals("intent-filter")) {
+                                intent_filter = element;
+
+                            }
+                        }
                     }
+
+
+
                     added = false;
                     String ActivityName = eElement.getAttribute("android:name");
 

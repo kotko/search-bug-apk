@@ -8,7 +8,7 @@ import java.util.ArrayList;
 public class SaveReportBug {
 
 
-    public String MD5(String md5) {
+    public static String MD5(String md5) {
         try {
             java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
             byte[] array = md.digest(md5.getBytes());
@@ -24,8 +24,11 @@ public class SaveReportBug {
 
 
     static String FileReport = "/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/report.html";
+    static String CheckFileReport = "/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/checkFile.txt";
 
     public SaveReportBug(String content, String hidden_block, String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
+        saveToCheckFile(hidden_block);
+
         saveHeaderLog(path, id_app);
         saveHeaderFile(path, id_app);
 
@@ -35,6 +38,11 @@ public class SaveReportBug {
         saveFooterLog(path);
         saveFooterFile(path);
 
+    }
+    public void saveToCheckFile(String hidden_block) throws IOException {
+        BufferedWriter writer = new BufferedWriter(new FileWriter(CheckFileReport, true));
+        writer.append(MD5(hidden_block)+"\n");
+        writer.close();
     }
 
     public void saveFooterFile(String path) throws IOException {
@@ -103,6 +111,10 @@ public class SaveReportBug {
         BufferedWriter writer = new BufferedWriter(new FileWriter(FileReport, false));
         writer.append("");
         writer.close();
+
+        BufferedWriter writer2 = new BufferedWriter(new FileWriter(CheckFileReport, false));
+        writer2.append("");
+        writer2.close();
     }
     public static void writeFile(String text) throws IOException {
         BufferedWriter writer = new BufferedWriter(new FileWriter(FileReport, true));
@@ -122,7 +134,8 @@ public class SaveReportBug {
         writeFile("</body></html>");
     }
     public static Boolean existInFile(String text){
-        final String files = FileReport;
+        text = MD5(text);
+        final String files = CheckFileReport;
         String line = null;
         ArrayList<String> fileContents = new ArrayList<>();
         try {
@@ -135,8 +148,12 @@ public class SaveReportBug {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
-
-        if (fileContents.contains("<div style=\"display:none\">"+text+"</div>") || fileContents.contains(text) ) {
+//        if (fileContents.contains("<div style=\"display:none\">"+text+"</div>") || fileContents.contains(text) ) {
+//            return true;
+//        }else{
+//            return false;
+//        }
+        if (fileContents.contains(text)) {
             return true;
         }else{
             return false;

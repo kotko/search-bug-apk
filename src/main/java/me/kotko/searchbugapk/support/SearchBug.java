@@ -31,13 +31,18 @@ public class SearchBug {
     public SearchBug(HashMap<String, String> params) throws IOException {
         this.Sources = params.get("sources");
 
-        String runs = "1";
+        String runs = "12";
 
 
-        if(runs.equals("12")){
-            arrlist.add("com.Slack");
-            arrlist.add("com.salesforce.chatter");
-//            arrlist.add("com.adobe.reader");
+        if(runs.equals("1")){
+            arrlist.add("com.emirates.ek.android");
+        }else if(runs.equals("pop")){
+//            ArrayList<String> result = new ArrayList<>();
+            try (BufferedReader br = new BufferedReader(new FileReader("/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/apk_ids.txt"))) {
+                while (br.ready()) {
+                    arrlist.add(br.readLine());
+                }
+            }
         }else{
             File file = new File(Sources);
             String[] directories = file.list(new FilenameFilter(){
@@ -55,7 +60,7 @@ public class SearchBug {
 
         for (int counter = 0; counter < arrlist.size(); counter++) {
 
-//            if(counter >= 61 && counter <= 90) {
+//            if(counter >= 0 && counter <= 50) {
                 String id_app = arrlist.get(counter);
                 System.out.println(counter+" >>>  "+id_app);
                 File AppDir = new File(Sources+id_app+"/");
@@ -80,12 +85,15 @@ public class SearchBug {
 
 //        SearchFileBug SearchFile = new SearchFileBug(projectDir, id_app, ActivityList);
 
-//        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
+        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
+//
+//        SearchPopBug SearchPop = new SearchPopBug(projectDir, id_app, ActivityList);
+
 //        SearchZipBug SearchZip = new SearchZipBug(projectDir, id_app);
 
 //        SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ActivityList);
 
-        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
+//        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
 
 //        SearchServicesBug SearchServices = new SearchServicesBug(projectDir, id_app, ServicesList);
     }

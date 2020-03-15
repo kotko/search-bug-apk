@@ -76,6 +76,8 @@ public class SearchBroadcastBug {
         excludeFields.add("android.settings.MANAGE_APPLICATIONS_SETTINGS");
         excludeFields.add("com.android.vending.INSTALL_REFERRER");
         excludeFields.add("android.intent.action.SEARCH");
+        excludeFields.add("android.intent.action.CHOOSER");
+        excludeFields.add("android.intent.action.OPEN_DOCUMENT");
         excludeFields.add("android.google.analytics.action.DEEPLINK_ACTION");
         excludeFields.add("com.google.android.gms.auth.api.credentials.PICKER");
         excludeFields.add("android.settings.SETTINGS");
@@ -149,43 +151,6 @@ public class SearchBroadcastBug {
 
                     }
 
-
-//                    try {
-//                        new VoidVisitorAdapter<Object>() {
-//                            @Override
-//                            public void visit(MethodCallExpr n, Object arg) {
-//                                super.visit(n, arg);
-////                                System.out.println(n);
-//                                Pattern p = Pattern.compile(".*setAction\\(\"(.*)\"\\)");
-//                                Matcher m = p.matcher(n.toString());
-//                                if(m.find()){
-//                                    String Action = m.group(1);
-//                                    if(!excludeFields.contains(Action)) {
-//                                        WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
-//                                        String CurrentActivity = WorkActivity.GetCurrentActivity();
-//                                        String CurrentActivityName = WorkActivity.GetCurrentActivityName();
-//
-//                                        String ParentActivity = "";
-//                                        String text = path + " >>> " + "<b>setAction is:</b> <span style=\"user-select: all;\" class=\"text-danger\">"+Action+"</span>";
-//                                        if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text)) {
-//                                            try {
-//                                                SaveReportBug.Save(text, CurrentActivity, path, id_app, CurrentActivityName, ParentActivity);
-//                                            } catch (IOException e) {
-////                                                e.printStackTrace();
-//                                            }
-//                                        }
-//                                    }
-//                                }
-//                            }
-//                        }.visit(StaticJavaParser.parse(file), null);
-//                    } catch (ClassCastException |  StackOverflowError |  ParseProblemException | IndexOutOfBoundsException | IOException e) {
-////                        e.printStackTrace();
-//
-//                    }
-
-
-
-//                }
             }catch (NullPointerException e){
 
             }

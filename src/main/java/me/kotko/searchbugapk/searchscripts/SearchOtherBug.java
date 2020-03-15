@@ -4,6 +4,7 @@ import com.github.javaparser.ParseProblemException;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.FieldDeclaration;
+import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
 import me.kotko.searchbugapk.support.*;
@@ -16,32 +17,24 @@ import java.util.Optional;
 
 public class SearchOtherBug {
     Boolean parentSearch = false;
+    Boolean rand = false;
     ArrayList<String> CallMethods = new ArrayList<String>();
     String excludeFields;
     String  AcceptFields;
     ArrayList<String> NextLevelList = new ArrayList<String>();
-    public String MD5(String md5) {
-        try {
-            java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
-            byte[] array = md.digest(md5.getBytes());
-            StringBuffer sb = new StringBuffer();
-            for (int i = 0; i < array.length; ++i) {
-                sb.append(Integer.toHexString((array[i] & 0xFF) | 0x100).substring(1,3));
-            }
-            return sb.toString();
-        } catch (java.security.NoSuchAlgorithmException e) {
-        }
-        return null;
-    }
+
     public void SetOptionsSearch(){
-        this.CallMethods.add("getParcelableExtra");
-//        this.CallMethods.add("getSerializableExtra");
-        this.CallMethods.add("getParcelable");
-//        this.CallMethods.add("getSerializable");
-        this.CallMethods.add("getStringExtra");
-        this.CallMethods.add("getQueryParameter");
-//        this.CallMethods.add("get");
-        this.CallMethods.add("getString");
+//        this.CallMethods.add("load");
+//        this.CallMethods.add("loadLibrary");
+
+////        this.CallMethods.add("getSerializableExtra");
+
+////        this.CallMethods.add("getSerializable");
+
+////        this.CallMethods.add("get");
+
+
+//        this.CallMethods.add("getString");
 
 
 //        this.CallMethods.add("launchUrl");
@@ -49,8 +42,25 @@ public class SearchOtherBug {
 //        this.CallMethods.add("getBundleExtra");
 //        this.CallMethods.add("getExtras");
 //        this.CallMethods.add("openURL");
+
+
+//        this.CallMethods.add("onDownloadStart");
+
+//        this.CallMethods.add("getSerializableExtra");
+//        this.CallMethods.add("getSerializable");
+
+        this.CallMethods.add("getStringExtra");
+        this.CallMethods.add("getQueryParameter");
+        this.CallMethods.add("getString");
+
+        this.CallMethods.add("getParcelableExtra");
+        this.CallMethods.add("getParcelable");
+
         this.CallMethods.add("getData");
         this.CallMethods.add("getDataString");
+
+
+
 
 //        this.CallMethods.add("loadLibrary");
 //        this.CallMethods.add("createNewFile");
@@ -68,7 +78,8 @@ public class SearchOtherBug {
 
 //        this.CallMethods.add("uploadFile");
 //        this.CallMethods.add("forName");
-        this.AcceptFields = ".*thumb.*|.*photo.*|.*upload.*|.*img.*|.*download.*|.*thumbnail.*|.*avatar.*|.*back.*|.*text.*|.*json.*|.*data.*|.*host.*|.*server.*|.*window.*|.*redirect.*|.*site.*|.*suite.*|.*landing.*|.*html.*|.*page.*|.*content.*|.*adress.*|.*http.*|.*img.*|.*uri.*|.*webview.*|.*web.*|.*browser.*|.*link.*|.*deeplink.*|.*url.*|.*path.*|.*file.*|.*intent.*|.*next.*|.*image.*|.*src.*";
+//        this.AcceptFields = ".*thumb.*|.*STREAM.*|.*photo.*|.*upload.*|.*img.*|.*download.*|.*thumbnail.*|.*avatar.*|.*back.*|.*text.*|.*json.*|.*data.*|.*host.*|.*server.*|.*window.*|.*redirect.*|.*site.*|.*suite.*|.*landing.*|.*html.*|.*page.*|.*content.*|.*adress.*|.*http.*|.*img.*|.*uri.*|.*webview.*|.*web.*|.*browser.*|.*link.*|.*deeplink.*|.*url.*|.*path.*|.*file.*|.*intent.*|.*next.*|.*image.*|.*src.*";
+        this.AcceptFields = ".*thumb.*|.*STREAM.*|.*photo.*|.*upload.*|.*img.*|.*download.*|.*thumbnail.*|.*avatar.*|.*back.*|.*json.*|.*data.*|.*host.*|.*server.*|.*window.*|.*redirect.*|.*site.*|.*suite.*|.*landing.*|.*html.*|.*page.*|.*content.*|.*adress.*|.*http.*|.*img.*|.*uri.*|.*webview.*|.*web.*|.*browser.*|.*link.*|.*deeplink.*|.*url.*|.*path.*|.*file.*|.*next.*|.*image.*|.*src.*";
         this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
     }
 
@@ -77,11 +88,12 @@ public class SearchOtherBug {
 
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
             try {
-                if(ActivityList.contains(path)) {
+                if(ActivityList.contains(path) || rand) {
 
                     try {
                         new VoidVisitorAdapter<Object>() {
                             @Override
+//                            public void visit(MethodDeclaration n, Object arg) {
                             public void visit(MethodCallExpr n, Object arg) {
                                 super.visit(n, arg);
 
@@ -98,7 +110,16 @@ public class SearchOtherBug {
 //                                        field = n.toString();
                                     }
 
-                                    if(field.isEmpty() || field.matches(".*(?i)("+AcceptFields+").*") && !field.matches(".*("+excludeFields+").*")){
+                                    Boolean CheckResources = false;
+//                                    System.out.println(n.getParentNode().get().toString());
+//                                    if(n.toString().matches(".*getResources.*")){
+//                                        CheckResources = true;
+//                                    }
+
+//                                     System.out.println(field);
+//                                    if(field.toString().matches(".*(?i)("+AcceptFields+").*") && !field.toString().matches(".*("+excludeFields+").*")){
+                                    if(field.isEmpty() || field.matches(".*(?i)("+AcceptFields+").*") && !field.matches(".*("+excludeFields+").*") && !CheckResources){
+//                                    if(field.isEmpty() || !field.matches(".*("+excludeFields+").*") && !CheckResources){
 //                                    if(field.isEmpty() || !field.matches(".*("+excludeFields+").*")){
 
                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
@@ -142,11 +163,11 @@ public class SearchOtherBug {
                                         String text = path+" >>> "+block;
                                         String content = "";
 //                                        String content = n.getParentNode().toString();
-                                        if(n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString().equals("")){
-                                            content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
-                                        }else{
-                                            content = n.getParentNode().get().getParentNodeForChildren().toString();
-                                        }
+//                                        if(n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString().equals("")){
+//                                            content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
+//                                        }else{
+//                                            content = n.getParentNode().get().getParentNodeForChildren().toString();
+//                                        }
 
                                         if (!SaveReportBug.existInFile(text1) && !block.equals("")) {
                                             try {
@@ -228,7 +249,7 @@ public class SearchOtherBug {
 
                                                                 String text = CurrentActivityFile+" >>> "+block;
 
-                                                                String text1 = MD5(block);
+                                                                String text1 = SearchBug.MD5(block);
                                                                 String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
                                                                 if(!SaveReportBug.existInFile(text1)){
                                                                     try {
