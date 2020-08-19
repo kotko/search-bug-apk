@@ -17,19 +17,18 @@ import java.util.Optional;
 
 public class SearchOtherBug {
     Boolean parentSearch = false;
-    Boolean rand = false;
+    Boolean allFiles = true;
     ArrayList<String> CallMethods = new ArrayList<String>();
     String excludeFields;
     String  AcceptFields;
     ArrayList<String> NextLevelList = new ArrayList<String>();
 
     public void SetOptionsSearch(){
-//        this.CallMethods.add("load");
+        this.CallMethods.add("createPackageContext");
 //        this.CallMethods.add("loadLibrary");
 
-////        this.CallMethods.add("getSerializableExtra");
-
-////        this.CallMethods.add("getSerializable");
+//        this.CallMethods.add("getSerializableExtra");
+//        this.CallMethods.add("getSerializable");
 
 ////        this.CallMethods.add("get");
 
@@ -49,15 +48,15 @@ public class SearchOtherBug {
 //        this.CallMethods.add("getSerializableExtra");
 //        this.CallMethods.add("getSerializable");
 
-        this.CallMethods.add("getStringExtra");
-        this.CallMethods.add("getQueryParameter");
-        this.CallMethods.add("getString");
+//        this.CallMethods.add("getStringExtra");
+//        this.CallMethods.add("getQueryParameter");
+//        this.CallMethods.add("getString");
 
-        this.CallMethods.add("getParcelableExtra");
-        this.CallMethods.add("getParcelable");
-
-        this.CallMethods.add("getData");
-        this.CallMethods.add("getDataString");
+//        this.CallMethods.add("getParcelableExtra");
+//        this.CallMethods.add("getParcelable");
+//
+//        this.CallMethods.add("getData");
+//        this.CallMethods.add("getDataString");
 
 
 
@@ -80,6 +79,7 @@ public class SearchOtherBug {
 //        this.CallMethods.add("forName");
 //        this.AcceptFields = ".*thumb.*|.*STREAM.*|.*photo.*|.*upload.*|.*img.*|.*download.*|.*thumbnail.*|.*avatar.*|.*back.*|.*text.*|.*json.*|.*data.*|.*host.*|.*server.*|.*window.*|.*redirect.*|.*site.*|.*suite.*|.*landing.*|.*html.*|.*page.*|.*content.*|.*adress.*|.*http.*|.*img.*|.*uri.*|.*webview.*|.*web.*|.*browser.*|.*link.*|.*deeplink.*|.*url.*|.*path.*|.*file.*|.*intent.*|.*next.*|.*image.*|.*src.*";
         this.AcceptFields = ".*thumb.*|.*STREAM.*|.*photo.*|.*upload.*|.*img.*|.*download.*|.*thumbnail.*|.*avatar.*|.*back.*|.*json.*|.*data.*|.*host.*|.*server.*|.*window.*|.*redirect.*|.*site.*|.*suite.*|.*landing.*|.*html.*|.*page.*|.*content.*|.*adress.*|.*http.*|.*img.*|.*uri.*|.*webview.*|.*web.*|.*browser.*|.*link.*|.*deeplink.*|.*url.*|.*path.*|.*file.*|.*next.*|.*image.*|.*src.*";
+        this.AcceptFields = ".*"; //temporarily
         this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
     }
 
@@ -88,7 +88,7 @@ public class SearchOtherBug {
 
         new DirExplorer((level, path, file) -> path.endsWith(".java"), (level, path, file) -> {
             try {
-                if(ActivityList.contains(path) || rand) {
+                if(ActivityList.contains(path) || allFiles) {
 
                     try {
                         new VoidVisitorAdapter<Object>() {

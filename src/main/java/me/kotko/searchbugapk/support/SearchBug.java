@@ -18,7 +18,7 @@ public class SearchBug {
         return new String(encodedBytes);
     }
 
-    public static String USERNAME = "kot0x1";
+    public static String USERNAME = "kotko";
 
 
     ArrayList<String> arrlist = new ArrayList<String>();
@@ -31,11 +31,11 @@ public class SearchBug {
     public SearchBug(HashMap<String, String> params) throws IOException {
         this.Sources = params.get("sources");
 
-        String runs = "12";
+        String runs = "1";
 
 
-        if(runs.equals("1")){
-            arrlist.add("com.emirates.ek.android");
+        if(runs.equals("12")){
+            arrlist.add("com.yelp.android.biz");
         }else if(runs.equals("pop")){
 //            ArrayList<String> result = new ArrayList<>();
             try (BufferedReader br = new BufferedReader(new FileReader("/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/apk_ids.txt"))) {
@@ -81,7 +81,7 @@ public class SearchBug {
         ArrayList ServicesList = ReadManifestServices.main(ManifestFile, id_app, false);
         ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
 //        System.out.println(ActivityList.size());
-//        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ServicesList);
+//        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
 
 //        SearchFileBug SearchFile = new SearchFileBug(projectDir, id_app, ActivityList);
 
