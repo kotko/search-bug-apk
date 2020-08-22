@@ -19,6 +19,7 @@ public class SearchBug {
     }
 
     public static String USERNAME = "kotko";
+    public static String pathToProjectDir = "/Users/"+SearchBug.USERNAME+"/Documents/BUGS/SCRIPTS/search-bug-apk/";
 
 
     ArrayList<String> arrlist = new ArrayList<String>();
@@ -38,7 +39,7 @@ public class SearchBug {
             arrlist.add("com.yelp.android.biz");
         }else if(runs.equals("pop")){
 //            ArrayList<String> result = new ArrayList<>();
-            try (BufferedReader br = new BufferedReader(new FileReader("/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/apk_ids.txt"))) {
+            try (BufferedReader br = new BufferedReader(new FileReader(SearchBug.pathToProjectDir+"src/main/resources/results/apk_ids.txt"))) {
                 while (br.ready()) {
                     arrlist.add(br.readLine());
                 }

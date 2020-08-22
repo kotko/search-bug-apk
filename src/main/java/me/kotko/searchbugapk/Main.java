@@ -9,7 +9,7 @@ public class Main {
 //    public String USERNAME = "kot0x1";
 
 
-    public  static String sources = "/Users/"+SearchBug.USERNAME+"/Documents/hackerone/sources/";
+    public  static String sources = "/Users/"+SearchBug.USERNAME+"/Documents/BUGS/ANDROID/sources/";
 //    HashMap<String, String> SearchType = new HashMap<>();
 
 //    public static enum SearchType

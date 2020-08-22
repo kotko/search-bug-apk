@@ -51,7 +51,7 @@ public class SearchPopBug {
                                         String content = "";
 //
                                         try{
-                                            BufferedWriter writer = new BufferedWriter(new FileWriter("/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/apk_ids.txt", true));
+                                            BufferedWriter writer = new BufferedWriter(new FileWriter(SearchBug.pathToProjectDir+"src/main/resources/results/apk_ids.txt", true));
 
                                             if(!SearchPopBug.existInFile(id_app)) {
                                                 writer.append(id_app+"\n");
@@ -85,7 +85,8 @@ public class SearchPopBug {
         }).explore(projectDir);
     }
     public static Boolean existInFile(String text){
-        final String files = "/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/apk_ids.txt";
+
+        final String files = SearchBug.pathToProjectDir+"src/main/resources/results/apk_ids.txt";
         String line = null;
         ArrayList<String> fileContents = new ArrayList<>();
         try {

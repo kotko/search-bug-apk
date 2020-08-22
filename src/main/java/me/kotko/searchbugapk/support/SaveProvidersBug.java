@@ -6,7 +6,7 @@ import java.io.*;
 import java.util.ArrayList;
 
 public class SaveProvidersBug {
-    static String FileReport = "/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/report.html";
+    static String FileReport = SearchBug.pathToProjectDir+"src/main/resources/results/report.html";
 
     public SaveProvidersBug(String hidden_block, String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
         saveHeaderLog(path, id_app);

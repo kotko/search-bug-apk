@@ -23,8 +23,8 @@ public class SaveReportBug {
     }
 
 
-    static String FileReport = "/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/report.html";
-    static String CheckFileReport = "/Users/"+SearchBug.USERNAME+"/Documents/hackerone/Android/search-bug-apk/src/main/resources/results/checkFile.txt";
+    static String FileReport = SearchBug.pathToProjectDir+"search-bug-apk/src/main/resources/results/report.html";
+    static String CheckFileReport = SearchBug.pathToProjectDir+"src/main/resources/results/checkFile.txt";
 
     public SaveReportBug(String content, String hidden_block, String block, String CurrentActivity, String path, String id_app, String CurrentActivityName, String ParentActivity) throws IOException {
         saveToCheckFile(hidden_block);
