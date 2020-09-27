@@ -1,6 +1,7 @@
 package me.kotko.searchbugapk.support;
 
 import me.kotko.searchbugapk.searchscripts.*;
+import me.kotko.searchbugapk.searchscripts.v2.*;
 import me.kotko.searchbugapk.support.ReadManifest;
 
 import java.io.*;
@@ -32,11 +33,12 @@ public class SearchBug {
     public SearchBug(HashMap<String, String> params) throws IOException {
         this.Sources = params.get("sources");
 
-        String runs = "1";
+        String runs = "12";
 
 
         if(runs.equals("12")){
-            arrlist.add("com.yelp.android.biz");
+            arrlist.add("ru.ok.android");
+            arrlist.add("com.vkontakte.android");
         }else if(runs.equals("pop")){
 //            ArrayList<String> result = new ArrayList<>();
             try (BufferedReader br = new BufferedReader(new FileReader(SearchBug.pathToProjectDir+"src/main/resources/results/apk_ids.txt"))) {
@@ -60,9 +62,12 @@ public class SearchBug {
         SaveReportBug.start();
 
         for (int counter = 0; counter < arrlist.size(); counter++) {
+//                if(counter == 0){
 
+//                }
 //            if(counter >= 0 && counter <= 50) {
                 String id_app = arrlist.get(counter);
+//                SaveReportBug.addText(id_app, "TEXT");
                 System.out.println(counter+" >>>  "+id_app);
                 File AppDir = new File(Sources+id_app+"/");
                 Search(AppDir, id_app, counter+":"+id_app);
@@ -75,7 +80,7 @@ public class SearchBug {
     }
 
 
-    public static void Search(File projectDir, String id_app, String counter) {
+    public static void Search(File projectDir, String id_app, String counter) throws IOException {
 
         String ManifestFile = projectDir+"/resources/AndroidManifest.xml";
         ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app, false);
@@ -84,9 +89,11 @@ public class SearchBug {
 //        System.out.println(ActivityList.size());
 //        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
 
+//        SearchFragmentBug SearchFragment = new SearchFragmentBug(projectDir, id_app, ActivityList);
+
 //        SearchFileBug SearchFile = new SearchFileBug(projectDir, id_app, ActivityList);
 
-        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ActivityList);
+//        SearchOtherBug SearchOther = new SearchOtherBug(projectDir, id_app, ProvidersList);
 //
 //        SearchPopBug SearchPop = new SearchPopBug(projectDir, id_app, ActivityList);
 
@@ -97,5 +104,9 @@ public class SearchBug {
 //        SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ProvidersList);
 
 //        SearchServicesBug SearchServices = new SearchServicesBug(projectDir, id_app, ServicesList);
+
+        SaveReportBug.addText(id_app, "Ability to start arbitrary fragments");
+        StartArbitraryFragmentsBug StartArbitraryFragments = new StartArbitraryFragmentsBug(projectDir, id_app, ActivityList);
+
     }
 }

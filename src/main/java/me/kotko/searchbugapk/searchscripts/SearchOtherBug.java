@@ -25,7 +25,7 @@ public class SearchOtherBug {
 
     public void SetOptionsSearch(){
         this.CallMethods.add("createPackageContext");
-//        this.CallMethods.add("loadLibrary");
+        this.CallMethods.add("loadLibrary");
 
 //        this.CallMethods.add("getSerializableExtra");
 //        this.CallMethods.add("getSerializable");
@@ -52,8 +52,8 @@ public class SearchOtherBug {
 //        this.CallMethods.add("getQueryParameter");
 //        this.CallMethods.add("getString");
 
-//        this.CallMethods.add("getParcelableExtra");
-//        this.CallMethods.add("getParcelable");
+        this.CallMethods.add("getParcelableExtra");
+        this.CallMethods.add("getParcelable");
 //
 //        this.CallMethods.add("getData");
 //        this.CallMethods.add("getDataString");
@@ -78,9 +78,9 @@ public class SearchOtherBug {
 //        this.CallMethods.add("uploadFile");
 //        this.CallMethods.add("forName");
 //        this.AcceptFields = ".*thumb.*|.*STREAM.*|.*photo.*|.*upload.*|.*img.*|.*download.*|.*thumbnail.*|.*avatar.*|.*back.*|.*text.*|.*json.*|.*data.*|.*host.*|.*server.*|.*window.*|.*redirect.*|.*site.*|.*suite.*|.*landing.*|.*html.*|.*page.*|.*content.*|.*adress.*|.*http.*|.*img.*|.*uri.*|.*webview.*|.*web.*|.*browser.*|.*link.*|.*deeplink.*|.*url.*|.*path.*|.*file.*|.*intent.*|.*next.*|.*image.*|.*src.*";
-        this.AcceptFields = ".*thumb.*|.*STREAM.*|.*photo.*|.*upload.*|.*img.*|.*download.*|.*thumbnail.*|.*avatar.*|.*back.*|.*json.*|.*data.*|.*host.*|.*server.*|.*window.*|.*redirect.*|.*site.*|.*suite.*|.*landing.*|.*html.*|.*page.*|.*content.*|.*adress.*|.*http.*|.*img.*|.*uri.*|.*webview.*|.*web.*|.*browser.*|.*link.*|.*deeplink.*|.*url.*|.*path.*|.*file.*|.*next.*|.*image.*|.*src.*";
+//        this.AcceptFields = ".*thumb.*|.*STREAM.*|.*photo.*|.*upload.*|.*img.*|.*download.*|.*thumbnail.*|.*avatar.*|.*back.*|.*json.*|.*data.*|.*host.*|.*server.*|.*window.*|.*redirect.*|.*site.*|.*suite.*|.*landing.*|.*html.*|.*page.*|.*content.*|.*adress.*|.*http.*|.*img.*|.*uri.*|.*webview.*|.*web.*|.*browser.*|.*link.*|.*deeplink.*|.*url.*|.*path.*|.*file.*|.*next.*|.*image.*|.*src.*";
         this.AcceptFields = ".*"; //temporarily
-        this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ";
+        this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|android:support:fragments|FRAGMENTS_TAG|KEY_ON_READ|android.support.v4.*";
     }
 
     public SearchOtherBug(File projectDir, String id_app, ArrayList ActivityList){
@@ -118,8 +118,9 @@ public class SearchOtherBug {
 
 //                                     System.out.println(field);
 //                                    if(field.toString().matches(".*(?i)("+AcceptFields+").*") && !field.toString().matches(".*("+excludeFields+").*")){
-                                    if(field.isEmpty() || field.matches(".*(?i)("+AcceptFields+").*") && !field.matches(".*("+excludeFields+").*") && !CheckResources){
-//                                    if(field.isEmpty() || !field.matches(".*("+excludeFields+").*") && !CheckResources){
+
+//                                    if(field.isEmpty() || field.matches(".*(?i)("+AcceptFields+").*") && !field.matches(".*("+excludeFields+").*") && !CheckResources){
+                                    if(!field.matches(".*("+excludeFields+").*")){
 //                                    if(field.isEmpty() || !field.matches(".*("+excludeFields+").*")){
 
                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
