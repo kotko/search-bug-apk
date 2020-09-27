@@ -105,8 +105,11 @@ public class SearchBug {
 
 //        SearchServicesBug SearchServices = new SearchServicesBug(projectDir, id_app, ServicesList);
 
-        SaveReportBug.addText(id_app, "Ability to start arbitrary fragments");
-        StartArbitraryFragmentsBug StartArbitraryFragments = new StartArbitraryFragmentsBug(projectDir, id_app, ActivityList);
+//        SaveReportBug.addText(id_app, "Ability to start arbitrary fragments");
+//        StartArbitraryFragmentsBug StartArbitraryFragments = new StartArbitraryFragmentsBug(projectDir, id_app, ActivityList);
+
+        SaveReportBug.addText(id_app, "Ability to start arbitrary components");
+        StartArbitraryComponentsBug StartArbitraryComponents = new StartArbitraryComponentsBug(projectDir, id_app, ActivityList);
 
     }
 }
