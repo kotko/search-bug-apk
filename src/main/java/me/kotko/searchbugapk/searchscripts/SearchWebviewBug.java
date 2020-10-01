@@ -55,7 +55,7 @@ public class SearchWebviewBug {
                                         if(n.toString().matches(".*getStringExtra.*") && text.matches(".*(.*file.*|.*path.*|.*webview.*|.*url.*).*")){
                                             text = path+" >>> <span class=\"text-danger\">Webview CHECK!!!: " + n.toString()+"</span";
                                         }
-                                        String content = n.getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNode().get().getParentNodeForChildren().toString();
+                                        String content = n.getParentNode().get().toString();
                                         String text1 = SearchBug.MD5(text);
                                         if ((WorkActivity.CheckExported() || NextLevelList.contains(path)) && !SaveReportBug.existInFile(text1)) {
                                             try {

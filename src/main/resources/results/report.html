@@ -32,158 +32,21 @@
                     
 <div class="n p">
 <div style="margin-bottom: 10px;" class="ab ac ae af ag dg ai aj ddddd">
-<div><h1 style="font-size: 30px;" id="44fc" class="dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq">ru.ok.android</h1></div>
+<div><h1 style="font-size: 30px;" id="44fc" class="dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq">uk.co.club.costa.costa</h1></div>
 </div>
 </div>
                     <div class="n p">
                         <div class="ab ac ae af ag dg ai aj ddddd">
-                            <h2 id="c68a" class="hd he dj bi hf hg hh go hi hj gr hk hl ek hm hn en ho hp eq hq aq" data-selectable-paragraph="">Ability to start arbitrary components</h2>
+                            <h2 id="c68a" class="hd he dj bi hf hg hh go hi hj gr hk hl ek hm hn en ho hp eq hq aq" data-selectable-paragraph="">Ability to start arbitrary fragments</h2>
                         </div>
-                    </div>
-                    <div class="n p">
-                        <div class="ab ac ae af ag dg ai aj ddddd">
-                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/ru/ok/android/ui/activity/UploadToMyVideoActivity.java</span></h2>                                    <p id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
-                            <pre style="display: block;">
-                                      <code class="java">if (bundle != null) {
-    this.f71417A = (MediaInfo) bundle.getParcelable("saveMedia");
-    this.f71419C = (Intent) bundle.getParcelable("STATE_SHARE_INTENT");
-    return;
-}</code>
-                                    </pre>
-                        </div>
-                        <div style="display:none">L3NvdXJjZXMvcnUvb2svYW5kcm9pZC91aS9hY3Rpdml0eS9VcGxvYWRUb015VmlkZW9BY3Rpdml0eS5qYXZhYnVuZGxlLmdldFBhcmNlbGFibGUoIlNUQVRFX1NIQVJFX0lOVEVOVCIp</div>
-                    </div>
-                    <div class="n p">
-                        <div class="ab ac ae af ag dg ai aj ddddd">
-                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/ru/ok/android/ui/presents/receive/NotificationsRoutingActivity.java</span></h2>                                    <p id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
-                            <pre style="display: block;">
-                                      <code class="java">try {
-    Trace.beginSection("NotificationsRoutingActivity.onCreate(Bundle)");
-    C9767a.m46019a(this);
-    super.onCreate(bundle);
-    C16629c.F0(getIntent());
-    Intent intent = (Intent) getIntent().getParcelableExtra("target");
-    if (intent == null) {
-        finish();
-        return;
-    }
-    boolean z = true;
-    if (((AbstractC23748i) C17391c.m64286b(AbstractC23748i.class)).mo67826g()) {
-        intent.setExtrasClassLoader(getClassLoader());
-        try {
-            intent.putExtra("extra_back_override", isTaskRoot());
-        } catch (RuntimeException e) {
-            e.printStackTrace();
-            C11080b.m50066e("ANDROID-19543", e);
-            z = false;
-        }
-    }
-    if (z) {
-        startActivity(intent);
-    } else {
-        Toast.makeText(this, (int) R.string.gift_error, 0).show();
-        this.f79159a.mo64149h(OdklLinks.C21792j.m74249j(null, null, null, null, null), "NotificationsRoutingActivity");
-    }
-    finish();
-    Trace.endSection();
-} finally {
-    Trace.endSection();
-}</code>
-                                    </pre>
-                        </div>
-                        <div style="display:none">L3NvdXJjZXMvcnUvb2svYW5kcm9pZC91aS9wcmVzZW50cy9yZWNlaXZlL05vdGlmaWNhdGlvbnNSb3V0aW5nQWN0aXZpdHkuamF2YWdldEludGVudCgpLmdldFBhcmNlbGFibGVFeHRyYSgidGFyZ2V0Iik=</div>
-                    </div>
-                    <div class="n p">
-                        <div class="ab ac ae af ag dg ai aj ddddd">
-                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/ru/ok/android/groups/C18608e.java</span></h2>                                    <p id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
-                            <pre style="display: block;">
-                                      <code class="java">if (z) {
-    Intent intent = (Intent) bundle.getParcelable("mediaIntent");
-    if (intent != null) {
-        intent.setExtrasClassLoader(C18608e.class.getClassLoader());
-        intent.putExtra("extra_group_for_share", (Parcelable) groupInfo);
-        fragmentActivity.startActivity(intent);
-    } else {
-        m66748d(fragmentActivity, groupInfo, (MediaTopicMessage) bundle.getParcelable("reshareTopic"), bundle.getString("impressionId"), (FromScreen) bundle.getSerializable("fromScreen"), (FromElement) bundle.getSerializable("fromElement"));
-    }
-    fragmentActivity.finish();
-}</code>
-                                    </pre>
-                        </div>
-                        <div style="display:none">L3NvdXJjZXMvcnUvb2svYW5kcm9pZC9ncm91cHMvQzE4NjA4ZS5qYXZhYnVuZGxlLmdldFBhcmNlbGFibGUoIm1lZGlhSW50ZW50Iik=</div>
-                    </div>
-                    <div class="n p">
-                        <div class="ab ac ae af ag dg ai aj ddddd">
-                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/ru/ok/android/push/ui/UnsubscribeConfirmationActivity.java</span></h2>                                    <p id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
-                            <pre style="display: block;">
-                                      <code class="java">public /* synthetic */
-void v6(MaterialDialog materialDialog, DialogAction dialogAction) {
-    sendBroadcast((Intent) getIntent().getParcelableExtra("extra_positive_action_intent"));
-    finish();
-}</code>
-                                    </pre>
-                        </div>
-                        <div style="display:none">L3NvdXJjZXMvcnUvb2svYW5kcm9pZC9wdXNoL3VpL1Vuc3Vic2NyaWJlQ29uZmlybWF0aW9uQWN0aXZpdHkuamF2YWdldEludGVudCgpLmdldFBhcmNlbGFibGVFeHRyYSgiZXh0cmFfcG9zaXRpdmVfYWN0aW9uX2ludGVudCIp</div>
-                    </div>
-                    <div class="n p">
-                        <div class="ab ac ae af ag dg ai aj ddddd">
-                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/ru/ok/android/profile/StartActivityFragment.java</span></h2>                                    <p id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
-                            <pre style="display: block;">
-                                      <code class="java">if (i == getArguments().getInt("request-code")) {
-    this.pendingResult = new C24083b(i, i2, intent, (Intent) getArguments().getParcelable("intent"));
-}</code>
-                                    </pre>
-                        </div>
-                        <div style="display:none">L3NvdXJjZXMvcnUvb2svYW5kcm9pZC9wcm9maWxlL1N0YXJ0QWN0aXZpdHlGcmFnbWVudC5qYXZhZ2V0QXJndW1lbnRzKCkuZ2V0UGFyY2VsYWJsZSgiaW50ZW50Iik=</div>
                     </div>
 <div class="n p">
 <div style="margin-bottom: 10px;" class="ab ac ae af ag dg ai aj ddddd">
-<div><h1 style="font-size: 30px;" id="44fc" class="dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq">com.vkontakte.android</h1></div>
+<div><h1 style="font-size: 30px;" id="44fc" class="dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq">uk.co.club.costa.costa</h1></div>
 </div>
 </div>
                     <div class="n p">
                         <div class="ab ac ae af ag dg ai aj ddddd">
                             <h2 id="c68a" class="hd he dj bi hf hg hh go hi hj gr hk hl ek hm hn en ho hp eq hq aq" data-selectable-paragraph="">Ability to start arbitrary components</h2>
                         </div>
-                    </div>
-                    <div class="n p">
-                        <div class="ab ac ae af ag dg ai aj ddddd">
-                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/p022g/p144h/p145a/p186g/p188b/C12663h.java</span></h2>                                    <p id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
-                            <pre style="display: block;">
-                                      <code class="java">/* Return type fixed from 'java.lang.Object' to match base method */
-// p022g.p144h.p145a.p186g.p188b.AbstractC12664i
-@Override
-public final /* synthetic */
-TokenData mo76009a(IBinder iBinder) throws RemoteException, IOException, GoogleAuthException {
-    Bundle zza = zzf.zza(iBinder).zza(this.f43784a, this.f43785b, this.f43786c);
-    C12662g.m65359a(zza);
-    Bundle bundle = zza;
-    TokenData a = TokenData.m2192a(bundle, "tokenDetails");
-    if (a != null) {
-        return a;
-    }
-    String string = bundle.getString("Error");
-    Intent intent = (Intent) bundle.getParcelable("userRecoveryIntent");
-    zzay zzc = zzay.zzc(string);
-    boolean z = false;
-    if (!zzay.zza(zzc)) {
-        if (zzay.NETWORK_ERROR.equals(zzc) || zzay.SERVICE_UNAVAILABLE.equals(zzc) || zzay.INTNERNAL_ERROR.equals(zzc)) {
-            z = true;
-        }
-        if (z) {
-            throw new IOException(string);
-        }
-        throw new GoogleAuthException(string);
-    }
-    C12944a aVar = C12662g.f43783e;
-    String valueOf = String.valueOf(zzc);
-    StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 31);
-    sb.append("isUserRecoverableError status: ");
-    sb.append(valueOf);
-    aVar.mo76554e("GoogleAuthUtil", sb.toString());
-    throw new UserRecoverableAuthException(string, intent);
-}</code>
-                                    </pre>
-                        </div>
-                        <div style="display:none">L3NvdXJjZXMvcDAyMmcvcDE0NGgvcDE0NWEvcDE4NmcvcDE4OGIvQzEyNjYzaC5qYXZhYnVuZGxlLmdldFBhcmNlbGFibGUoInVzZXJSZWNvdmVyeUludGVudCIp</div>
                     </div>
