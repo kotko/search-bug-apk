@@ -15,6 +15,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 
+//не ищет если активити указана стринг
+
 public class StartArbitraryComponentsBug {
     Boolean parentSearch = false;
     Boolean allFiles = true;

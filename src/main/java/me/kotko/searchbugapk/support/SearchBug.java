@@ -37,15 +37,7 @@ public class SearchBug {
 
 
         if(runs.equals("12")){
-            arrlist.add("uk.co.club.costa.costa");
-            arrlist.add("pl.costacoffee.club");
-            arrlist.add("com.webbytes.costacoffee");
-            arrlist.add("lv.costa.costacoffee");
-            arrlist.add("com.fundingsocieties.fundingsocieties");
-            arrlist.add("com.fundingsocieties.borrower");
-            arrlist.add("com.moonactive.coinmaster");
-            arrlist.add("SP_3.7.0-release");
-            arrlist.add("Consumer_3.2.0-release");
+            arrlist.add("com.salesforce.chatter");
         }else if(runs.equals("pop")){
 //            ArrayList<String> result = new ArrayList<>();
             try (BufferedReader br = new BufferedReader(new FileReader(SearchBug.pathToProjectDir+"src/main/resources/results/apk_ids.txt"))) {
@@ -112,11 +104,14 @@ public class SearchBug {
 
 //        SearchServicesBug SearchServices = new SearchServicesBug(projectDir, id_app, ServicesList);
 
-        SaveReportBug.addText(id_app, "Ability to start arbitrary fragments");
-        StartArbitraryFragmentsBug StartArbitraryFragments = new StartArbitraryFragmentsBug(projectDir, id_app, ActivityList);
-
+//        SaveReportBug.addText(id_app, "Ability to start arbitrary fragments");
+//        StartArbitraryFragmentsBug StartArbitraryFragments = new StartArbitraryFragmentsBug(projectDir, id_app, ActivityList);
+//
         SaveReportBug.addText(id_app, "Ability to start arbitrary components");
         StartArbitraryComponentsBug StartArbitraryComponents = new StartArbitraryComponentsBug(projectDir, id_app, ActivityList);
+
+//        SaveReportBug.addText(id_app, "Theft of arbitrary files");
+//        TheftArbitraryFilesBug TheftArbitraryFiles = new TheftArbitraryFilesBug(projectDir, id_app, ActivityList);
 
     }
 }
