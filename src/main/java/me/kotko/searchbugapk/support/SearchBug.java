@@ -12,12 +12,24 @@ import java.util.Base64;
 import java.util.HashMap;
 
 public class SearchBug {
-
-    public static String MD5(String str) {
-        byte[] encodedBytes = Base64.getEncoder().encode(str.getBytes());
-//            System.out.println("encodedBytes " + new String(encodedBytes));
-        return new String(encodedBytes);
+    public static String MD5(String md5) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
+            byte[] array = md.digest(md5.getBytes());
+            StringBuffer sb = new StringBuffer();
+            for (int i = 0; i < array.length; ++i) {
+                sb.append(Integer.toHexString((array[i] & 0xFF) | 0x100).substring(1,3));
+            }
+            return sb.toString();
+        } catch (java.security.NoSuchAlgorithmException e) {
+        }
+        return null;
     }
+//    public static String MD5(String str) {
+//        byte[] encodedBytes = Base64.getEncoder().encode(str.getBytes());
+////            System.out.println("encodedBytes " + new String(encodedBytes));
+//        return new String(encodedBytes);
+//    }
 
     public static String USERNAME = "kotko";
     public static String pathToProjectDir = "/Users/"+SearchBug.USERNAME+"/Documents/BUGS/SCRIPTS/search-bug-apk/";
@@ -33,11 +45,11 @@ public class SearchBug {
     public SearchBug(HashMap<String, String> params) throws IOException {
         this.Sources = params.get("sources");
 
-        String runs = "12";
+        String runs = "123";
 
 
         if(runs.equals("12")){
-            arrlist.add("com.salesforce.chatter");
+            arrlist.add("com.grubhub.android");
         }else if(runs.equals("pop")){
 //            ArrayList<String> result = new ArrayList<>();
             try (BufferedReader br = new BufferedReader(new FileReader(SearchBug.pathToProjectDir+"src/main/resources/results/apk_ids.txt"))) {
@@ -85,6 +97,21 @@ public class SearchBug {
         ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app, false);
         ArrayList ServicesList = ReadManifestServices.main(ManifestFile, id_app, false);
         ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
+
+        if(ServicesList.size() != 0) {
+            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ServicesList, "setResult Bug from Services");
+        }
+
+        if(ActivityList.size() != 0) {
+            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ActivityList, "setResult Bug from Activitys");
+        }
+//        if(ProvidersList.size() != 0){
+//            SearchSetResultBug SearchSetResult1 = new SearchSetResultBug(projectDir, id_app, ProvidersList, "setResult Bug from Providers");
+//        }
+
+
+
+
 //        System.out.println(ActivityList.size());
 //        SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ActivityList);
 
@@ -107,11 +134,19 @@ public class SearchBug {
 //        SaveReportBug.addText(id_app, "Ability to start arbitrary fragments");
 //        StartArbitraryFragmentsBug StartArbitraryFragments = new StartArbitraryFragmentsBug(projectDir, id_app, ActivityList);
 //
-        SaveReportBug.addText(id_app, "Ability to start arbitrary components");
-        StartArbitraryComponentsBug StartArbitraryComponents = new StartArbitraryComponentsBug(projectDir, id_app, ActivityList);
+//        SaveReportBug.addText(id_app, "Ability to start arbitrary components");
+//        StartArbitraryComponentsBug StartArbitraryComponents = new StartArbitraryComponentsBug(projectDir, id_app, ActivityList);
+
+//        System.out.println(ProvidersList);
+
+
+
+
+
 
 //        SaveReportBug.addText(id_app, "Theft of arbitrary files");
 //        TheftArbitraryFilesBug TheftArbitraryFiles = new TheftArbitraryFilesBug(projectDir, id_app, ActivityList);
+
 
     }
 }

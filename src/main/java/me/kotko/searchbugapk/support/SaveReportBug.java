@@ -67,7 +67,7 @@ public class SaveReportBug {
 
         writeFile("                    <div class=\"n p\">\n" +
                 "                        <div class=\"ab ac ae af ag dg ai aj ddddd\">\n" +
-                "                            <h2 id=\"61b5\" style=\"font-size: 17px;\" class=\"eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm\"><b>Found in the file </b><span style=\"font-size: 15px;display: inline-block;overflow: inherit;\" class=\"bi bj bk bl aw fd fe at au av bm\">"+path+"</span></h2>                                    <p id=\"181d\" class=\"gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq\" data-selectable-paragraph=\"\">\n" +
+                "                            <h2 id=\"61b5\" style=\"font-size: 17px;\" class=\"eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm\"><b>Found in the file </b><span style=\"font-size: 15px;display: inline-block;overflow: inherit;\" class=\"bi bj bk bl aw fd fe at au av bm\">"+path+"</span></h2>                                    <p  id=\"181d\" class=\"gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq\" data-selectable-paragraph=\"\">\n" +
                 "                            <pre style=\"display: block;\">\n" +
                 "                                      <code class=\"java\">"+content+"</code>\n" +
                 "                                    </pre>\n" +
@@ -137,8 +137,11 @@ public class SaveReportBug {
         writer.append(text+"\n");
         writer.close();
     }
+    public static void addRow(String text) throws IOException {
+        writeFile(text);
+    }
     public static void addText(String id_app, String title) throws IOException {
-        writeFile("<div class=\"n p\">\n" +
+        writeFile("<div class=\"n p line-row\">\n" +
                 "<div style=\"margin-bottom: 10px;\" class=\"ab ac ae af ag dg ai aj ddddd\">\n" +
                 "<div><h1 style=\"font-size: 30px;\" id=\"44fc\" class=\"dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq\">"+id_app+"</h1></div>\n" +
                 "</div>\n" +
