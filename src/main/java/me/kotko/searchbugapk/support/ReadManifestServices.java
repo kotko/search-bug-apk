@@ -25,7 +25,7 @@ public class ReadManifestServices {
 
 //
 
-                NodeList nList = doc.getElementsByTagName("activity");
+                NodeList nList = doc.getElementsByTagName("service");
 
 
                 Boolean added = false;

@@ -19,7 +19,7 @@ public class ReadManifest {
 
 
 
-    public static ArrayList main(String path, String id_app, Boolean getAll) {
+    public static ArrayList main(String path, String id_app, Boolean getAll, String TagName) {
         ArrayList<String> arrlist = new ArrayList<String>();
 
         try {
@@ -33,7 +33,7 @@ public class ReadManifest {
 
 //
 
-                NodeList nList = doc.getElementsByTagName("activity");
+                NodeList nList = doc.getElementsByTagName(TagName);
 
 
                 Boolean added = false;

@@ -64,8 +64,23 @@ public class SaveReportBug {
 
     }
     public void saveBodyFile(String content, String hidden_block, String block, String CurrentActivity, String path, String CurrentActivityName, String ParentActivity) throws IOException {
+        if(ParentActivity != ""){
+//            writeFile("<div class=\"activity_names\">"+CurrentActivityName+" | Parent: "+ParentActivity+"</div>");
+            writeFile("<div class=\"activity_names\">");
+            writeFile("<ul>");
+            writeFile("<li>Current: <span>"+CurrentActivityName+"</span></li>");
+            writeFile("<li>Parent: <span>"+ParentActivity+"</span></li>");
+            writeFile("</ul>");
+            writeFile("</div>");
+        }else{
+            writeFile("<div class=\"activity_names\">");
+            writeFile("<ul>");
+            writeFile("<li>Current: <span>"+CurrentActivityName+"</span></li>");
+            writeFile("</ul>");
+            writeFile("</div>");
+        }
 
-        writeFile("                    <div class=\"n p\">\n" +
+        writeFile("<div class=\"n p\">\n" +
                 "                        <div class=\"ab ac ae af ag dg ai aj ddddd\">\n" +
                 "                            <h2 id=\"61b5\" style=\"font-size: 17px;\" class=\"eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm\"><b>Found in the file </b><span style=\"font-size: 15px;display: inline-block;overflow: inherit;\" class=\"bi bj bk bl aw fd fe at au av bm\">"+path+"</span></h2>                                    <p  id=\"181d\" class=\"gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq\" data-selectable-paragraph=\"\">\n" +
                 "                            <pre style=\"display: block;\">\n" +
@@ -118,7 +133,7 @@ public class SaveReportBug {
         System.out.println(Strings.repeat("=", path.length()));
     }
     public void saveHeaderFile(String path, String id_app) throws IOException {
-//        writeFile("<div class=\"card\">");
+//        writeFile("<div class=\"ac_name\"></div>");
 //        writeFile("<div class=\"card-header\"><strong>APP ID: </strong><span style=\"user-select: all;\">" + id_app+"</span>   <a target=\"_blank\"  href=\"https://play.google.com/store/apps/details?id="+id_app+"\"><em class=\"badge badge-info\">Google Play</em></a> <input type=\"checkbox\"></div>");
 //        writeFile(path);
 //        writeFile("<p>"+Strings.repeat("=", path.length())+"</p>");

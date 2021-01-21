@@ -45,14 +45,15 @@ public class SearchBug {
     public SearchBug(HashMap<String, String> params) throws IOException {
         this.Sources = params.get("sources");
 
-        String runs = "123";
+        String runs = "pop";
 
 
         if(runs.equals("12")){
-            arrlist.add("com.grubhub.android");
+            arrlist.add("sg.bigo.live");
         }else if(runs.equals("pop")){
 //            ArrayList<String> result = new ArrayList<>();
-            try (BufferedReader br = new BufferedReader(new FileReader(SearchBug.pathToProjectDir+"src/main/resources/results/apk_ids.txt"))) {
+//            try (BufferedReader br = new BufferedReader(new FileReader(SearchBug.pathToProjectDir+"src/main/resources/results/apk_ids.txt"))) {
+            try (BufferedReader br = new BufferedReader(new FileReader("/Users/kotko/Desktop/tempListMailru"))) {
                 while (br.ready()) {
                     arrlist.add(br.readLine());
                 }
@@ -94,17 +95,18 @@ public class SearchBug {
     public static void Search(File projectDir, String id_app, String counter) throws IOException {
 
         String ManifestFile = projectDir+"/resources/AndroidManifest.xml";
-        ArrayList ActivityList = ReadManifest.main(ManifestFile, id_app, false);
-        ArrayList ServicesList = ReadManifestServices.main(ManifestFile, id_app, false);
-        ArrayList ProvidersList = ReadManifestProviders.main(ManifestFile, id_app, false);
+        ArrayList List = ReadManifest.main(ManifestFile, id_app, false, "activity");
 
-        if(ServicesList.size() != 0) {
-            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ServicesList, "setResult Bug from Services");
-        }
 
-        if(ActivityList.size() != 0) {
-            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ActivityList, "setResult Bug from Activitys");
+        if(List.size() != 0) {
+            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, List, "setResult from Activity");
         }
+//        if(ServicesList.size() != 0) {
+//            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ServicesList, "setResult Bug from Services");
+//        }
+//        if(ActivityList.size() != 0) {
+//            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ActivityList, "setResult Bug from Activitys");
+//        }
 //        if(ProvidersList.size() != 0){
 //            SearchSetResultBug SearchSetResult1 = new SearchSetResultBug(projectDir, id_app, ProvidersList, "setResult Bug from Providers");
 //        }
