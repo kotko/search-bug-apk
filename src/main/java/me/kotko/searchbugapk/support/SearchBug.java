@@ -2,6 +2,8 @@ package me.kotko.searchbugapk.support;
 
 import me.kotko.searchbugapk.searchscripts.*;
 import me.kotko.searchbugapk.searchscripts.v2.*;
+import me.kotko.searchbugapk.searchscripts.v2.SearchBroadcastBug;
+import me.kotko.searchbugapk.searchscripts.v2.SearchWebviewBug;
 import me.kotko.searchbugapk.support.ReadManifest;
 
 import java.io.*;
@@ -101,30 +103,35 @@ public class SearchBug {
         ArrayList ListReceiver = ReadManifest.main(ManifestFile, id_app, false, "receiver");
 
 
-        if(ListActivity.size() != 0) {
-            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListActivity, "setResult from Activity");
-        }
-        if(ListService.size() != 0) {
-            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListService, "setResult from Service");
-        }
-        if(ListReceiver.size() != 0) {
-            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListReceiver, "setResult from Receiver");
-        }
-        if(ListProvider.size() != 0) {
-            SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ListProvider, "Search Bug providers");
-        }
+//        if(ListActivity.size() != 0) {
+//            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListActivity, "setResult from Activity");
+//        }
+//        if(ListService.size() != 0) {
+//            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListService, "setResult from Service");
+//        }
+//        if(ListReceiver.size() != 0) {
+//            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListReceiver, "setResult from Receiver");
+//        }
+//        if(ListProvider.size() != 0) {
+//            SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ListProvider, "Search Bug providers");
+//        }
 
 
-
         if(ListActivity.size() != 0) {
-            SearchIntentBug SearchIntent = new SearchIntentBug(projectDir, id_app, ListActivity, "setResult from Activity");
+            SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ListActivity, "Search Webview from Activity");
         }
-        if(ListActivity.size() != 0) {
-            SearchLoadLibraryBug SearchLoadLibrary = new SearchLoadLibraryBug(projectDir, id_app, ListActivity, "setResult from Activity");
-        }
-        if(ListActivity.size() != 0) {
-            SearchParcelableBug SearchParcelable = new SearchParcelableBug(projectDir, id_app, ListActivity, "setResult from Activity");
-        }
+//        if(ListActivity.size() != 0) {
+//            SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ListActivity, "Search New Intent from Activity");
+//        }
+//        if(ListActivity.size() != 0) {
+//            SearchIntentBug SearchIntent = new SearchIntentBug(projectDir, id_app, ListActivity, "Search New Intent from Activity");
+//        }
+//        if(ListActivity.size() != 0) {
+//            SearchLoadLibraryBug SearchLoadLibrary = new SearchLoadLibraryBug(projectDir, id_app, ListActivity, "LoadLibrary from Activity");
+//        }
+//        if(ListActivity.size() != 0) {
+//            SearchParcelableBug SearchParcelable = new SearchParcelableBug(projectDir, id_app, ListActivity, "Parcelable from Activity");
+//        }
 
 
 
