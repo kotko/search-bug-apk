@@ -106,12 +106,13 @@ public class SearchWebviewBug {
                                                                 public void visit(MethodCallExpr n, Object arg) {
                                                                     super.visit(n, arg);
                                                                     if (CallMethods.contains(n.getNameAsString())) {
-                                                                        if (n.toString().matches("(.*,.*)")) {
+                                                                        String field = n.getArguments().get(0).toString();
+                                                                        if(field.matches(".*(?i)("+AcceptFields+").*") && !field.matches(".*("+excludeFields+").*")){
                                                                             WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, CurrentActivityFile);
                                                                             String CurrentActivity = WorkActivity.GetCurrentActivity();
                                                                             String CurrentActivityName = WorkActivity.GetCurrentActivityName();
                                                                             String ParentActivity = CurrentFilepath.replace(".java", "").replace("/", ".").replace(".sources.", "");
-                                                                            String block = n.toString();
+                                                                            String block = field.toString();
                                                                             String text1 = SearchBug.MD5(CurrentActivityFile + block);
                                                                             String text = CurrentActivityFile + " >>> " + block;
                                                                             String content = nn.getParentNode().get().toString();

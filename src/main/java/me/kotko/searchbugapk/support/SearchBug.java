@@ -103,9 +103,9 @@ public class SearchBug {
         ArrayList ListReceiver = ReadManifest.main(ManifestFile, id_app, false, "receiver");
 
 
-//        if(ListActivity.size() != 0) {
-//            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListActivity, "setResult from Activity");
-//        }
+        if(ListActivity.size() != 0) {
+            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListActivity, "setResult from Activity");
+        }
 //        if(ListService.size() != 0) {
 //            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListService, "setResult from Service");
 //        }
@@ -117,9 +117,9 @@ public class SearchBug {
 //        }
 
 
-        if(ListActivity.size() != 0) {
-            SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ListActivity, "Search Webview from Activity");
-        }
+//        if(ListActivity.size() != 0) {
+//            SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ListActivity, "Search Webview from Activity");
+//        }
 //        if(ListActivity.size() != 0) {
 //            SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ListActivity, "Search New Intent from Activity");
 //        }
@@ -136,15 +136,12 @@ public class SearchBug {
 
 
 
-//        if(ServicesList.size() != 0) {
-//            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ServicesList, "setResult Bug from Services");
-//        }
-//        if(ActivityList.size() != 0) {
-//            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ActivityList, "setResult Bug from Activitys");
-//        }
-//        if(ProvidersList.size() != 0){
-//            SearchSetResultBug SearchSetResult1 = new SearchSetResultBug(projectDir, id_app, ProvidersList, "setResult Bug from Providers");
-//        }
+
+
+
+
+
+
 
 
 
