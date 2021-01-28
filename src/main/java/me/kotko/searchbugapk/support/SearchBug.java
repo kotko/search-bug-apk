@@ -45,11 +45,11 @@ public class SearchBug {
     public SearchBug(HashMap<String, String> params) throws IOException {
         this.Sources = params.get("sources");
 
-        String runs = "pop";
+        String runs = "12";
 
 
         if(runs.equals("12")){
-            arrlist.add("sg.bigo.live");
+            arrlist.add("com.airbnb.android");
         }else if(runs.equals("pop")){
 //            ArrayList<String> result = new ArrayList<>();
 //            try (BufferedReader br = new BufferedReader(new FileReader(SearchBug.pathToProjectDir+"src/main/resources/results/apk_ids.txt"))) {
@@ -95,12 +95,40 @@ public class SearchBug {
     public static void Search(File projectDir, String id_app, String counter) throws IOException {
 
         String ManifestFile = projectDir+"/resources/AndroidManifest.xml";
-        ArrayList List = ReadManifest.main(ManifestFile, id_app, false, "activity");
+        ArrayList ListActivity = ReadManifest.main(ManifestFile, id_app, false, "activity");
+        ArrayList ListProvider = ReadManifest.main(ManifestFile, id_app, false, "provider");
+        ArrayList ListService = ReadManifest.main(ManifestFile, id_app, false, "service");
+        ArrayList ListReceiver = ReadManifest.main(ManifestFile, id_app, false, "receiver");
 
 
-        if(List.size() != 0) {
-            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, List, "setResult from Activity");
+        if(ListActivity.size() != 0) {
+            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListActivity, "setResult from Activity");
         }
+        if(ListService.size() != 0) {
+            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListService, "setResult from Service");
+        }
+        if(ListReceiver.size() != 0) {
+            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListReceiver, "setResult from Receiver");
+        }
+        if(ListProvider.size() != 0) {
+            SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ListProvider, "Search Bug providers");
+        }
+
+
+
+        if(ListActivity.size() != 0) {
+            SearchIntentBug SearchIntent = new SearchIntentBug(projectDir, id_app, ListActivity, "setResult from Activity");
+        }
+        if(ListActivity.size() != 0) {
+            SearchLoadLibraryBug SearchLoadLibrary = new SearchLoadLibraryBug(projectDir, id_app, ListActivity, "setResult from Activity");
+        }
+        if(ListActivity.size() != 0) {
+            SearchParcelableBug SearchParcelable = new SearchParcelableBug(projectDir, id_app, ListActivity, "setResult from Activity");
+        }
+
+
+
+
 //        if(ServicesList.size() != 0) {
 //            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ServicesList, "setResult Bug from Services");
 //        }
