@@ -31,6 +31,365 @@
                 <section class="db dc dd de df">
                     
 <div class="rowing">
+<div class="rowing__block">
+<div class="n p line-row">
+<div style="margin-bottom: 10px;" class="ab ac ae af ag dg ai aj ddddd">
+<div><h1 style="font-size: 30px;" id="44fc" class="dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq">com.quip.quip</h1></div>
+</div>
+</div>
+                    <div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="c68a" class="hd he dj bi hf hg hh go hi hj gr hk hl ek hm hn en ho hp eq hq aq" data-selectable-paragraph="">Use of setResult for exported activity</h2>
+                        </div>
+                    </div>
+<div class="activity_names">
+<ul>
+<li>Current: <span>com.quip.appwidget.InboxWidgetSettingsActivity</span></li>
+</ul>
+</div>
+<div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/com/quip/appwidget/InboxWidgetSettingsActivity.java</span></h2>                                    <p  id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
+                            <pre style="display: block;">
+                                      <code class="java">// com.quip.docs.QuipActivity, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
+@Override
+public void onCreate(Bundle bundle) {
+    int intExtra = getIntent().getIntExtra("appWidgetId", 0);
+    this._appWidgetId = intExtra;
+    setResult(0, Widgets.widgetResultValue(intExtra));
+    super.onCreate(bundle);
+    if (!isFinishing()) {
+        if (this._appWidgetId == 0) {
+            finish();
+        } else {
+            setContentView(R.layout.inbox_widget_settings);
+        }
+    }
+}</code>
+                                    </pre>
+                        </div>
+                        <div style="display:none">f009ee0de90fe80e9543874e85d8e31e</div>
+                    </div>
+</div>
+<div class="rowing__block">
+<div class="n p line-row">
+<div style="margin-bottom: 10px;" class="ab ac ae af ag dg ai aj ddddd">
+<div><h1 style="font-size: 30px;" id="44fc" class="dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq">com.quip.quip</h1></div>
+</div>
+</div>
+                    <div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="c68a" class="hd he dj bi hf hg hh go hi hj gr hk hl ek hm hn en ho hp eq hq aq" data-selectable-paragraph="">Use of setResult for exported activity</h2>
+                        </div>
+                    </div>
+<div class="activity_names">
+<ul>
+<li>Current: <span>com.quip.appwidget.InboxWidgetSettingsActivity</span></li>
+</ul>
+</div>
+<div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/com/quip/appwidget/InboxWidgetSettingsActivity.java</span></h2>                                    <p  id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
+                            <pre style="display: block;">
+                                      <code class="java">public void onClick(View view) {
+    int id = view.getId();
+    if (id == R.id.inbox_all) {
+        Prefs.setInboxWidgetType(this._appWidgetId, Prefs.InboxWidgetType.ALL_UPDATES);
+    } else if (id == R.id.inbox_favorites) {
+        Prefs.setInboxWidgetType(this._appWidgetId, Prefs.InboxWidgetType.STARRED);
+    } else if (id == R.id.inbox_unread) {
+        Prefs.setInboxWidgetType(this._appWidgetId, Prefs.InboxWidgetType.UNREAD);
+    } else if (id == R.id.inbox_private) {
+        Prefs.setInboxWidgetType(this._appWidgetId, Prefs.InboxWidgetType.PRIVATE);
+    } else if (id == R.id.inbox_direct_messages) {
+        Prefs.setInboxWidgetType(this._appWidgetId, Prefs.InboxWidgetType.DIRECT_MESSAGES);
+    } else if (id == R.id.inbox_created_by_me) {
+        Prefs.setInboxWidgetType(this._appWidgetId, Prefs.InboxWidgetType.CREATED_BY_ME);
+    } else {
+        String str = TAG;
+        Logging.m17e(str, "Unexpected click: " + view);
+    }
+    Widgets.refreshAllAppWidgets(SyncerManager.get(this).getUserId());
+    setResult(-1, Widgets.widgetResultValue(this._appWidgetId));
+    finish();
+}</code>
+                                    </pre>
+                        </div>
+                        <div style="display:none">672f099a39c5914dcfd2b8f421b2b99f</div>
+                    </div>
+</div>
+<div class="rowing__block">
+<div class="n p line-row">
+<div style="margin-bottom: 10px;" class="ab ac ae af ag dg ai aj ddddd">
+<div><h1 style="font-size: 30px;" id="44fc" class="dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq">com.quip.quip</h1></div>
+</div>
+</div>
+                    <div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="c68a" class="hd he dj bi hf hg hh go hi hj gr hk hl ek hm hn en ho hp eq hq aq" data-selectable-paragraph="">Use of setResult for exported activity</h2>
+                        </div>
+                    </div>
+<div class="activity_names">
+<ul>
+<li>Current: <span>com.quip.appwidget.DocumentWidgetSettingsActivity</span></li>
+</ul>
+</div>
+<div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/com/quip/appwidget/DocumentWidgetSettingsActivity.java</span></h2>                                    <p  id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
+                            <pre style="display: block;">
+                                      <code class="java">// com.quip.docs.QuipActivity, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
+@Override
+public void onCreate(Bundle bundle) {
+    int intExtra = getIntent().getIntExtra("appWidgetId", 0);
+    this._appWidgetId = intExtra;
+    setResult(0, Widgets.widgetResultValue(intExtra));
+    super.onCreate(bundle);
+    if (!isFinishing()) {
+        setContentView(R.layout.document_widget_settings);
+        setListAdapter(new AutocompleteAdapter(SyncerManager.get(this).getUserId(), EnumSet.of(autocomplete.Type.DOCUMENT), AutocompleteAdapter.AdHocEmail.Disabled, true), null);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+    }
+}</code>
+                                    </pre>
+                        </div>
+                        <div style="display:none">3df02af91f4596b3975e606cbe0a352e</div>
+                    </div>
+</div>
+<div class="rowing__block">
+<div class="n p line-row">
+<div style="margin-bottom: 10px;" class="ab ac ae af ag dg ai aj ddddd">
+<div><h1 style="font-size: 30px;" id="44fc" class="dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq">com.quip.quip</h1></div>
+</div>
+</div>
+                    <div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="c68a" class="hd he dj bi hf hg hh go hi hj gr hk hl ek hm hn en ho hp eq hq aq" data-selectable-paragraph="">Use of setResult for exported activity</h2>
+                        </div>
+                    </div>
+<div class="activity_names">
+<ul>
+<li>Current: <span>com.quip.appwidget.DocumentWidgetSettingsActivity</span></li>
+</ul>
+</div>
+<div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/com/quip/appwidget/DocumentWidgetSettingsActivity.java</span></h2>                                    <p  id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
+                            <pre style="display: block;">
+                                      <code class="java">if (((C1829syncer.Thread) t2.getProto()).getDocumentId().length() != 11) {
+    Logging.logException(TAG, new RuntimeException("No document: " + t2.getId().toStringUtf8()));
+} else {
+    Keyboards.hideKeyboard(listView);
+    Prefs.setDocumentWidgetDocId(this._appWidgetId, ((C1829syncer.Thread) t2.getProto()).getDocumentId());
+    setResult(-1, Widgets.widgetResultValue(this._appWidgetId));
+    Widgets.refreshAllAppWidgets(SyncerManager.get(this).getUserId());
+    finish();
+}</code>
+                                    </pre>
+                        </div>
+                        <div style="display:none">16e3ebe0adde5116972a3fa193d5de5d</div>
+                    </div>
+</div>
+</div>
+<div class="rowing">
+<div class="rowing__block">
+<div class="n p line-row">
+<div style="margin-bottom: 10px;" class="ab ac ae af ag dg ai aj ddddd">
+<div><h1 style="font-size: 30px;" id="44fc" class="dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq">com.quip.quip</h1></div>
+</div>
+</div>
+                    <div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="c68a" class="hd he dj bi hf hg hh go hi hj gr hk hl ek hm hn en ho hp eq hq aq" data-selectable-paragraph="">Search New Intent from Activity</h2>
+                        </div>
+                    </div>
+<div class="activity_names">
+<ul>
+<li>Current: <span>com.quip.docs.ShareIntentActivity</span></li>
+</ul>
+</div>
+<div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/com/quip/docs/ShareIntentActivity.java</span></h2>                                    <p  id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
+                            <pre style="display: block;">
+                                      <code class="java">// com.quip.docs.QuipActivity, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
+@Override
+public void onCreate(Bundle bundle) {
+    super.onCreate(bundle);
+    if (!isFinishing()) {
+        Uri uri = (Uri) getIntent().getParcelableExtra("android.intent.extra.STREAM");
+        if (uri == null || uri.getScheme().equals("content")) {
+            onPermissionGranted();
+        } else if (Permissions.checkSelfPermission(this, "android.permission.READ_EXTERNAL_STORAGE") != 0) {
+            Permissions.requestPermissions(this, new String[] { "android.permission.READ_EXTERNAL_STORAGE" }, 0);
+        } else {
+            onPermissionGranted();
+        }
+    }
+}</code>
+                                    </pre>
+                        </div>
+                        <div style="display:none">464db59fb4f4e92b657f9b848fe21d9c</div>
+                    </div>
+</div>
+<div class="rowing__block">
+<div class="n p line-row">
+<div style="margin-bottom: 10px;" class="ab ac ae af ag dg ai aj ddddd">
+<div><h1 style="font-size: 30px;" id="44fc" class="dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq">com.quip.quip</h1></div>
+</div>
+</div>
+                    <div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="c68a" class="hd he dj bi hf hg hh go hi hj gr hk hl ek hm hn en ho hp eq hq aq" data-selectable-paragraph="">Search New Intent from Activity</h2>
+                        </div>
+                    </div>
+<div class="activity_names">
+<ul>
+<li>Current: <span>com.quip.docs.ShareIntentActivity</span></li>
+</ul>
+</div>
+<div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/com/quip/docs/ShareIntentActivity.java</span></h2>                                    <p  id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
+                            <pre style="display: block;">
+                                      <code class="java">private void onPermissionGranted() {
+    boolean z;
+    Uri uri = (Uri) getIntent().getParcelableExtra("android.intent.extra.STREAM");
+    if (uri != null && !ContentResolvers.isCached(uri)) {
+        uri = ContentResolvers.cacheContent(uri);
+    }
+    Intent putExtra = new Intent(this, ShareIntentActivity.class).setType(getIntent().getType()).putExtra("no_account_switcher", getIntent().getBooleanExtra("no_account_switcher", false));
+    if (uri != null) {
+        putExtra.putExtra("android.intent.extra.STREAM", uri);
+    } else if (getIntent().hasExtra("android.intent.extra.TEXT")) {
+        putExtra.putExtra("android.intent.extra.TEXT", getIntent().getStringExtra("android.intent.extra.TEXT"));
+    }
+    if (AccountSwitcherActivity.startIfNecessary(this, putExtra)) {
+        finish();
+        return;
+    }
+    String type = putExtra.getType();
+    if (type == null || !type.startsWith("image/")) {
+        boolean z2 = false;
+        for (String str : putExtra.getExtras().keySet()) {
+            String str2 = TAG;
+            Logging.m16d(str2, "Processing key: " + str);
+            Object obj = putExtra.getExtras().get(str);
+            if (str.equals("android.intent.extra.STREAM") && (obj instanceof Uri)) {
+                setTheme(16973909);
+                userApi().importFileAsync((Uri) obj, type, new ImportDocCallback(this));
+                finish();
+                return;
+            } else if (str.equals("android.intent.extra.TEXT") && (obj instanceof String)) {
+                Logging.m19i(str2, "Obj: " + obj);
+                this._sharedText = (String) obj;
+                z2 = true;
+            }
+        }
+        z = z2;
+    } else {
+        Uri uri2 = (Uri) putExtra.getParcelableExtra("android.intent.extra.STREAM");
+        if (uri2 != null) {
+            this._sharedImageUri = uri2;
+            z = true;
+        } else {
+            z = false;
+        }
+    }
+    if (!z) {
+        setTheme(16973909);
+        ImportDocCallback.showErrorDialog(this, false);
+        finish();
+        return;
+    }
+    setContentView(R.layout.share_to_quip_chooser);
+    getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+    setTitle(getString(R.string.select_recipient));
+    Syncer syncer = SyncerManager.get(this);
+    this._channels = syncer.getIndexes().getAllChannels();
+    this._contacts = syncer.getIndexes().getAllContacts();
+    this._threads = syncer.getIndexes().getAllThreads();
+    this._channelsAdapter = new EntityAdapter(this._channels);
+    EntityAdapter entityAdapter = new EntityAdapter(this._contacts);
+    entityAdapter.useNoDevice();
+    this._contactsAdapter = entityAdapter;
+    EntityAdapter entityAdapter2 = new EntityAdapter(this._threads);
+    this._threadsAdapter = entityAdapter2;
+    entityAdapter2.setFilter(new Predicate<DbThread>(this) {
+
+        /* class com.quip.docs.ShareIntentActivity.C09373 */
+        public boolean apply(DbThread dbThread) {
+            if (dbThread.isLoading() || dbThread.getDocument() == null || !((C1829syncer.Thread) dbThread.getProto()).getPersonal() || dbThread.allowConversation()) {
+                return true;
+            }
+            return false;
+        }
+    });
+    MergeAdapter mergeAdapter = new MergeAdapter();
+    this._recipientsAdapter = mergeAdapter;
+    addSection(mergeAdapter, this._channelsAdapter, Localization.__("Chat Rooms"));
+    addSection(this._recipientsAdapter, this._contactsAdapter, Localization.__("Contacts"));
+    addSection(this._recipientsAdapter, this._threadsAdapter, Localization.__("Threads"));
+    setListAdapter(this._recipientsAdapter, null);
+    getListView().setOnItemClickListener(this);
+}</code>
+                                    </pre>
+                        </div>
+                        <div style="display:none">33614c383826e7d1eaf35e515a12ef1b</div>
+                    </div>
+</div>
+<div class="rowing__block">
+<div class="n p line-row">
+<div style="margin-bottom: 10px;" class="ab ac ae af ag dg ai aj ddddd">
+<div><h1 style="font-size: 30px;" id="44fc" class="dh di dj dk b dl dm dn do dp dq dr ds dt du dv dw dx dy dz ea aq">com.quip.quip</h1></div>
+</div>
+</div>
+                    <div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="c68a" class="hd he dj bi hf hg hh go hi hj gr hk hl ek hm hn en ho hp eq hq aq" data-selectable-paragraph="">Search New Intent from Activity</h2>
+                        </div>
+                    </div>
+<div class="activity_names">
+<ul>
+<li>Current: <span>com.quip.docs.LoginActivity</span></li>
+</ul>
+</div>
+<div class="n p">
+                        <div class="ab ac ae af ag dg ai aj ddddd">
+                            <h2 id="61b5" style="font-size: 17px;" class="eb di dj bi bj ec ed ee ef eg eh ei ej ek el em en eo ep eq er bm"><b>Found in the file </b><span style="font-size: 15px;display: inline-block;overflow: inherit;" class="bi bj bk bl aw fd fe at au av bm">/sources/com/quip/docs/LoginActivity.java</span></h2>                                    <p  id="181d" class="gk gl dj gm b ec hr go gp ef hs gr gs gt ht ek gv gw hu en gy gz hv eq hb hc db aq" data-selectable-paragraph="">
+                            <pre style="display: block;">
+                                      <code class="java">/* class com.quip.docs.LoginActivity.C08596 */
+// android.accounts.AccountManagerCallback
+@Override
+public void run(AccountManagerFuture<Bundle> accountManagerFuture) {
+    try {
+        Bundle result = accountManagerFuture.getResult();
+        if (result.containsKey("intent")) {
+            LoginActivity.this._email = account.name;
+            LoginActivity.this.startActivityForResult((Intent) result.getParcelable("intent"), 100);
+            return;
+        }
+        String string = result.getString("authtoken");
+        Prefs.setLocalAccountName(account.name);
+        Prefs.setLocalAccountType(account.type);
+        C1290api.AccountRequest.Builder newBuilder = C1290api.AccountRequest.newBuilder();
+        C1290api.AccountRequest.GoogleLogin.Builder newBuilder2 = C1290api.AccountRequest.GoogleLogin.newBuilder();
+        newBuilder2.setToken(string);
+        newBuilder.setGoogleLogin(newBuilder2);
+        LoginActivity.this.handleAccountRequest(account.name, newBuilder);
+    } catch (Exception e) {
+        Logging.logException(LoginActivity.TAG, new RuntimeException(e));
+    }
+}</code>
+                                    </pre>
+                        </div>
+                        <div style="display:none">3a37723f78cb22e0fa37d869b2b87fe5</div>
+                    </div>
+</div>
+</div>
+<div class="rowing">
+</div>
+<div class="rowing">
 </div>
                 </section>
             </div>

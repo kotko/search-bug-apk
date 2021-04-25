@@ -2,9 +2,11 @@ package me.kotko.searchbugapk.searchscripts.v2;
 
 import com.github.javaparser.ParseProblemException;
 import com.github.javaparser.StaticJavaParser;
+import com.github.javaparser.ast.body.CallableDeclaration;
 import com.github.javaparser.ast.body.MethodDeclaration;
-import com.github.javaparser.ast.expr.MethodCallExpr;
+import com.github.javaparser.ast.expr.*;
 import com.github.javaparser.ast.stmt.BlockStmt;
+import com.github.javaparser.ast.type.ClassOrInterfaceType;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
 import com.sun.tools.sjavac.ProblemException;
 import me.kotko.searchbugapk.support.*;
@@ -23,19 +25,26 @@ public class SearchIntentBug {
     Boolean allFiles = true;
     Boolean nextLevel = true;
     ArrayList<String> CallMethods = new ArrayList<String>();
+    ArrayList<String> CallClass = new ArrayList<String>();
     String excludeFields;
     String  AcceptFields;
     ArrayList<String> NextLevelList = new ArrayList<String>();
 
+
+
     public void SetOptionsSearch(){
-//        this.CallMethods.add("getParcelable");
-//        this.CallMethods.add("onActivityResult");
         this.CallMethods.add("getParcelable");
         this.CallMethods.add("getParcelableExtra");
 
+//        this.CallMethods.add("Class");
+//        this.CallMethods.add("Object");
+//        this.CallMethods.add("Intent");
+
 //        this.AcceptFields = ".*thumb.*|.*STREAM.*|.*photo.*|.*upload.*|.*img.*|.*download.*|.*thumbnail.*|.*avatar.*|.*back.*|.*text.*|.*json.*|.*data.*|.*host.*|.*server.*|.*window.*|.*redirect.*|.*site.*|.*suite.*|.*landing.*|.*html.*|.*page.*|.*content.*|.*adress.*|.*http.*|.*img.*|.*uri.*|.*webview.*|.*web.*|.*browser.*|.*link.*|.*deeplink.*|.*url.*|.*path.*|.*file.*|.*intent.*|.*next.*|.*image.*|.*src.*";
         this.AcceptFields = ".*"; //temporarily
-        this.excludeFields = "android\\.intent\\.extra\\.REFERRER_NAME|android\\.intent\\.extra\\.REFERRER|KEY_ON_READ|android.support.v4.*";
+        this.CallClass.add("Intent");
+        this.CallClass.add("Object");
+        this.CallClass.add("Class");
     }
 
     public SearchIntentBug(File projectDir, String id_app, ArrayList ActivityList, String desc){
@@ -49,15 +58,15 @@ public class SearchIntentBug {
                         try {
                             new VoidVisitorAdapter<Object>() {
                                 @Override
-                                public void visit(BlockStmt nn, Object arg) {
+                                public void visit(MethodDeclaration nn, Object arg) {
                                     super.visit(nn, arg);
+                                    String MethodName = nn.getName().toString();
                                     try {
                                         new VoidVisitorAdapter<Object>() {
                                             @Override
                                             public void visit(MethodCallExpr n, Object arg) {
                                                 super.visit(n, arg);
                                                 if (CallMethods.contains(n.getNameAsString())) {
-                                                    if(n.getParentNode().get().toString().matches(".*(\\(Intent\\)).*")){
                                                         WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, path);
                                                         String CurrentActivity = WorkActivity.GetCurrentActivity();
                                                         String CurrentActivityName = WorkActivity.GetCurrentActivityName();
@@ -65,7 +74,7 @@ public class SearchIntentBug {
                                                         String block = n.toString();
                                                         String text1 = SearchBug.MD5(path + block);
                                                         String text = path + " >>> " + block;
-                                                        String content = nn.getParentNode().get().toString();
+                                                        String content = nn.toString();
                                                         if (!SaveReportBug.existInFile(text1) && !block.equals("")) {
                                                             try {
                                                                 SaveReportBug.addRow("<div class=\"rowing__block\">");
@@ -75,10 +84,10 @@ public class SearchIntentBug {
                                                             } catch (IOException e) {
                                                             }
                                                         }
-                                                    }
+//                                                    }
                                                 }
                                             }
-                                        }.visit(StaticJavaParser.parseBlock(nn.toString()), null);
+                                        }.visit(StaticJavaParser.parseMethodDeclaration(nn.toString()), null);
                                     }catch (ParseProblemException e){
                                     }
                                 }
@@ -99,15 +108,16 @@ public class SearchIntentBug {
                                             try {
                                                 new VoidVisitorAdapter<Object>() {
                                                     @Override
-                                                    public void visit(BlockStmt nn, Object arg) {
+                                                    public void visit(MethodDeclaration nn, Object arg) {
                                                         super.visit(nn, arg);
+                                                        String MethodName = nn.getName().toString();
                                                         try {
                                                             new VoidVisitorAdapter<Object>() {
                                                                 @Override
                                                                 public void visit(MethodCallExpr n, Object arg) {
                                                                     super.visit(n, arg);
                                                                     if (CallMethods.contains(n.getNameAsString())) {
-                                                                        if(n.getParentNode().get().toString().matches(".*(\\(Intent\\)).*")){
+//                                                                        if(n.getParentNode().get().getChildNodes() != null && CallClass.contains(n.getParentNode().get().getChildNodes().get(0))) {
                                                                             WorkActivity WorkActivity = new WorkActivity(projectDir, ActivityList, CurrentActivityFile);
                                                                             String CurrentActivity = WorkActivity.GetCurrentActivity();
                                                                             String CurrentActivityName = WorkActivity.GetCurrentActivityName();
@@ -115,7 +125,7 @@ public class SearchIntentBug {
                                                                             String block = n.toString();
                                                                             String text1 = SearchBug.MD5(CurrentActivityFile + block);
                                                                             String text = CurrentActivityFile + " >>> " + block;
-                                                                            String content = nn.getParentNode().get().toString();
+                                                                            String content = nn.toString();
                                                                             if (!SaveReportBug.existInFile(text1) && !block.equals("")) {
                                                                                 try {
                                                                                     SaveReportBug.addRow("<div class=\"rowing__block\">");
@@ -125,7 +135,7 @@ public class SearchIntentBug {
                                                                                 } catch (IOException e) {
                                                                                 }
                                                                             }
-                                                                        }
+//                                                                        }
                                                                     }
                                                                 }
                                                             }.visit(StaticJavaParser.parseBlock(nn.toString()), null);

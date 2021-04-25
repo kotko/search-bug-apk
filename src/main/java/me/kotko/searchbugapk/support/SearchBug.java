@@ -3,7 +3,9 @@ package me.kotko.searchbugapk.support;
 import me.kotko.searchbugapk.searchscripts.*;
 import me.kotko.searchbugapk.searchscripts.v2.*;
 import me.kotko.searchbugapk.searchscripts.v2.SearchBroadcastBug;
+import me.kotko.searchbugapk.searchscripts.v2.SearchProvidersBug;
 import me.kotko.searchbugapk.searchscripts.v2.SearchWebviewBug;
+import me.kotko.searchbugapk.searchscripts.v3.SearchServiceBinderBug;
 import me.kotko.searchbugapk.support.ReadManifest;
 
 import java.io.*;
@@ -51,11 +53,13 @@ public class SearchBug {
 
 
         if(runs.equals("12")){
-            arrlist.add("com.airbnb.android");
+            arrlist.add("com.quip.quip");
+            arrlist.add("com.salesforce.chatter");
         }else if(runs.equals("pop")){
 //            ArrayList<String> result = new ArrayList<>();
 //            try (BufferedReader br = new BufferedReader(new FileReader(SearchBug.pathToProjectDir+"src/main/resources/results/apk_ids.txt"))) {
-            try (BufferedReader br = new BufferedReader(new FileReader("/Users/kotko/Desktop/tempListMailru"))) {
+//            try (BufferedReader br = new BufferedReader(new FileReader("/Users/kotko/Desktop/tempListMailru"))) {
+            try (BufferedReader br = new BufferedReader(new FileReader("/Users/kotko/Documents/BUGS/SCRIPTS/downloads-apps-from-googleplay/PlaystoreDownloader/apk_list.txt"))) {
                 while (br.ready()) {
                     arrlist.add(br.readLine());
                 }
@@ -103,28 +107,20 @@ public class SearchBug {
         ArrayList ListReceiver = ReadManifest.main(ManifestFile, id_app, false, "receiver");
 
 
+//        System.out.println(ListActivity);
         if(ListActivity.size() != 0) {
-            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListActivity, "setResult from Activity");
+            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListActivity, "Use of setResult for exported activity");
         }
-//        if(ListService.size() != 0) {
-//            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListService, "setResult from Service");
-//        }
-//        if(ListReceiver.size() != 0) {
-//            SearchSetResultBug SearchSetResult = new SearchSetResultBug(projectDir, id_app, ListReceiver, "setResult from Receiver");
-//        }
-//        if(ListProvider.size() != 0) {
-//            SearchProvidersBug SearchProviders = new SearchProvidersBug(projectDir, id_app, ListProvider, "Search Bug providers");
-//        }
-
 
 //        if(ListActivity.size() != 0) {
 //            SearchWebviewBug SearchWebview = new SearchWebviewBug(projectDir, id_app, ListActivity, "Search Webview from Activity");
 //        }
 //        if(ListActivity.size() != 0) {
-//            SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ListActivity, "Search New Intent from Activity");
+//            SearchBroadcastBug SearchBroadcast = new SearchBroadcastBug(projectDir, id_app, ListActivity, "Search Broadcast from Activity");
 //        }
-//        if(ListActivity.size() != 0) {
-//            SearchIntentBug SearchIntent = new SearchIntentBug(projectDir, id_app, ListActivity, "Search New Intent from Activity");
+        if(ListActivity.size() != 0) {
+            SearchIntentBug SearchIntent = new SearchIntentBug(projectDir, id_app, ListActivity, "Search New Intent from Activity");
+        }
 //        }
 //        if(ListActivity.size() != 0) {
 //            SearchLoadLibraryBug SearchLoadLibrary = new SearchLoadLibraryBug(projectDir, id_app, ListActivity, "LoadLibrary from Activity");
@@ -132,8 +128,15 @@ public class SearchBug {
 //        if(ListActivity.size() != 0) {
 //            SearchParcelableBug SearchParcelable = new SearchParcelableBug(projectDir, id_app, ListActivity, "Parcelable from Activity");
 //        }
-
-
+//        if(ListActivity.size() != 0) {
+//            SearchFunctionBug SearchFunction = new SearchFunctionBug(projectDir, id_app, ListActivity, "Search Function from Activity");
+//        }
+//        if(ListActivity.size() != 0) {
+//            SearchServiceBinderBug SearchServiceBinder = new SearchServiceBinderBug(projectDir, id_app, ListActivity, "Search Function from Activity");
+//        }
+//        if(ListActivity.size() != 0) {
+//            SearchZipFileBug SearchZipFile = new SearchZipFileBug(projectDir, id_app, ListActivity, "Search IntentFilter from Activity");
+//        }
 
 
 
